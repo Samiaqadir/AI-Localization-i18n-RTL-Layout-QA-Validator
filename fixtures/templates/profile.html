@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="profile.title">Account Profile</title>
+  <style>
+    .profile-header {
+      position: relative;
+      padding-inline: 20px;
+    }
+    .avatar-badge {
+      float: right;
+      width: 48px;
+      height: 48px;
+    }
+    .status-pill {
+      float: left;
+    }
+    .notification-bell {
+      position: absolute;
+      right: 20px;
+      top: 12px;
+    }
+    .back-link {
+      position: relative;
+      left: 12px;
+    }
+    .raw-ltr-block {
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <header class="profile-header">
+    <img class="avatar-badge" src="/avatar.png" alt="Profile avatar">
+    <h1 data-i18n="profile.title">Account Profile</h1>
+    <span class="status-pill">Active</span>
+    <button class="notification-bell" type="button" data-i18n="profile.unread_notifications">You have {count} unread notifications</button>
+  </header>
+  <main>
+    <div class="security-note" style="float: left; left: 8px;" data-i18n="profile.two_factor_enabled">Two-factor authentication is enabled for {email}</div>
+    <p class="contact-line">Support contact: security@globalpay.example / +92-300-5550199</p>
+    <a class="back-link" href="/settings">→ <span data-i18n="dashboard.sidebar.settings">Settings</span></a>
+    <button type="button" data-i18n="profile.save_changes">Save</button>
+  </main>
+</body>
+</html>

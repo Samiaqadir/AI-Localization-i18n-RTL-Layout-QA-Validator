@@ -1,0 +1,60 @@
+{
+  "app": {
+    "workspace_label": "Merchant Workspace",
+    "version": "v2.4.0"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in to your account",
+      "subtitle": "Welcome back, {user_name}",
+      "email_label": "Email address",
+      "password_label": "Password",
+      "submit_button": "Sign in",
+      "forgot_password": "Forgot password?"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "overview": "Overview",
+      "analytics": "Analytics",
+      "settings": "Settings"
+    },
+    "header": {
+      "greeting": "Hello {user_name}, you have {count} alerts",
+      "export_button": "Export"
+    },
+    "metrics": {
+      "monthly_revenue": "Monthly revenue: {currency}{amount}",
+      "active_users": {
+        "one": "{count} active user",
+        "other": "{count} active users"
+      }
+    }
+  },
+  "checkout": {
+    "title": "Order Summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount applied: {percent}%",
+    "pay_now": "Pay now",
+    "apply_coupon": "Apply",
+    "express_pay": "Express checkout",
+    "card_title": "Billing details",
+    "secure_badge": "256-bit SSL secured"
+  },
+  "profile": {
+    "title": "Account Profile",
+    "save_changes": "Save",
+    "two_factor_enabled": "Two-factor authentication is enabled for {email}",
+    "timezone_label": "Time zone",
+    "unread_notifications": {
+      "one": "You have {count} unread notification",
+      "other": "You have {count} unread notifications"
+    }
+  },
+  "cart": {
+    "items_count": {
+      "one": "{count} item in cart",
+      "other": "{count} items in cart"
+    }
+  }
+}

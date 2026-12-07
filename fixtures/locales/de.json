@@ -1,0 +1,60 @@
+{
+  "app": {
+    "workspace_label": "Händler-Arbeitsbereich",
+    "version": "v2.4.0"
+  },
+  "auth": {
+    "login": {
+      "title": "Bei Ihrem Konto anmelden",
+      "subtitle": "Willkommen zurück, {user_name}",
+      "email_label": "E-Mail-Adresse",
+      "password_label": "Passwort",
+      "submit_button": "Anmelden",
+      "forgot_password": "Haben Sie Ihr persönliches Passwort vergessen?"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "overview": "Übersicht",
+      "analytics": "Analysen",
+      "settings": "Kontoeinstellungen und Datenschutz"
+    },
+    "header": {
+      "greeting": "Hallo {user_name}, Sie haben {count} Benachrichtigungen",
+      "export_button": "Berichtsdaten herunterladen"
+    },
+    "metrics": {
+      "monthly_revenue": "Monatlicher Umsatz: {currency}{amount}",
+      "active_users": {
+        "one": "{count} aktiver Nutzer",
+        "other": "{count} aktive Nutzer"
+      }
+    }
+  },
+  "checkout": {
+    "title": "Bestellübersicht",
+    "subtotal": "Summe",
+    "discount": "Rabatt angewendet: {percent}%",
+    "pay_now": "Jetzt kostenpflichtig bezahlen",
+    "apply_coupon": "Gutscheincode anwenden",
+    "express_pay": "Schnellkauf ohne Umwege abschließen",
+    "card_title": "Rechnungs- und Zahlungsinformationen",
+    "secure_badge": "Mit 256-Bit-SSL-Verschlüsselung abgesichert"
+  },
+  "profile": {
+    "title": "Kontoprofil",
+    "save_changes": "Änderungen dauerhaft speichern",
+    "two_factor_enabled": "Zwei-Faktor-Authentifizierung ist für {email} aktiviert",
+    "timezone_label": "Zeitzone",
+    "unread_notifications": {
+      "one": "Sie haben {count} ungelesene Benachrichtigung",
+      "other": "Sie haben {count} ungelesene Benachrichtigungen"
+    }
+  },
+  "cart": {
+    "items_count": {
+      "one": "{count} Artikel im Warenkorb",
+      "other": "{count} Artikel im Warenkorb"
+    }
+  }
+}

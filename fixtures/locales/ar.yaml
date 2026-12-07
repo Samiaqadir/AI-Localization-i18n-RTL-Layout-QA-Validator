@@ -1,0 +1,48 @@
+app:
+  workspace_label: مساحة عمل التاجر
+  version: v2.4.0
+
+auth:
+  login:
+    title: تسجيل الدخول إلى حسابك
+    subtitle: مرحبًا بعودتك، {user_name}
+    email_label: عنوان البريد الإلكتروني
+    password_label: كلمة المرور
+    submit_button: تسجيل الدخول
+    forgot_password: هل نسيت كلمة المرور؟
+
+dashboard:
+  sidebar:
+    overview: نظرة عامة
+    analytics: التحليلات
+    settings: الإعدادات
+  header:
+    greeting: مرحبًا {user_name}، لديك {count} تنبيهات
+  metrics:
+    monthly_revenue: "الإيرادات الشهرية: {currency}{amount}"
+    active_users:
+      one: "{count} مستخدم نشط"
+      other: "{count} مستخدمًا نشطًا"
+
+checkout:
+  title: ملخص الطلب
+  subtotal: المجموع الفرعي
+  discount: "تم تطبيق الخصم: {percent}%"
+  pay_now: ادفع الآن
+  apply_coupon: تطبيق
+  express_pay: الدفع السريع
+  card_title: تفاصيل الفوترة
+
+profile:
+  title: ملف الحساب الشخصي
+  save_changes: حفظ
+  timezone_label: المنطقة الزمنية
+  unread_notifications:
+    one: لديك إشعار واحد غير مقروء ({count})
+    two: لديك إشعاران غير مقروءين ({count})
+    other: لديك {count} إشعارًا غير مقروء
+
+cart:
+  items_count:
+    one: عنصر واحد في السلة ({count})
+    few: "{count} عناصر في السلة"

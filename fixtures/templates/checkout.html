@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="checkout.title">Order Summary</title>
+  <style>
+    .billing-card {
+      width: 220px;
+      height: 96px;
+      overflow: hidden;
+      padding-inline: 16px;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-pay {
+      width: 110px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-coupon {
+      width: 85px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .express-pill {
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <main class="checkout-page">
+    <h1 data-i18n="checkout.title">Order Summary</h1>
+    <section class="billing-card">
+      <h2 data-i18n="checkout.card_title">Billing details</h2>
+      <p data-i18n="checkout.subtotal">Subtotal</p>
+    </section>
+    <div class="coupon-row">
+      <input type="text" aria-label="Coupon code">
+      <button type="button" class="btn-coupon" data-i18n="checkout.apply_coupon">Apply</button>
+    </div>
+    <div class="checkout-actions">
+      <button type="button" class="btn-pay" data-i18n="checkout.pay_now">Pay now</button>
+      <button type="button" class="express-pill" data-i18n="checkout.express_pay">Express checkout</button>
+    </div>
+    <span class="ssl-badge" style="display: inline-block; width: 150px; white-space: nowrap; overflow: hidden;" data-i18n="checkout.secure_badge">256-bit SSL secured</span>
+  </main>
+</body>
+</html>

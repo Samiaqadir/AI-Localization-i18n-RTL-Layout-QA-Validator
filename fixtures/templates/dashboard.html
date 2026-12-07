@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="dashboard.sidebar.overview">Overview</title>
+  <style>
+    .dashboard-shell {
+      display: flex;
+    }
+    .sidebar {
+      width: 240px;
+      border-right: 1px solid #e2e8f0;
+      padding-left: 16px;
+    }
+    .content-area {
+      margin-left: 240px;
+      padding-right: 24px;
+      text-align: left;
+    }
+    .metric-card {
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <nav>
+        <a href="#overview" data-i18n="dashboard.sidebar.overview">Overview</a>
+        <a href="#analytics" data-i18n="dashboard.sidebar.analytics">Analytics</a>
+        <a href="#settings" data-i18n="dashboard.sidebar.settings">Settings</a>
+      </nav>
+    </aside>
+    <main class="content-area">
+      <header class="main-header">
+        <h1 data-i18n="dashboard.header.greeting">Hello {user_name}, you have {count} alerts</h1>
+        <button class="export-btn" style="padding-right: 14px; margin-left: 12px;" data-i18n="dashboard.header.export_button">Export</button>
+      </header>
+      <section class="metric-card" style="text-align: left;">
+        <p data-i18n="dashboard.metrics.monthly_revenue">Monthly revenue: {currency}{amount}</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
