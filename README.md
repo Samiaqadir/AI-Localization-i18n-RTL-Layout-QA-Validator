@@ -21,17 +21,25 @@ i18n-rtl-validator/
 │       └── profile.html     # Mixed LTR/RTL floats, left/right offsets, bidi & arrow issues
 ├── src/
 │   ├── __init__.py
-│   ├── schema.py            # Pydantic v2 models (Defect, ParityReport) & RULE_REGISTRY
+│   ├── schema.py            # Pydantic v2 models (Defect, PatchSnippet, SimulationSummary, ParityReport)
 │   ├── locale_parser.py     # JSON/YAML loader, flattener, and deterministic rules R01-R05
-│   ├── dom_analyzer.py      # BeautifulSoup HTML/CSS analyzer for RTL/overflow rules R06-R09
-│   └── ai_repair.py         # LLM-assisted QA & repair module (Rule R10 + offline fallback)
+│   ├── dom_analyzer.py      # BeautifulSoup HTML/CSS analyzer with hierarchical DOM selectors (R06-R09)
+│   ├── simulator.py         # +35% German expansion & Urdu/Arabic RTL script simulation engine
+│   ├── ai_repair.py         # Context/tone-aware LLM QA, variable guardrail & patch generator (R10)
+│   └── web_ui.py            # Interactive browser dashboard HTML/JS template
 ├── reports/
-│   └── parity_report.json   # Generated JSON parity & RTL defect report
+│   ├── parity_report.json       # Full multi-fixture JSON parity & RTL defect report
+│   ├── report_fixture_1_ur.json # Fixture 1: Urdu (ur.json) + RTL Dashboard
+│   ├── report_fixture_2_ar.json # Fixture 2: Arabic (ar.yaml) + RTL Profile
+│   ├── report_fixture_3_de.json # Fixture 3: German (de.json) + Checkout +35% Expansion
+│   ├── audit_execution.log      # Verbose audit execution log across the 3 fixtures
+│   └── patches_summary.md       # Extracted RTL CSS & variable-preserved translation patches
 ├── tests/
 │   └── test_validator.py    # Unit & integration test suite
 ├── RULES.md                 # Full 10-rule QA specification (R01-R10)
 ├── requirements.txt         # Runtime dependencies
 ├── README.md                # Setup, architecture, and CLI instructions
+├── app.py                   # Browser web UI server
 └── main.py                  # CLI entry point
 ```
 
@@ -98,21 +106,55 @@ python main.py
 | `--fixtures-dir` | `fixtures` | Base directory containing `locales/` and `templates/` |
 | `--locales-dir` | `<fixtures-dir>/locales` | Custom directory of `.json` / `.yaml` locale files |
 | `--templates-dir` | `<fixtures-dir>/templates` | Custom directory of `.html` templates |
+| `--locales` | *(all in locales-dir)* | Explicit locale file(s) to audit |
+| `--templates` | *(all in templates-dir)* | Explicit HTML template file(s) to audit |
 | `--baseline` | `en.json` | Baseline locale filename inside `--locales-dir` |
 | `--output` | `reports/parity_report.json` | Output path for the generated JSON report |
+| `--patches-out` | *(none)* | Optional Markdown output file for patch snippets |
 | `--expansion-threshold` | `0.40` | Maximum allowed relative string expansion (`0.40` = 40%) |
+| `--sim-expansion` | `0.35` | Simulated expansion ratio for layout stress testing (`0.35` = +35%) |
 | `--rtl-locales` | `ar,ur` | Comma-separated RTL target locale codes |
 | `--ai-mode` | `auto` | AI QA mode: `auto`, `gemini`, `openai`, `fallback`, or `off` |
 | `--ai-model` | *(provider default)* | Override LLM model identifier |
+| `--tone` | `concise, polite UI microcopy` | Tone constraint for AI/heuristic localization drafting |
+| `--verbose` | `false` | Print detailed rule-by-rule, guardrail, and simulation logs |
 | `--fail-on-defects` | `false` | Exit with code `1` if any defects are found (useful in CI) |
 | `--fail-on-critical` | `false` | Exit with code `1` if any `critical` defects are found |
 | `--quiet` | `false` | Suppress stdout summary output |
+
+### Example Fixture Audits
+
+```bash
+# Fixture 1: Urdu + RTL Dashboard
+python main.py --locales fixtures/locales/ur.json --templates fixtures/templates/dashboard.html --output reports/report_fixture_1_ur.json --verbose
+
+# Fixture 2: Arabic + RTL Profile
+python main.py --locales fixtures/locales/ar.yaml --templates fixtures/templates/profile.html --output reports/report_fixture_2_ar.json --verbose
+
+# Fixture 3: German + Checkout +35% Expansion
+python main.py --locales fixtures/locales/de.json --templates fixtures/templates/checkout.html --output reports/report_fixture_3_de.json --verbose
+```
 
 ### Example CI Gate Invocation
 
 ```bash
 python main.py --ai-mode fallback --expansion-threshold 0.40 --fail-on-critical
 ```
+
+---
+
+## Browser Web UI Usage
+
+Start the interactive browser dashboard server:
+
+```bash
+python app.py --port 8080
+```
+
+Then open **http://127.0.0.1:8080/** in your browser to:
+- Adjust the string expansion threshold (`%`) and AI QA mode (`auto`, `fallback`, `gemini`, `openai`, `off`) and trigger live validation runs (`POST /api/run`).
+- Inspect locale parity bars, severity breakdowns, and per-rule defect filters (`R01`–`R10`).
+- Preview HTML templates (`login.html`, `dashboard.html`, `checkout.html`, `profile.html`) and inspect suggested fixes side by side.
 
 ---
 

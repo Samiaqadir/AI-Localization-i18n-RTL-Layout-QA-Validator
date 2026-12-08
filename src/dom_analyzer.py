@@ -43,9 +43,17 @@ PHYSICAL_OFFSET_MAP: dict[str, str] = {
 
 _PX_RE = re.compile(r"^(\d+(?:\.\d+)?)px$", re.IGNORECASE)
 _DYNAMIC_TEMPLATE_RE = re.compile(r"\{\{.*?\}\}|\$\{.*?\}|<%.*?%>")
-_EMAIL_OR_PHONE_RE = re.compile(
-    r"(?:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\+\d[\d\s\-()]{6,}\d|https?://\S+)"
+_BIDI_EMBEDDED_LTR_RE = re.compile(
+    r"(?:"
+    r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+    r"|\+\d[\d\s\-()]{6,}\d"
+    r"|https?://\S+"
+    r"|(?:[$€£¥]\s*\d[\d,]*(?:\.\d+)?)"
+    r"|\b[A-Z]{2,}-\d+\b"
+    r"|\b\d[\d,.:/-]*\d%?\b"
+    r")"
 )
+_TEMPLATE_VAR_RE = re.compile(r"\{\{.*?\}\}|\{[^{}]+\}|\$\{[^{}]+\}")
 _DIRECTIONAL_GLYPH_RE = re.compile(r"[→←➜➔»«›‹]")
 _DIRECTIONAL_ICON_CLASS_RE = re.compile(r"(?:arrow|chevron|caret)[-_](?:left|right)", re.IGNORECASE)
 _MEDIA_OR_VOID_TAGS = frozenset({"img", "svg", "video", "canvas", "hr", "br"})
@@ -58,6 +66,7 @@ class CSSDeclaration:
     """Single parsed CSS property/value declaration with source metadata."""
 
     selector: str
+    css_rule_selector: str
     prop: str
     value: str
     origin: str  # "<style>" or "inline"
@@ -65,10 +74,11 @@ class CSSDeclaration:
     sibling_props: dict[str, str]
     i18n_keys: list[str]
     tag_names: list[str]
+    matched_texts: list[str]
 
 
-def _format_tag_selector(tag: Tag) -> str:
-    """Build a concise, readable CSS-like selector for a BeautifulSoup Tag."""
+def _format_single_tag(tag: Tag) -> str:
+    """Build a concise CSS selector segment for one BeautifulSoup Tag."""
     parts = [tag.name]
     tag_id = tag.get("id")
     if isinstance(tag_id, str) and tag_id.strip():
@@ -80,6 +90,23 @@ def _format_tag_selector(tag: Tag) -> str:
     if isinstance(data_key, str) and data_key.strip():
         parts.append(f'[data-i18n="{data_key.strip()}"]')
     return "".join(parts)
+
+
+def build_hierarchical_selector(tag: Tag) -> str:
+    """Build an exact hierarchical DOM selector path (e.g. 'div.sidebar > nav.menu > a.nav-link')."""
+    if tag.name in {"html", "body", "head"}:
+        return _format_single_tag(tag)
+
+    chain: list[str] = []
+    cur: Optional[Tag] = tag
+    while cur is not None and isinstance(cur, Tag):
+        if cur.name in {"html", "body", "[document]"}:
+            break
+        chain.append(_format_single_tag(cur))
+        cur = cur.parent if isinstance(cur.parent, Tag) else None
+
+    chain.reverse()
+    return " > ".join(chain) if chain else _format_single_tag(tag)
 
 
 def _strip_css_comments_preserve_lines(css_text: str) -> str:
@@ -101,7 +128,6 @@ def _parse_style_declarations(decl_block: str, base_line: Optional[int]) -> list
             prop_clean = prop.strip().lower()
             val_clean = val.strip()
             if prop_clean and val_clean:
-                # Line where property begins
                 leading_ws = len(chunk) - len(chunk.lstrip())
                 line_offset = decl_block[: pos + leading_ws].count("\n")
                 line_no = (base_line + line_offset) if base_line is not None else None
@@ -171,26 +197,37 @@ def _extract_css_declarations(soup: BeautifulSoup) -> list[CSSDeclaration]:
         if not css_text.strip():
             continue
         style_line = getattr(style_tag, "sourceline", None)
-        for selector, decls in _parse_stylesheet_blocks(css_text, style_line):
+        for rule_selector, decls in _parse_stylesheet_blocks(css_text, style_line):
             sibling_map = {prop: val for prop, val, _ in decls}
-            matched_tags = _resolve_selector_elements(soup, selector)
+            matched_tags = _resolve_selector_elements(soup, rule_selector)
+            if matched_tags:
+                dom_paths = [build_hierarchical_selector(t) for t in matched_tags[:2]]
+                exact_selector = ", ".join(dict.fromkeys(dom_paths))
+            else:
+                exact_selector = rule_selector
+
             i18n_keys = [
                 str(t.get("data-i18n"))
                 for t in matched_tags
                 if isinstance(t.get("data-i18n"), str) and str(t.get("data-i18n")).strip()
             ]
-            # Also inspect immediate children if selector wraps a single data-i18n element
             if not i18n_keys:
                 for t in matched_tags:
                     for child in t.find_all(attrs={"data-i18n": True}):
                         key_val = child.get("data-i18n")
                         if isinstance(key_val, str) and key_val.strip():
                             i18n_keys.append(key_val.strip())
+            matched_texts = [
+                " ".join(t.stripped_strings)
+                for t in matched_tags
+                if " ".join(t.stripped_strings)
+            ]
             tag_names = [t.name for t in matched_tags]
             for prop, val, line_no in decls:
                 collected.append(
                     CSSDeclaration(
-                        selector=selector,
+                        selector=exact_selector,
+                        css_rule_selector=rule_selector,
                         prop=prop,
                         value=val,
                         origin="<style>",
@@ -198,6 +235,7 @@ def _extract_css_declarations(soup: BeautifulSoup) -> list[CSSDeclaration]:
                         sibling_props=sibling_map,
                         i18n_keys=list(dict.fromkeys(i18n_keys)),
                         tag_names=tag_names,
+                        matched_texts=matched_texts,
                     )
                 )
 
@@ -210,11 +248,13 @@ def _extract_css_declarations(soup: BeautifulSoup) -> list[CSSDeclaration]:
         sibling_map = {prop: val for prop, val, _ in decls}
         i18n_key = tag.get("data-i18n")
         keys = [i18n_key.strip()] if isinstance(i18n_key, str) and i18n_key.strip() else []
-        selector = _format_tag_selector(tag)
+        selector = build_hierarchical_selector(tag)
+        tag_text = " ".join(tag.stripped_strings)
         for prop, val, line_no in decls:
             collected.append(
                 CSSDeclaration(
                     selector=selector,
+                    css_rule_selector=selector,
                     prop=prop,
                     value=val,
                     origin="inline",
@@ -222,6 +262,7 @@ def _extract_css_declarations(soup: BeautifulSoup) -> list[CSSDeclaration]:
                     sibling_props=sibling_map,
                     i18n_keys=keys,
                     tag_names=[tag.name],
+                    matched_texts=[tag_text] if tag_text else [],
                 )
             )
 
@@ -243,12 +284,27 @@ def _has_rtl_ancestor(tag: Tag) -> bool:
 
 def _is_asymmetric_horizontal_shorthand(value: str) -> Optional[tuple[str, str]]:
     """For 4-value margin/padding shorthands, return (right, left) if right != left."""
-    # Ignore CSS functions or !important suffix when splitting tokens
     clean = re.sub(r"\s*!important\s*$", "", value.strip(), flags=re.IGNORECASE)
     parts = clean.split()
     if len(parts) == 4 and parts[1].lower() != parts[3].lower():
         return parts[1], parts[3]
     return None
+
+
+def _build_css_patch_snippet(decl: CSSDeclaration, replacement_decl: str) -> dict[str, str]:
+    """Build a copy-pasteable before/after CSS patch snippet."""
+    before_decl = f"{decl.prop}: {decl.value};"
+    if decl.origin == "<style>":
+        before = f"{decl.css_rule_selector} {{ {before_decl} }}"
+        after = f"{decl.css_rule_selector} {{ {replacement_decl} }}"
+    else:
+        before = f'style="... {before_decl} ..."'
+        after = f'style="... {replacement_decl} ..."'
+    return {
+        "before": before,
+        "after": after,
+        "target_selector": decl.css_rule_selector,
+    }
 
 
 def analyze_templates(
@@ -292,9 +348,15 @@ def analyze_templates(
                 rule_id="R06",
                 severity=Severity.CRITICAL,
                 message="Document is missing a root <html> element with lang and dir attributes.",
-                location=DefectLocation(file=display_path, selector="document", line=1),
+                location=DefectLocation(file=display_path, selector="html", line=1),
                 actual_value=None,
-                metrics={"missing": ["html", "lang", "dir"]},
+                metrics={
+                    "missing": ["html", "lang", "dir"],
+                    "rtl_css_patch": {
+                        "before": "(missing <html> root)",
+                        "after": '<html lang="ur" dir="rtl">',
+                    },
+                },
             )
         else:
             html_line = getattr(html_tag, "sourceline", 1)
@@ -302,6 +364,7 @@ def analyze_templates(
             raw_dir = html_tag.get("dir")
             declared_lang = raw_lang.strip() if isinstance(raw_lang, str) and raw_lang.strip() else None
             declared_dir = raw_dir.strip().lower() if isinstance(raw_dir, str) and raw_dir.strip() else None
+            open_tag = str(html_tag)[:120].split(">")[0] + ">"
 
             if not declared_lang:
                 add_defect(
@@ -309,8 +372,14 @@ def analyze_templates(
                     severity=Severity.CRITICAL,
                     message="Root <html> element is missing a 'lang' attribute (required for localization, font shaping, and screen readers).",
                     location=DefectLocation(file=display_path, selector="html", line=html_line),
-                    actual_value=str(html_tag)[:120].split(">")[0] + ">",
-                    metrics={"missing_attribute": "lang"},
+                    actual_value=open_tag,
+                    metrics={
+                        "missing_attribute": "lang",
+                        "rtl_css_patch": {
+                            "before": open_tag,
+                            "after": '<html lang="{{locale}}" dir="{{dir}}">',
+                        },
+                    },
                 )
 
             if not declared_dir:
@@ -319,8 +388,14 @@ def analyze_templates(
                     severity=Severity.CRITICAL,
                     message="Root <html> element is missing a 'dir' attribute (RTL layouts require dir=\"rtl\").",
                     location=DefectLocation(file=display_path, selector="html", line=html_line),
-                    actual_value=str(html_tag)[:120].split(">")[0] + ">",
-                    metrics={"missing_attribute": "dir"},
+                    actual_value=open_tag,
+                    metrics={
+                        "missing_attribute": "dir",
+                        "rtl_css_patch": {
+                            "before": open_tag,
+                            "after": f'<html lang="{declared_lang or "{{locale}}"}" dir="rtl">',
+                        },
+                    },
                 )
             elif declared_dir not in {"ltr", "rtl", "auto"} and not _DYNAMIC_TEMPLATE_RE.search(declared_dir):
                 add_defect(
@@ -340,7 +415,14 @@ def analyze_templates(
                         message=f"RTL language lang='{declared_lang}' requires dir=\"rtl\", found dir=\"{declared_dir}\".",
                         location=DefectLocation(file=display_path, selector="html", line=html_line),
                         actual_value=f'lang="{declared_lang}" dir="{declared_dir}"',
-                        metrics={"expected_dir": "rtl", "actual_dir": declared_dir},
+                        metrics={
+                            "expected_dir": "rtl",
+                            "actual_dir": declared_dir,
+                            "rtl_css_patch": {
+                                "before": open_tag,
+                                "after": f'<html lang="{declared_lang}" dir="rtl">',
+                            },
+                        },
                     )
                 elif base_lang not in RTL_LOCALES and declared_dir == "rtl":
                     add_defect(
@@ -349,17 +431,21 @@ def analyze_templates(
                         message=f"LTR language lang='{declared_lang}' conflicts with dir=\"rtl\".",
                         location=DefectLocation(file=display_path, selector="html", line=html_line),
                         actual_value=f'lang="{declared_lang}" dir="{declared_dir}"',
-                        metrics={"expected_dir": "ltr", "actual_dir": declared_dir},
+                        metrics={
+                            "expected_dir": "ltr",
+                            "actual_dir": declared_dir,
+                            "rtl_css_patch": {
+                                "before": open_tag,
+                                "after": f'<html lang="{declared_lang}" dir="ltr">',
+                            },
+                        },
                     )
 
         is_rtl_doc = declared_dir == "rtl" or (
             declared_lang is not None and normalize_base_lang(declared_lang) in RTL_LOCALES
         )
 
-        # Extract all CSS declarations from <style> and inline style=""
         css_decls = _extract_css_declarations(soup)
-
-        # Group declarations per rule selector+origin to avoid redundant symmetric checks
         seen_offset_pairs: set[tuple[str, str, Optional[int]]] = set()
         seen_overflow_rules: set[tuple[str, str]] = set()
 
@@ -374,6 +460,8 @@ def analyze_templates(
             # R07: Physical CSS properties
             if decl.prop in PHYSICAL_PROP_MAP:
                 logical_prop = PHYSICAL_PROP_MAP[decl.prop]
+                replacement = f"{logical_prop}: {decl.value};"
+                patch = _build_css_patch_snippet(decl, replacement)
                 add_defect(
                     rule_id="R07",
                     severity=Severity.HIGH,
@@ -383,11 +471,20 @@ def analyze_templates(
                     ),
                     location=loc,
                     actual_value=f"{decl.prop}: {decl.value}",
-                    metrics={"origin": decl.origin, "property": decl.prop, "logical_equivalent": logical_prop},
+                    metrics={
+                        "origin": decl.origin,
+                        "css_rule_selector": decl.css_rule_selector,
+                        "property": decl.prop,
+                        "logical_equivalent": logical_prop,
+                        "rtl_css_patch": patch,
+                    },
+                    suggested_fix=f"Replace `{patch['before']}` with `{patch['after']}`",
                 )
             elif decl.prop == "text-align" and re.sub(r"\s*!important\s*$", "", decl.value, flags=re.IGNORECASE).strip().lower() in {"left", "right"}:
                 val_clean = re.sub(r"\s*!important\s*$", "", decl.value, flags=re.IGNORECASE).strip().lower()
                 logical_align = "start" if val_clean == "left" else "end"
+                replacement = f"text-align: {logical_align};"
+                patch = _build_css_patch_snippet(decl, replacement)
                 add_defect(
                     rule_id="R07",
                     severity=Severity.HIGH,
@@ -397,12 +494,25 @@ def analyze_templates(
                     ),
                     location=loc,
                     actual_value=f"text-align: {decl.value}",
-                    metrics={"origin": decl.origin, "property": "text-align", "logical_equivalent": f"text-align: {logical_align}"},
+                    metrics={
+                        "origin": decl.origin,
+                        "css_rule_selector": decl.css_rule_selector,
+                        "property": "text-align",
+                        "logical_equivalent": f"text-align: {logical_align}",
+                        "rtl_css_patch": patch,
+                    },
+                    suggested_fix=f"Replace `{patch['before']}` with `{patch['after']}`",
                 )
             elif decl.prop in {"margin", "padding"}:
                 asym = _is_asymmetric_horizontal_shorthand(decl.value)
                 if asym:
                     right_v, left_v = asym
+                    parts = re.sub(r"\s*!important\s*$", "", decl.value.strip(), flags=re.IGNORECASE).split()
+                    logical_repl = (
+                        f"{decl.prop}-block: {parts[0]} {parts[2]}; "
+                        f"{decl.prop}-inline: {left_v} {right_v};"
+                    )
+                    patch = _build_css_patch_snippet(decl, logical_repl)
                     add_defect(
                         rule_id="R07",
                         severity=Severity.MEDIUM,
@@ -412,13 +522,23 @@ def analyze_templates(
                         ),
                         location=loc,
                         actual_value=f"{decl.prop}: {decl.value}",
-                        metrics={"origin": decl.origin, "property": decl.prop, "right": right_v, "left": left_v},
+                        metrics={
+                            "origin": decl.origin,
+                            "css_rule_selector": decl.css_rule_selector,
+                            "property": decl.prop,
+                            "right": right_v,
+                            "left": left_v,
+                            "rtl_css_patch": patch,
+                        },
+                        suggested_fix=f"Replace `{patch['before']}` with `{patch['after']}`",
                     )
 
             # R08: Mixed LTR/RTL floats, clears, physical offsets, direction overrides
-            clean_val = decl.value.lower().replace("!important", "").strip()
+            clean_val = re.sub(r"\s*!important\s*$", "", decl.value, flags=re.IGNORECASE).strip().lower()
             if decl.prop in {"float", "clear"} and clean_val in PHYSICAL_FLOAT_CLEAR_MAP:
                 logical_val = PHYSICAL_FLOAT_CLEAR_MAP[clean_val]
+                replacement = f"{decl.prop}: {logical_val};"
+                patch = _build_css_patch_snippet(decl, replacement)
                 add_defect(
                     rule_id="R08",
                     severity=Severity.HIGH,
@@ -428,10 +548,16 @@ def analyze_templates(
                     ),
                     location=loc,
                     actual_value=f"{decl.prop}: {decl.value}",
-                    metrics={"origin": decl.origin, "property": decl.prop, "logical_equivalent": f"{decl.prop}: {logical_val}"},
+                    metrics={
+                        "origin": decl.origin,
+                        "css_rule_selector": decl.css_rule_selector,
+                        "property": decl.prop,
+                        "logical_equivalent": f"{decl.prop}: {logical_val}",
+                        "rtl_css_patch": patch,
+                    },
+                    suggested_fix=f"Replace `{patch['before']}` with `{patch['after']}`",
                 )
             elif decl.prop in PHYSICAL_OFFSET_MAP:
-                # Allow symmetric full-bleed left: 0; right: 0;
                 left_val = decl.sibling_props.get("left", "").strip().lower()
                 right_val = decl.sibling_props.get("right", "").strip().lower()
                 if not (left_val in {"0", "0px"} and right_val in {"0", "0px"}):
@@ -439,6 +565,8 @@ def analyze_templates(
                     if pair_key not in seen_offset_pairs:
                         seen_offset_pairs.add(pair_key)
                         logical_offset = PHYSICAL_OFFSET_MAP[decl.prop]
+                        replacement = f"{logical_offset}: {decl.value};"
+                        patch = _build_css_patch_snippet(decl, replacement)
                         add_defect(
                             rule_id="R08",
                             severity=Severity.HIGH,
@@ -448,9 +576,17 @@ def analyze_templates(
                             ),
                             location=loc,
                             actual_value=f"{decl.prop}: {decl.value}",
-                            metrics={"origin": decl.origin, "property": decl.prop, "logical_equivalent": logical_offset},
+                            metrics={
+                                "origin": decl.origin,
+                                "css_rule_selector": decl.css_rule_selector,
+                                "property": decl.prop,
+                                "logical_equivalent": logical_offset,
+                                "rtl_css_patch": patch,
+                            },
+                            suggested_fix=f"Replace `{patch['before']}` with `{patch['after']}`",
                         )
             elif decl.prop == "direction" and clean_val == "ltr" and is_rtl_doc:
+                patch = _build_css_patch_snippet(decl, "direction: inherit; /* isolate LTR tokens via <bdi> */")
                 add_defect(
                     rule_id="R08",
                     severity=Severity.HIGH,
@@ -460,13 +596,18 @@ def analyze_templates(
                     ),
                     location=loc,
                     actual_value=f"direction: {decl.value}",
-                    metrics={"origin": decl.origin, "property": "direction"},
+                    metrics={
+                        "origin": decl.origin,
+                        "css_rule_selector": decl.css_rule_selector,
+                        "property": "direction",
+                        "rtl_css_patch": patch,
+                    },
+                    suggested_fix=f"Replace `{patch['before']}` with `{patch['after']}`",
                 )
 
             # R09: Fixed-width UI container & text overflow risks
             rule_key = (decl.selector, decl.origin)
             if rule_key not in seen_overflow_rules and decl.prop in {"width", "max-width", "height"}:
-                # Skip non-text media tags like <img> avatars or layout sidebars without clipping
                 if decl.tag_names and all(t in _MEDIA_OR_VOID_TAGS for t in decl.tag_names):
                     continue
 
@@ -510,6 +651,11 @@ def analyze_templates(
                             f"in '{worst['locale']}' ('{worst['target_text']}')."
                         )
 
+                    repl = (
+                        f"min-width: {decl.value}; width: auto; max-width: 100%; "
+                        f"padding-inline: 16px; white-space: normal; overflow-wrap: anywhere;"
+                    )
+                    patch = _build_css_patch_snippet(decl, repl)
                     add_defect(
                         rule_id="R09",
                         severity=Severity.HIGH,
@@ -521,15 +667,18 @@ def analyze_templates(
                         actual_value=f"{decl.prop}: {decl.value}",
                         metrics={
                             "origin": decl.origin,
+                            "css_rule_selector": decl.css_rule_selector,
                             "constraint": f"{decl.prop}: {decl.value}",
                             "white_space_nowrap": has_nowrap,
                             "overflow_hidden": has_clip,
                             "linked_i18n_keys": decl.i18n_keys,
+                            "rtl_css_patch": patch,
                             **cross_locale,
                         },
+                        suggested_fix=f"Replace `{patch['before']}` with `{patch['after']}`",
                     )
 
-        # R08 DOM-level checks on RTL templates: dir="ltr" conflicts, un-isolated LTR tokens, directional glyphs
+        # R08 DOM-level checks on RTL templates
         if is_rtl_doc:
             _check_rtl_dom_elements(soup, display_path, declared_lang, add_defect)
 
@@ -609,15 +758,15 @@ def _check_rtl_dom_elements(
     declared_lang: Optional[str],
     add_defect: Any,
 ) -> None:
-    """Detect inline dir='ltr' conflicts, un-isolated bidi tokens, and un-mirrored directional arrows."""
+    """Detect inline dir='ltr' conflicts, un-isolated bidi tokens (emails/numbers), and directional arrows."""
     body = soup.find("body") or soup
     for tag in body.find_all(True):
         if tag.name in {"script", "style"}:
             continue
         tag_line = getattr(tag, "sourceline", None)
-        selector = _format_tag_selector(tag)
+        selector = build_hierarchical_selector(tag)
 
-        # Conflicting dir="ltr" on block elements inside RTL document
+        # Conflicting dir="ltr" inside RTL document
         dir_attr = tag.get("dir")
         if (
             isinstance(dir_attr, str)
@@ -647,7 +796,7 @@ def _check_rtl_dom_elements(
                         metrics={"issue": "unmirrored_directional_icon"},
                     )
 
-        # Inspect direct text nodes (not descendant elements already checked)
+        # Direct text node checks
         direct_texts = [str(s) for s in tag.find_all(string=True, recursive=False)]
         joined_direct = " ".join(direct_texts).strip()
         if not joined_direct:
@@ -667,19 +816,21 @@ def _check_rtl_dom_elements(
                 metrics={"issue": "unmirrored_directional_glyph", "glyphs": glyphs},
             )
 
-        # Embedded LTR tokens (email / international phone / URL) without <bdi>
+        # Embedded LTR tokens (emails, phones, URLs, currency, IDs, multi-digit numbers) without <bdi>
         if tag.name not in {"bdi", "code", "pre", "a"} and _has_rtl_ancestor(tag):
             if not (isinstance(dir_attr, str) and dir_attr.strip().lower() == "ltr"):
-                bidi_tokens = _EMAIL_OR_PHONE_RE.findall(joined_direct)
+                stripped_vars = _TEMPLATE_VAR_RE.sub(" ", joined_direct)
+                bidi_tokens = _BIDI_EMBEDDED_LTR_RE.findall(stripped_vars)
                 if bidi_tokens:
+                    unique_tokens = list(dict.fromkeys(t.strip() for t in bidi_tokens if t.strip()))
                     add_defect(
                         rule_id="R08",
                         severity=Severity.MEDIUM,
                         message=(
-                            f"Embedded LTR data ({', '.join(bidi_tokens[:2])}) inside RTL element '{selector}' "
+                            f"Embedded LTR data ({', '.join(unique_tokens[:3])}) inside RTL element '{selector}' "
                             f"lacks <bdi> isolation, risking character reordering."
                         ),
                         location=DefectLocation(file=display_path, locale=declared_lang, selector=selector, line=tag_line),
                         actual_value=joined_direct[:120],
-                        metrics={"issue": "unisolated_bidi_tokens", "tokens": bidi_tokens},
+                        metrics={"issue": "unisolated_bidi_tokens", "tokens": unique_tokens},
                     )

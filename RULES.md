@@ -107,14 +107,15 @@ This document defines the complete **10-rule QA specification** enforced by the 
   4. Un-mirrored directional UI glyphs or classes (`→`, `←`, `chevron-right`, `arrow-left`) inside RTL contexts without RTL transform/logical replacement.
 - **Remediation**: Migrate to `inset-inline-*`, Flex/Grid logical order, `<bdi>` isolation for embedded LTR data, and RTL-aware icon mirroring.
 
-### R09 — Fixed-Width Container & Cross-Locale Overflow Risk
-- **Objective**: Prevent button, badge, tab, and card truncation when localized text expands (e.g., German `>40%` expansion).
+### R09 — Fixed-Width Container & Cross-Locale Overflow Risk (`src/dom_analyzer.py` + `src/simulator.py`)
+- **Objective**: Prevent button, badge, tab, and card truncation when localized text expands (including +35% simulated German expansion and >40% actual target expansion).
 - **Detection Logic**:
   1. Inspect `<style>` blocks and inline `style="..."` for rigid sizing patterns:
-     - Fixed pixel `width: <N>px` (especially `< 360px` on text-bearing components like buttons, cards, badges, nav items, inputs) without flexible `min-width` / `width: fit-content`.
+     - Fixed pixel `width: <N>px` (especially `< 300px` on text-bearing components like buttons, cards, badges, nav items, inputs) without flexible `min-width` / `width: fit-content`.
      - Truncation traps combining `max-width` or fixed `width` with `white-space: nowrap`, `overflow: hidden`, or `text-overflow: ellipsis`.
      - Rigid `height: <N>px` combined with `overflow: hidden`, which clips multi-line wrapped translations.
-  2. **Cross-Layer Correlation**: When an element carries `data-i18n="<key>"` (or a `<style>` rule targets a class attached to a `data-i18n` element), cross-reference the key against loaded target locales (e.g., `de.json`) to surface exact expansion ratios and overflow risk metrics.
+  2. **+35% German Expansion & RTL Simulation (`src/simulator.py`)**: Simulates +35% character length expansion (`ceil(chars * 1.35)`) against container width budgets (`px`) and simulates Urdu/Arabic RTL script rendering (checking `dir="rtl"`, matching `lang`, un-mirrored arrows, bidi tokens, and Nastaliq/Naskh clipping risks), mapped to exact hierarchical DOM selectors (`parent > child > leaf`).
+  3. **Cross-Layer Correlation**: When an element carries `data-i18n="<key>"` (or a `<style>` rule targets a class attached to a `data-i18n` element), cross-reference the key against loaded target locales (e.g., `de.json`) to surface exact expansion ratios and overflow risk metrics.
 - **Remediation**: Replace rigid `width` with `min-width` + `max-width: 100%`, allow `white-space: normal`, use `padding-inline`, and avoid fixed `height` with `overflow: hidden` on text blocks.
 
 ---
@@ -122,8 +123,10 @@ This document defines the complete **10-rule QA specification** enforced by the 
 ## AI-Assisted Quality & Repair Rule (`src/ai_repair.py`)
 
 ### R10 — AI-Assisted Semantic Fidelity, Cultural QA & Automated Repair
-- **Objective**: Catch subtle linguistic, cultural, bidirectional, and un-externalized UI defects beyond static pattern matching, and attach concrete remediation patches (`suggested_fix`) across all reported defects.
+- **Objective**: Draft context-aware, tone-constrained UI translations (`"concise, polite UI microcopy"`), catch subtle linguistic/cultural/bidi defects, enforce a strict **100% interpolation variable-preservation guardrail**, and attach structured `before` → `after` patch snippets across all reported defects.
+- **Strict Variable-Preservation Guardrail**:
+  - Extracts all baseline interpolation tokens (`{name}`, `{{user}}`, `{count}`, `%s`, `%d`, `%(name)s`, `${var}`) and guarantees 100% of them remain syntactically valid and intact in every drafted translation (auto-repairing unclosed/renamed/dropped tokens or falling back deterministically).
 - **Execution Modes**:
-  1. **Live LLM Mode (`gemini` or `openai`)**: Activated automatically when `GEMINI_API_KEY` / `GOOGLE_API_KEY` (via `google-genai`) or `OPENAI_API_KEY` (via `openai`) is present. Evaluates sample translations and template snippets for semantic drift, tone/formality mismatches, bidi punctuation reversal risks, and hardcoded non-i18n HTML copy, and returns structured JSON repairs.
-  2. **Clean Fallback / Mock Mode (`heuristic_fallback`)**: Activated automatically when no API key is configured (or if `--ai-mode fallback` is selected / an API call fails). Performs deterministic semantic & bidi punctuation checks (e.g., hardcoded HTML copy lacking `data-i18n`, un-isolated numeric/Latin runs or trailing punctuation hazards in RTL strings) and generates exact, context-aware repair patches for all `R01`–`R09` defects.
-- **Output Contract**: Every generated patch populates `suggested_fix`, `repair_confidence`, and `repair_mode` (`"llm"` or `"heuristic_fallback"`) in `reports/parity_report.json`.
+  1. **Live LLM Mode (`gemini` or `openai`)**: Activated automatically when `GEMINI_API_KEY` / `GOOGLE_API_KEY` (via `google-genai`) or `OPENAI_API_KEY` (via `openai`) is present. Evaluates sample translations and template snippets with tone and UI context constraints and passes all drafts through the variable-preservation guardrail.
+  2. **Clean Fallback / Mock Mode (`heuristic_fallback`)**: Activated automatically when no API key is configured (or if `--ai-mode fallback` is selected / an API call fails). Performs deterministic semantic & bidi punctuation checks and generates variable-safe translation patches and logical RTL CSS patches for all `R01`–`R09` defects.
+- **Output Contract**: Every generated patch populates `suggested_fix`, `repair_confidence`, `repair_mode` (`"llm"` or `"heuristic_fallback"`), `location.canonical_target`, and structured `PatchSnippet` entries in the JSON report.

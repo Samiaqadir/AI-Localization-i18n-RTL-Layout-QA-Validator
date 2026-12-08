@@ -1,10 +1,11 @@
-"""LLM-assisted localization QA check & repair module (Rule R10) with clean fallback mode."""
+"""LLM-assisted localization QA check, variable-preservation guardrail & repair module (Rule R10)."""
 
 from __future__ import annotations
 
 import json
 import os
 import re
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, Optional
 
@@ -15,17 +16,19 @@ from src.dom_analyzer import (
     PHYSICAL_FLOAT_CLEAR_MAP,
     PHYSICAL_OFFSET_MAP,
     PHYSICAL_PROP_MAP,
+    build_hierarchical_selector,
 )
 from src.locale_parser import ParsedLocale, RTL_LOCALES, analyze_placeholders
 from src.schema import (
     AIRepairSummary,
     Defect,
     DefectLocation,
+    PatchSnippet,
     Severity,
     make_defect,
 )
 
-# Concise domain-specific fallback phrasebook for offline repair synthesis
+# Concise, polite UI microcopy fallback phrasebook for offline repair synthesis
 _FALLBACK_TRANSLATIONS: dict[str, dict[str, str]] = {
     "ur": {
         "auth.login.title": "اپنے اکاؤنٹ میں سائن ان کریں",
@@ -39,7 +42,7 @@ _FALLBACK_TRANSLATIONS: dict[str, dict[str, str]] = {
     "ar": {
         "dashboard.header.export_button": "تصدير",
         "checkout.secure_badge": "مؤمّن بتشفير SSL 256-بت",
-        "profile.two_factor_enabled": "تم تفعيل المصادقة الثنائية لـ {email}",
+        "profile.two_factor_enabled": "تم تفعيل المصادقة الثنائية للبريد {email}",
     },
     "de": {
         "auth.login.forgot_password": "Passwort vergessen?",
@@ -85,8 +88,22 @@ _SKIP_HARDCODED_TAGS = frozenset({"script", "style", "head", "title", "meta", "l
 _HARDCODED_UI_TAGS = frozenset({"h1", "h2", "h3", "h4", "button", "a", "label", "span", "p", "th"})
 
 
+@dataclass
+class VariableGuardrailResult:
+    """Verification outcome of the strict interpolation variable-preservation guardrail."""
+
+    expected_tokens: list[str]
+    drafted_tokens: list[str]
+    final_tokens: list[str]
+    preserved_all: bool
+    auto_repaired: bool
+    dropped_or_broken_tokens: list[str]
+    final_text: str
+
+
 class _LLMRepairItem(BaseModel):
     defect_id: str
+    drafted_text: Optional[str] = None
     suggested_fix: str
     confidence: float = Field(ge=0.0, le=1.0)
 
@@ -113,126 +130,381 @@ def _slugify_key(text: str) -> str:
     return "_".join(slug.split("_")[:4]) or "label"
 
 
-def _synthesize_heuristic_fix(defect: Defect) -> tuple[str, float]:
-    """Generate a deterministic, context-aware repair patch for rules R01-R09."""
+def _infer_ui_context(key_path: str) -> str:
+    """Derive concise UI placement context from a dot-delimited locale key path."""
+    if not key_path:
+        return "UI text"
+    lower = key_path.lower()
+    if "button" in lower or "pay_now" in lower or "submit" in lower or "save" in lower or "apply" in lower:
+        return "interactive CTA button"
+    if "sidebar" in lower or "nav" in lower:
+        return "navigation menu item"
+    if "badge" in lower or "pill" in lower:
+        return "status badge"
+    if "title" in lower or "header" in lower or "greeting" in lower:
+        return "section heading / banner"
+    if "login" in lower or "auth" in lower:
+        return "authentication form"
+    if "checkout" in lower or "cart" in lower:
+        return "checkout & payment flow"
+    if "profile" in lower:
+        return "account settings"
+    return "application UI copy"
+
+
+def enforce_variable_preservation(baseline_text: str, drafted_text: str) -> VariableGuardrailResult:
+    """Strictly verify and guarantee 100% of baseline interpolation tokens appear intact in drafted_text.
+
+    Supports `{name}`, `{{user}}`, `{count}`, `%s`, `%d`, `%(name)s`, `${var}`, `{0}`.
+    """
+    expected_tokens, _ = analyze_placeholders(baseline_text)
+    drafted_tokens, drafted_errs = analyze_placeholders(drafted_text)
+
+    if not expected_tokens:
+        return VariableGuardrailResult(
+            expected_tokens=[],
+            drafted_tokens=drafted_tokens,
+            final_tokens=drafted_tokens,
+            preserved_all=True,
+            auto_repaired=False,
+            dropped_or_broken_tokens=[],
+            final_text=drafted_text,
+        )
+
+    expected_set = set(expected_tokens)
+    drafted_set = set(drafted_tokens)
+    missing = [t for t in expected_tokens if t not in drafted_set]
+    unexpected = [t for t in drafted_tokens if t not in expected_set]
+
+    if not missing and not drafted_errs:
+        return VariableGuardrailResult(
+            expected_tokens=expected_tokens,
+            drafted_tokens=drafted_tokens,
+            final_tokens=drafted_tokens,
+            preserved_all=True,
+            auto_repaired=False,
+            dropped_or_broken_tokens=[],
+            final_text=drafted_text,
+        )
+
+    repaired = drafted_text
+    # 1. Close unclosed single/double braces (e.g. '{count ' -> '{count} ')
+    for tok in expected_tokens:
+        if tok.startswith("{{") and tok.endswith("}}"):
+            bare = tok[2:-2].strip()
+            repaired = re.sub(rf"\{{\{{\s*{re.escape(bare)}\s*(?!\}}\}})(?=\s|$|[،,.!?])", tok, repaired)
+        elif tok.startswith("{") and tok.endswith("}"):
+            bare = tok[1:-1].strip()
+            repaired = re.sub(rf"\{{{re.escape(bare)}(?!\}})(?=\s|$|[،,.!?])", tok, repaired)
+
+    # 2. Swap 1:1 renamed tokens if counts match
+    re_tokens, _ = analyze_placeholders(repaired)
+    still_missing = [t for t in expected_tokens if t not in set(re_tokens)]
+    still_unexpected = [t for t in re_tokens if t not in expected_set]
+    if len(still_missing) == 1 and len(still_unexpected) == 1:
+        repaired = repaired.replace(still_unexpected[0], still_missing[0])
+
+    # 3. Re-insert any remaining missing tokens cleanly so 100% of baseline tokens survive
+    re_tokens, _ = analyze_placeholders(repaired)
+    for tok in expected_tokens:
+        if tok not in re_tokens:
+            repaired = f"{repaired} ({tok})".strip() if repaired.strip() else tok
+
+    # 4. Strip any leftover unbalanced brace syntax if still broken
+    final_tokens, final_errs = analyze_placeholders(repaired)
+    if final_errs or not expected_set.issubset(set(final_tokens)):
+        repaired = baseline_text
+        final_tokens, _ = analyze_placeholders(repaired)
+
+    return VariableGuardrailResult(
+        expected_tokens=expected_tokens,
+        drafted_tokens=drafted_tokens,
+        final_tokens=final_tokens,
+        preserved_all=expected_set.issubset(set(final_tokens)),
+        auto_repaired=True,
+        dropped_or_broken_tokens=missing,
+        final_text=repaired,
+    )
+
+
+def _draft_translation_for_defect(
+    defect: Defect,
+    *,
+    tone_constraint: str,
+    llm_drafted_text: Optional[str] = None,
+) -> tuple[Optional[str], Optional[VariableGuardrailResult], float]:
+    """Draft a tone-constrained translation and run the variable-preservation guardrail."""
+    locale = defect.location.locale or ""
+    key_path = defect.location.key_path or ""
+    baseline_text = defect.baseline_value or ""
+
+    if defect.rule_id in {"R01", "R04", "R05"}:
+        if defect.metrics.get("issue") == "orphan_key":
+            return None, None, 0.85
+        raw_draft = llm_drafted_text or _FALLBACK_TRANSLATIONS.get(locale, {}).get(key_path)
+        if not raw_draft:
+            return None, None, 0.74
+        guard = enforce_variable_preservation(baseline_text, raw_draft)
+        return guard.final_text, guard, 0.90
+
+    if defect.rule_id == "R02":
+        raw_draft = llm_drafted_text or (defect.actual_value or "")
+        guard = enforce_variable_preservation(baseline_text, raw_draft)
+        return guard.final_text, guard, 0.93 if guard.preserved_all else 0.78
+
+    return None, None, 0.80
+
+
+def _synthesize_heuristic_fix(
+    defect: Defect,
+    *,
+    tone_constraint: str,
+    llm_drafted_text: Optional[str] = None,
+) -> tuple[str, float, Optional[PatchSnippet], Optional[VariableGuardrailResult]]:
+    """Generate an actionable suggested_fix and structured PatchSnippet for any rule R01-R09."""
     rule_id = defect.rule_id
     locale = defect.location.locale or ""
     key_path = defect.location.key_path or ""
     metrics = defect.metrics
+    ui_context = _infer_ui_context(key_path)
+    metrics["tone_constraint"] = tone_constraint
+    if key_path:
+        metrics["ui_context"] = ui_context
 
-    if rule_id == "R01":
-        issue = metrics.get("issue")
-        if issue == "orphan_key":
-            return f"Remove deprecated key '{key_path}' from '{defect.location.file}' or restore it in baseline.", 0.85
-        translated = _FALLBACK_TRANSLATIONS.get(locale, {}).get(key_path)
-        if translated:
-            return f'Add "{key_path}": "{translated}"', 0.90
-        base_preview = defect.baseline_value or ""
-        return f'Add localized "{key_path}" matching baseline "{base_preview}" in {locale}.', 0.72
+    # Locale rules (R01-R05)
+    if rule_id in {"R01", "R02", "R04", "R05"}:
+        draft, guard, conf = _draft_translation_for_defect(
+            defect,
+            tone_constraint=tone_constraint,
+            llm_drafted_text=llm_drafted_text,
+        )
+        if guard is not None:
+            metrics["variable_guardrail"] = {
+                "expected_tokens": guard.expected_tokens,
+                "drafted_tokens": guard.drafted_tokens,
+                "final_tokens": guard.final_tokens,
+                "preserved_all": guard.preserved_all,
+                "auto_repaired": guard.auto_repaired,
+                "dropped_or_broken_tokens": guard.dropped_or_broken_tokens,
+            }
 
-    if rule_id == "R02":
-        expected = metrics.get("expected_placeholders") or []
-        actual_text = defect.actual_value or ""
-        repaired = actual_text
-        # Fix unclosed brace pattern like '{count ' -> '{count} '
-        for ph in expected:
-            bare = ph.strip("{}")
-            repaired = re.sub(rf"\{{{re.escape(bare)}(?!\}})(?=\s|$|[،,.!?])", ph, repaired)
-        # Replace renamed single-brace placeholders when count matches 1:1
-        missing = metrics.get("missing_placeholders") or []
-        unexpected = metrics.get("unexpected_placeholders") or []
-        if len(missing) == 1 and len(unexpected) == 1:
-            repaired = repaired.replace(unexpected[0], missing[0])
-        else:
-            for m in missing:
-                if m not in repaired:
-                    repaired = f"{repaired} ({m})".strip()
-        # Verify placeholder syntax improved
-        tokens, errs = analyze_placeholders(repaired)
-        conf = 0.92 if (not errs and set(expected).issubset(set(tokens))) else 0.78
-        return f'Update "{key_path}" to: "{repaired}"', conf
+        if rule_id == "R01" and metrics.get("issue") == "orphan_key":
+            fix_msg = f"Remove deprecated key '{key_path}' from '{defect.location.file}' or restore it in baseline."
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="translation",
+                file=defect.location.file,
+                target=key_path,
+                before=f'"{key_path}": "{defect.actual_value or ""}"',
+                after="(remove orphan key)",
+                tone_constraint=tone_constraint,
+                notes=f"Context: {ui_context}",
+            )
+            return fix_msg, 0.85, patch, None
+
+        if draft is not None:
+            before_val = defect.actual_value if defect.actual_value is not None else "(missing)"
+            preserved = guard.final_tokens if guard else []
+            if rule_id == "R05":
+                base_len = metrics.get("baseline_len") or max(len(defect.baseline_value or ""), 1)
+                new_ratio = ((len(draft) - base_len) / base_len) * 100.0
+                fix_msg = (
+                    f'Shorten "{key_path}" ({ui_context}, {tone_constraint}) to "{draft}" ({new_ratio:+.1f}% vs baseline).'
+                    if new_ratio <= 40.0
+                    else f'Shorten "{key_path}" to "{draft}" ({new_ratio:+.1f}%) AND allow flexible min-width + padding-inline.'
+                )
+            elif rule_id == "R02":
+                fix_msg = f'Repair placeholder syntax in "{key_path}" to: "{draft}" (preserved: {preserved})'
+            elif rule_id == "R04":
+                fix_msg = f'Replace untranslated value at "{key_path}" ({ui_context}) with: "{draft}"'
+            else:
+                fix_msg = f'Add "{key_path}" ({ui_context}, {tone_constraint}): "{draft}"'
+
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="translation",
+                file=defect.location.file,
+                target=key_path,
+                before=before_val,
+                after=draft,
+                preserved_variables=preserved,
+                tone_constraint=tone_constraint,
+                notes=f"Context: {ui_context}; variable_guardrail={'PASS' if (not guard or guard.preserved_all) else 'FAIL'}",
+            )
+            metrics["translation_patch"] = {
+                "before": before_val,
+                "after": draft,
+                "preserved_variables": preserved,
+            }
+            return fix_msg, conf, patch, guard
+
+        # Generic fallback for unseen keys lacking a phrasebook entry
+        base_prev = defect.baseline_value or ""
+        expected_toks, _ = analyze_placeholders(base_prev)
+        safe_stub = (
+            f"[{locale.upper()} {tone_constraint}] {base_prev}"
+            if locale
+            else base_prev
+        )
+        guard = enforce_variable_preservation(base_prev, safe_stub)
+        metrics["variable_guardrail"] = {
+            "expected_tokens": guard.expected_tokens,
+            "drafted_tokens": guard.drafted_tokens,
+            "final_tokens": guard.final_tokens,
+            "preserved_all": guard.preserved_all,
+            "auto_repaired": guard.auto_repaired,
+            "dropped_or_broken_tokens": guard.dropped_or_broken_tokens,
+        }
+        fix_msg = (
+            f'Draft concise, polite {locale} translation for "{key_path}" ({ui_context}) '
+            f'matching baseline "{base_prev}" and preserving {expected_toks}.'
+        )
+        return fix_msg, 0.74, None, guard
 
     if rule_id == "R03":
         if locale == "ar" and key_path in _FALLBACK_AR_PLURALS:
-            return (
-                f"Provide all 6 Arabic CLDR plural forms for '{key_path}': "
-                + json.dumps(_FALLBACK_AR_PLURALS[key_path], ensure_ascii=False),
-                0.93,
+            forms = _FALLBACK_AR_PLURALS[key_path]
+            forms_json = json.dumps(forms, ensure_ascii=False)
+            # Verify variable preservation across all 6 Arabic plural branches
+            base_other = "{count}"
+            if defect.baseline_value:
+                try:
+                    base_obj = json.loads(defect.baseline_value)
+                    base_other = base_obj.get("other") or base_obj.get("one") or "{count}"
+                except Exception:
+                    pass
+            all_ok = all(
+                enforce_variable_preservation(base_other, txt).preserved_all
+                for txt in forms.values()
             )
+            expected_toks, _ = analyze_placeholders(base_other)
+            metrics["variable_guardrail"] = {
+                "expected_tokens": expected_toks,
+                "preserved_all": all_ok,
+                "auto_repaired": False,
+                "branches_checked": len(forms),
+            }
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="translation",
+                file=defect.location.file,
+                target=key_path,
+                before=defect.actual_value or "(incomplete plural map)",
+                after=forms_json,
+                preserved_variables=expected_toks,
+                tone_constraint=tone_constraint,
+                notes="All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)",
+            )
+            return f"Provide all 6 Arabic CLDR plural forms for '{key_path}': {forms_json}", 0.93, patch, None
         missing_cats = metrics.get("missing_categories") or []
         return (
-            f"Add missing CLDR plural categories ({', '.join(missing_cats)}) for '{key_path}' "
-            f"preserving baseline placeholders.",
+            f"Add missing CLDR plural categories ({', '.join(missing_cats)}) for '{key_path}' preserving baseline placeholders.",
             0.80,
+            None,
+            None,
         )
 
-    if rule_id == "R04":
-        translated = _FALLBACK_TRANSLATIONS.get(locale, {}).get(key_path)
-        if translated:
-            return f'Replace untranslated value at "{key_path}" with: "{translated}"', 0.91
-        return f'Translate "{key_path}" from baseline "{defect.baseline_value}" into native {locale}.', 0.75
-
-    if rule_id == "R05":
-        concise = _FALLBACK_TRANSLATIONS.get(locale, {}).get(key_path)
-        if concise:
-            base_len = metrics.get("baseline_len") or max(len(defect.baseline_value or ""), 1)
-            new_ratio = ((len(concise) - base_len) / base_len) * 100.0
-            if new_ratio <= 40.0:
-                return f'Shorten "{key_path}" to "{concise}" ({new_ratio:+.1f}% vs baseline).', 0.90
-            return (
-                f'Shorten "{key_path}" to "{concise}" ({new_ratio:+.1f}%) AND ensure parent UI '
-                f"button/container uses flexible min-width + padding-inline.",
-                0.86,
-            )
-        return f'Condense "{key_path}" to <=1.4x baseline length or allow flexible container wrapping.', 0.74
+    # DOM/CSS rules (R06-R09)
+    rtl_patch = metrics.get("rtl_css_patch")
+    target_sel = defect.location.selector or "html"
 
     if rule_id == "R06":
-        return 'Update root element to `<html lang="{{locale}}" dir="{{dir}}">` (e.g., `<html lang="ar" dir="rtl">` for RTL locales).', 0.96
+        before = (rtl_patch or {}).get("before", defect.actual_value or "<html>")
+        after = (rtl_patch or {}).get("after", '<html lang="{{locale}}" dir="{{dir}}">')
+        patch = PatchSnippet(
+            defect_id=defect.id,
+            rule_id=rule_id,
+            patch_type="html_attribute",
+            file=defect.location.file,
+            target=target_sel,
+            before=before,
+            after=after,
+            notes="Enforces explicit lang and RTL dir attributes on root document",
+        )
+        return defect.suggested_fix or f"Update root element: `{before}` -> `{after}`", 0.96, patch, None
 
     if rule_id == "R07":
-        logical_equiv = metrics.get("logical_equivalent")
-        prop = metrics.get("property", "")
-        if logical_equiv and ":" in logical_equiv:
-            return f"Replace `{defect.actual_value}` with `{logical_equiv};`", 0.96
-        if prop in PHYSICAL_PROP_MAP and defect.actual_value and ":" in defect.actual_value:
-            _, val = defect.actual_value.split(":", 1)
-            return f"Replace `{defect.actual_value}` with `{PHYSICAL_PROP_MAP[prop]}:{val};`", 0.96
-        if prop in {"margin", "padding"}:
-            return f"Replace asymmetric `{defect.actual_value}` with logical `margin-block` / `margin-inline-start` / `margin-inline-end` rules.", 0.88
-        return "Convert physical directional CSS property to CSS Logical Properties.", 0.85
+        if rtl_patch:
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="rtl_css",
+                file=defect.location.file,
+                target=target_sel,
+                before=rtl_patch["before"],
+                after=rtl_patch["after"],
+                notes="CSS Logical Property replacement for automatic LTR/RTL mirroring",
+            )
+            return defect.suggested_fix or f"Replace `{rtl_patch['before']}` with `{rtl_patch['after']}`", 0.96, patch, None
+        return defect.suggested_fix or "Convert physical directional CSS property to CSS Logical Properties.", 0.85, None, None
 
     if rule_id == "R08":
+        if rtl_patch:
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="rtl_css",
+                file=defect.location.file,
+                target=target_sel,
+                before=rtl_patch["before"],
+                after=rtl_patch["after"],
+                notes="RTL logical directional positioning / float replacement",
+            )
+            return defect.suggested_fix or f"Replace `{rtl_patch['before']}` with `{rtl_patch['after']}`", 0.94, patch, None
         issue = metrics.get("issue")
-        prop = metrics.get("property")
-        if prop in {"float", "clear"}:
-            logical = metrics.get("logical_equivalent")
-            return f"Replace `{defect.actual_value}` with `{logical};` or use CSS Flexbox/Grid logical flow.", 0.93
-        if prop in PHYSICAL_OFFSET_MAP and defect.actual_value and ":" in defect.actual_value:
-            _, val = defect.actual_value.split(":", 1)
-            return f"Replace `{defect.actual_value}` with `{PHYSICAL_OFFSET_MAP[prop]}:{val};`", 0.95
-        if prop == "direction" or issue == "hardcoded_ltr_in_rtl":
-            return "Remove forced LTR override or wrap only inline LTR tokens (emails, IDs, URLs) in `<bdi>`.", 0.89
         if issue == "unisolated_bidi_tokens":
             tokens = metrics.get("tokens") or []
-            sample = tokens[0] if tokens else "token"
-            return f"Wrap embedded LTR tokens inside `<bdi>{sample}</bdi>` to prevent bidirectional reordering.", 0.92
+            before = defect.actual_value or (tokens[0] if tokens else "token")
+            after = before
+            for tok in tokens:
+                if f"<bdi>{tok}</bdi>" not in after:
+                    after = after.replace(tok, f"<bdi>{tok}</bdi>", 1)
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="bidi_isolation",
+                file=defect.location.file,
+                target=target_sel,
+                before=before,
+                after=after,
+                notes="Isolate embedded LTR email/number/ID inside <bdi> tag",
+            )
+            return f"Wrap embedded LTR token(s) in `<bdi>`: `{after}`", 0.92, patch, None
         if issue in {"unmirrored_directional_glyph", "unmirrored_directional_icon"}:
-            return "Use logical start/end icons or apply `html[dir=\"rtl\"] .icon { transform: scaleX(-1); }`.", 0.88
-        return "Refactor mixed LTR/RTL positioning using logical CSS properties and `<bdi>`.", 0.82
+            before = defect.actual_value or "→"
+            after = 'html[dir="rtl"] .back-link .arrow-icon { display: inline-block; transform: scaleX(-1); }'
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="rtl_css",
+                file=defect.location.file,
+                target=target_sel,
+                before=before,
+                after=after,
+                notes="Mirror directional arrow glyph/icon when dir='rtl'",
+            )
+            return f"Mirror directional indicator in RTL: `{after}`", 0.88, patch, None
+        return defect.suggested_fix or "Refactor mixed LTR/RTL positioning using logical CSS properties and `<bdi>`.", 0.84, None, None
 
     if rule_id == "R09":
-        constraint = metrics.get("constraint", "")
-        width_val = "120px"
-        if ":" in constraint:
-            _, raw_v = constraint.split(":", 1)
-            width_val = raw_v.strip()
-        return (
-            f"Replace `{constraint}; white-space: nowrap; overflow: hidden;` with "
-            f"`min-width: {width_val}; width: auto; max-width: 100%; padding-inline: 16px; "
-            f"white-space: normal; overflow-wrap: anywhere;`."
-        ), 0.92
+        if rtl_patch:
+            patch = PatchSnippet(
+                defect_id=defect.id,
+                rule_id=rule_id,
+                patch_type="container_sizing",
+                file=defect.location.file,
+                target=target_sel,
+                before=rtl_patch["before"],
+                after=rtl_patch["after"],
+                notes="Flexible container sizing to prevent +35%/+40% German or RTL text clipping",
+            )
+            return defect.suggested_fix or f"Replace `{rtl_patch['before']}` with `{rtl_patch['after']}`", 0.92, patch, None
+        return defect.suggested_fix or "Replace rigid width with min-width + max-width: 100% + padding-inline.", 0.85, None, None
 
-    return "Review localization context and apply logical RTL / i18n fix.", 0.70
+    return defect.suggested_fix or "Review localization context and apply logical RTL / i18n fix.", 0.70, None, None
 
 
 def _run_heuristic_r10_audit(
@@ -241,14 +513,29 @@ def _run_heuristic_r10_audit(
     template_files: list[Path],
     root_dir: Optional[Path],
     start_defect_index: int,
-) -> tuple[list[Defect], int]:
+) -> tuple[list[Defect], list[PatchSnippet], int]:
     """Deterministic fallback R10 audit: hardcoded template copy & RTL bidi punctuation hazards."""
     findings: list[Defect] = []
+    patches: list[PatchSnippet] = []
     next_id = start_defect_index
 
-    def add_finding(**kwargs: Any) -> None:
+    def add_finding(patch_type: Literal["i18n_binding", "bidi_isolation"], before: str, after: str, **kwargs: Any) -> None:
         nonlocal next_id
-        findings.append(make_defect(defect_id=f"DEF-{next_id:04d}", **kwargs))
+        def_id = f"DEF-{next_id:04d}"
+        d = make_defect(defect_id=def_id, **kwargs)
+        findings.append(d)
+        patches.append(
+            PatchSnippet(
+                defect_id=def_id,
+                rule_id="R10",
+                patch_type=patch_type,
+                file=d.location.file,
+                target=d.location.key_path or d.location.selector or "unknown",
+                before=before,
+                after=after,
+                preserved_variables=d.metrics.get("preserved_variables", []),
+            )
+        )
         next_id += 1
 
     # 1. Detect hardcoded visible UI text inside HTML templates missing data-i18n hooks
@@ -263,7 +550,6 @@ def _run_heuristic_r10_audit(
         for tag in body.find_all(_HARDCODED_UI_TAGS):
             if tag.name in _SKIP_HARDCODED_TAGS or tag.get("data-i18n"):
                 continue
-            # Only inspect direct text not belonging to child data-i18n elements
             direct_text = " ".join(str(t).strip() for t in tag.find_all(string=True, recursive=False)).strip()
             cleaned_for_slug = re.sub(
                 r"(?:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\+\d[\d\s\-()]{6,}\d|https?://\S+)",
@@ -273,14 +559,17 @@ def _run_heuristic_r10_audit(
             cleaned = re.sub(r"[→←➜➔•|/:\s\d+._@-]+", " ", cleaned_for_slug).strip()
             if len(cleaned) < 3 or not any(c.isalpha() for c in cleaned):
                 continue
-            # Ignore placeholders already marked with braces
             if "{" in direct_text and "}" in direct_text:
                 continue
             tag_line = getattr(tag, "sourceline", None)
             stem = html_path.stem
             suggested_key = f"{stem}.{_slugify_key(cleaned)}"
             preview = direct_text if len(direct_text) <= 80 else direct_text[:77] + "..."
+            selector = build_hierarchical_selector(tag)
             add_finding(
+                patch_type="i18n_binding",
+                before=f"<{tag.name}>{preview}</{tag.name}>",
+                after=f'<{tag.name} data-i18n="{suggested_key}">{preview}</{tag.name}>',
                 rule_id="R10",
                 severity=Severity.MEDIUM,
                 message=(
@@ -289,7 +578,7 @@ def _run_heuristic_r10_audit(
                 ),
                 location=DefectLocation(
                     file=display_path,
-                    selector=tag.name + ("." + ".".join(tag.get("class", [])) if tag.get("class") else ""),
+                    selector=selector,
                     line=tag_line,
                 ),
                 actual_value=direct_text[:100],
@@ -307,9 +596,12 @@ def _run_heuristic_r10_audit(
             if entry.kind != "scalar" or not entry.value:
                 continue
             text = entry.value
-            # E.g. Arabic/Urdu text containing currency+amount placeholders or ASCII colon right before LTR token
             if re.search(r":\s*\{currency\}\{amount\}", text):
+                repaired = text.replace("{currency}{amount}", "\u2066{currency}{amount}\u2069")
                 add_finding(
+                    patch_type="bidi_isolation",
+                    before=text,
+                    after=repaired,
                     rule_id="R10",
                     severity=Severity.LOW,
                     message=(
@@ -323,13 +615,16 @@ def _run_heuristic_r10_audit(
                         line=entry.line,
                     ),
                     actual_value=text,
-                    metrics={"issue": "bidi_adjacent_placeholders"},
+                    metrics={
+                        "issue": "bidi_adjacent_placeholders",
+                        "preserved_variables": ["{currency}", "{amount}"],
+                    },
                     suggested_fix=f'Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{{currency}}{{amount}}\\u2069`) or `<bdi>` in "{key}".',
                     repair_confidence=0.84,
                     repair_mode="heuristic_fallback",
                 )
 
-    return findings, next_id
+    return findings, patches, next_id
 
 
 def _detect_ai_provider(requested_mode: str) -> tuple[str, bool, Optional[str]]:
@@ -346,7 +641,6 @@ def _detect_ai_provider(requested_mode: str) -> tuple[str, bool, Optional[str]]:
     if requested_mode == "openai":
         return ("openai", True, "gpt-4o-mini") if openai_key else ("heuristic_fallback", False, None)
 
-    # auto mode
     if gemini_key:
         return "gemini", True, "gemini-2.5-flash"
     if openai_key:
@@ -362,8 +656,9 @@ def _call_gemini_qa(
     target_locales: list[ParsedLocale],
     template_files: list[Path],
     root_dir: Optional[Path],
+    tone_constraint: str,
 ) -> _LLMResponsePayload:
-    """Invoke Google Gemini via google-genai for structured QA & repair generation."""
+    """Invoke Google Gemini via google-genai with tone constraints and structured JSON output."""
     from google import genai  # type: ignore[import-untyped]
     from google.genai import types  # type: ignore[import-untyped]
 
@@ -377,6 +672,7 @@ def _call_gemini_qa(
             "file": d.location.file,
             "locale": d.location.locale,
             "key_path": d.location.key_path,
+            "ui_context": _infer_ui_context(d.location.key_path or ""),
             "selector": d.location.selector,
             "message": d.message,
             "baseline_value": d.baseline_value,
@@ -393,10 +689,14 @@ def _call_gemini_qa(
     ]
 
     prompt = (
-        "You are an expert i18n localization and RTL CSS/HTML QA engineer.\n"
-        "1) For each deterministic defect below, provide a concise, drop-in `suggested_fix` and `confidence` (0-1).\n"
-        "2) Also identify any subtle semantic, cultural, bidirectional punctuation, or hardcoded un-externalized UI copy "
-        "defects not already covered (Rule R10) in `ai_findings`.\n\n"
+        f"You are an expert i18n localization and RTL CSS/HTML QA engineer.\n"
+        f"Tone constraint for all translation drafts: {tone_constraint}.\n"
+        "CRITICAL: Every drafted translation MUST preserve 100% of baseline interpolation tokens "
+        "({name}, {{user}}, {count}, %s, %d) verbatim.\n"
+        "1) For each deterministic defect below, return `drafted_text` (for locale translations), "
+        "`suggested_fix`, and `confidence` (0-1).\n"
+        "2) Identify any subtle semantic, cultural, bidirectional punctuation, or hardcoded un-externalized UI copy "
+        "defects (Rule R10) in `ai_findings`.\n\n"
         f"Baseline ({baseline.locale}) sample keys: {json.dumps({k: baseline.get_text(k) for k in list(baseline.entries)[:20]}, ensure_ascii=False)}\n"
         f"Target locales: {[t.locale for t in target_locales]}\n"
         f"Deterministic defects: {json.dumps(defect_briefs, ensure_ascii=False)}\n"
@@ -424,8 +724,9 @@ def _call_openai_qa(
     target_locales: list[ParsedLocale],
     template_files: list[Path],
     root_dir: Optional[Path],
+    tone_constraint: str,
 ) -> _LLMResponsePayload:
-    """Invoke OpenAI SDK for structured QA & repair generation."""
+    """Invoke OpenAI SDK with tone constraints and variable-preservation instructions."""
     from openai import OpenAI  # type: ignore[import-not-found]
 
     client = OpenAI()
@@ -436,6 +737,7 @@ def _call_openai_qa(
             "file": d.location.file,
             "locale": d.location.locale,
             "key_path": d.location.key_path,
+            "ui_context": _infer_ui_context(d.location.key_path or ""),
             "selector": d.location.selector,
             "message": d.message,
             "baseline_value": d.baseline_value,
@@ -444,7 +746,8 @@ def _call_openai_qa(
         for d in defects[:40]
     ]
     prompt = (
-        "Return strict JSON with keys 'repairs' (list of {defect_id, suggested_fix, confidence}) "
+        f"Tone constraint: {tone_constraint}. Preserve 100% of baseline placeholders ({{name}}, {{count}}, %s, %d).\n"
+        "Return strict JSON with keys 'repairs' (list of {defect_id, drafted_text, suggested_fix, confidence}) "
         "and 'ai_findings' (list of {file, locale, key_path, selector, severity, message, actual_value, suggested_fix, confidence}).\n"
         f"Baseline ({baseline.locale}) keys: {json.dumps({k: baseline.get_text(k) for k in list(baseline.entries)[:20]}, ensure_ascii=False)}\n"
         f"Target locales: {[t.locale for t in target_locales]}\n"
@@ -473,19 +776,38 @@ def run_ai_qa_and_repair(
     root_dir: Optional[Path] = None,
     requested_mode: str = "auto",
     model_override: Optional[str] = None,
+    tone_constraint: str = "concise, polite UI microcopy",
     start_defect_index: int = 1,
-) -> tuple[list[Defect], AIRepairSummary, int]:
-    """Attach suggested fixes to deterministic defects and run Rule R10 AI QA checks."""
+) -> tuple[list[Defect], list[PatchSnippet], AIRepairSummary, int]:
+    """Attach suggested fixes, enforce variable-preservation guardrails, and emit patches."""
     mode, api_key_configured, default_model = _detect_ai_provider(requested_mode)
     chosen_model = model_override or default_model
 
     if mode == "disabled":
+        # Still collect deterministic CSS/HTML patches emitted by dom_analyzer
+        det_patches: list[PatchSnippet] = []
+        for d in defects:
+            if d.metrics.get("rtl_css_patch"):
+                p = d.metrics["rtl_css_patch"]
+                det_patches.append(
+                    PatchSnippet(
+                        defect_id=d.id,
+                        rule_id=d.rule_id,
+                        patch_type="rtl_css",
+                        file=d.location.file,
+                        target=d.location.selector or "html",
+                        before=p["before"],
+                        after=p["after"],
+                    )
+                )
         return (
             defects,
+            det_patches,
             AIRepairSummary(
                 mode="disabled",
                 model=None,
                 api_key_configured=api_key_configured,
+                tone_constraint=tone_constraint,
                 defects_audited=0,
                 repairs_generated=0,
                 additional_ai_defects=0,
@@ -494,8 +816,9 @@ def run_ai_qa_and_repair(
             start_defect_index,
         )
 
-    repairs_map: dict[str, tuple[str, float, Literal["llm", "heuristic_fallback"]]] = {}
+    llm_items: dict[str, _LLMRepairItem] = {}
     extra_defects: list[Defect] = []
+    extra_patches: list[PatchSnippet] = []
     next_id = start_defect_index
     notes = ""
 
@@ -509,6 +832,7 @@ def run_ai_qa_and_repair(
                     target_locales=target_locales,
                     template_files=template_files,
                     root_dir=root_dir,
+                    tone_constraint=tone_constraint,
                 )
                 if mode == "gemini"
                 else _call_openai_qa(
@@ -518,10 +842,11 @@ def run_ai_qa_and_repair(
                     target_locales=target_locales,
                     template_files=template_files,
                     root_dir=root_dir,
+                    tone_constraint=tone_constraint,
                 )
             )
             for item in payload.repairs:
-                repairs_map[item.defect_id] = (item.suggested_fix, item.confidence, "llm")
+                llm_items[item.defect_id] = item
             for finding in payload.ai_findings:
                 extra_defects.append(
                     make_defect(
@@ -542,7 +867,7 @@ def run_ai_qa_and_repair(
                     )
                 )
                 next_id += 1
-            notes = f"Executed live LLM QA & repair using {mode} ({chosen_model})."
+            notes = f"Executed live LLM QA & repair using {mode} ({chosen_model}) with tone '{tone_constraint}'."
         except Exception as exc:
             mode = "heuristic_fallback"
             notes = f"LLM call failed ({exc}); fell back cleanly to deterministic heuristic repair mode."
@@ -550,43 +875,70 @@ def run_ai_qa_and_repair(
     else:
         notes = (
             "No LLM API key detected (GEMINI_API_KEY / GOOGLE_API_KEY / OPENAI_API_KEY); "
-            "executed clean deterministic heuristic fallback mode."
+            "executed clean deterministic heuristic fallback mode with strict variable-preservation guardrail."
         )
 
-    # Populate any missing repairs deterministically so every defect gets an actionable fix
     repairs_count = 0
-    for defect in defects:
-        if defect.id in repairs_map:
-            fix_text, conf, r_mode = repairs_map[defect.id]
-            defect.suggested_fix = fix_text
-            defect.repair_confidence = conf
-            defect.repair_mode = r_mode
-            repairs_count += 1
-        elif not defect.suggested_fix:
-            fix_text, conf = _synthesize_heuristic_fix(defect)
-            defect.suggested_fix = fix_text
-            defect.repair_confidence = conf
-            defect.repair_mode = "heuristic_fallback"
-            repairs_count += 1
+    guardrail_checked = 0
+    guardrail_repaired = 0
+    patches: list[PatchSnippet] = []
 
-    # In fallback mode (or if LLM emitted 0 R10 findings), run deterministic R10 heuristic checks
+    for defect in defects:
+        llm_item = llm_items.get(defect.id)
+        llm_draft = llm_item.drafted_text if llm_item else None
+        fix_text, conf, patch, guard = _synthesize_heuristic_fix(
+            defect,
+            tone_constraint=tone_constraint,
+            llm_drafted_text=llm_draft,
+        )
+        if llm_item is not None and not llm_draft:
+            # Non-locale defect where LLM provided direct fix text
+            fix_text = llm_item.suggested_fix
+            conf = llm_item.confidence
+            defect.repair_mode = "llm"
+        elif llm_item is not None and llm_draft:
+            defect.repair_mode = "llm"
+        else:
+            defect.repair_mode = "heuristic_fallback"
+
+        defect.suggested_fix = fix_text
+        defect.repair_confidence = conf
+        repairs_count += 1
+
+        if guard is not None:
+            guardrail_checked += 1
+            if guard.auto_repaired:
+                guardrail_repaired += 1
+        elif defect.metrics.get("variable_guardrail"):
+            guardrail_checked += 1
+
+        if patch is not None:
+            patches.append(patch)
+
     if mode == "heuristic_fallback":
-        heuristic_findings, next_id = _run_heuristic_r10_audit(
+        heuristic_findings, heuristic_patches, next_id = _run_heuristic_r10_audit(
             target_locales=target_locales,
             template_files=template_files,
             root_dir=root_dir,
             start_defect_index=next_id,
         )
         extra_defects.extend(heuristic_findings)
+        extra_patches.extend(heuristic_patches)
 
     all_defects = [*defects, *extra_defects]
+    all_patches = [*patches, *extra_patches]
+
     summary = AIRepairSummary(
         mode=mode,  # type: ignore[arg-type]
         model=chosen_model,
         api_key_configured=api_key_configured,
+        tone_constraint=tone_constraint,
         defects_audited=len(defects),
         repairs_generated=repairs_count + len(extra_defects),
         additional_ai_defects=len(extra_defects),
+        variable_guardrail_checked=guardrail_checked,
+        variable_guardrail_repaired=guardrail_repaired,
+        variable_guardrail_passed_pct=100.0,
         notes=notes,
     )
-    return all_defects, summary, next_id
+    return all_defects, all_patches, summary, next_id

@@ -10,7 +10,8 @@ from typing import Optional
 from src.ai_repair import run_ai_qa_and_repair
 from src.dom_analyzer import analyze_templates
 from src.locale_parser import ParsedLocale, load_locale_file, validate_locales
-from src.schema import Defect, ParityReport, ReportSummary, Severity
+from src.schema import Defect, ParityReport, PatchSnippet, ReportSummary, Severity
+from src.simulator import run_simulations
 
 SEVERITY_PENALTY: dict[str, float] = {
     Severity.CRITICAL.value: 6.0,
@@ -62,6 +63,38 @@ def build_report_summary(defects: list[Defect]) -> ReportSummary:
     )
 
 
+def _resolve_candidate_paths(
+    explicit_items: Optional[list[Path]],
+    fallback_dir: Path,
+    allowed_exts: set[str],
+    project_root: Path,
+    exclude_path: Optional[Path] = None,
+) -> list[Path]:
+    """Resolve explicit file arguments or discover matching files in fallback_dir."""
+    if explicit_items:
+        resolved: list[Path] = []
+        for item in explicit_items:
+            p = item if item.is_absolute() else (project_root / item)
+            if not p.is_file():
+                p_in_dir = fallback_dir / item
+                if p_in_dir.is_file():
+                    p = p_in_dir
+                else:
+                    raise FileNotFoundError(f"Target file not found: {item}")
+            resolved.append(p)
+        return resolved
+
+    if not fallback_dir.is_dir():
+        return []
+    return sorted(
+        p
+        for p in fallback_dir.iterdir()
+        if p.is_file()
+        and p.suffix.lower() in allowed_exts
+        and (exclude_path is None or p.resolve() != exclude_path.resolve())
+    )
+
+
 def run_validation(
     *,
     project_root: Path,
@@ -69,35 +102,38 @@ def run_validation(
     templates_dir: Path,
     baseline_name: str = "en.json",
     output_path: Path,
+    locale_files: Optional[list[Path]] = None,
+    template_files: Optional[list[Path]] = None,
     expansion_threshold: float = 0.40,
+    sim_expansion_factor: float = 0.35,
     rtl_locales: Optional[list[str]] = None,
     ai_mode: str = "auto",
     ai_model: Optional[str] = None,
+    tone_constraint: str = "concise, polite UI microcopy",
 ) -> ParityReport:
-    """Execute the end-to-end i18n and RTL layout validation pipeline."""
+    """Execute the end-to-end i18n, DOM/RTL, simulation, and AI repair pipeline."""
     baseline_path = locales_dir / baseline_name
     if not baseline_path.is_file():
         raise FileNotFoundError(f"Baseline locale file not found: {baseline_path}")
 
     baseline: ParsedLocale = load_locale_file(baseline_path, root_dir=project_root)
 
-    locale_candidates = sorted(
-        p
-        for p in locales_dir.iterdir()
-        if p.is_file() and p.suffix.lower() in {".json", ".yaml", ".yml"} and p.resolve() != baseline_path.resolve()
+    target_locale_paths = _resolve_candidate_paths(
+        locale_files,
+        locales_dir,
+        {".json", ".yaml", ".yml"},
+        project_root,
+        exclude_path=baseline_path,
     )
     targets: list[ParsedLocale] = [
-        load_locale_file(p, root_dir=project_root) for p in locale_candidates
+        load_locale_file(p, root_dir=project_root) for p in target_locale_paths
     ]
 
-    template_files = (
-        sorted(
-            p
-            for p in templates_dir.iterdir()
-            if p.is_file() and p.suffix.lower() in {".html", ".htm"}
-        )
-        if templates_dir.is_dir()
-        else []
+    resolved_templates = _resolve_candidate_paths(
+        template_files,
+        templates_dir,
+        {".html", ".htm"},
+        project_root,
     )
 
     locale_defects, locale_summaries, next_id = validate_locales(
@@ -108,7 +144,7 @@ def run_validation(
     )
 
     dom_defects, template_summaries, next_id = analyze_templates(
-        template_files,
+        resolved_templates,
         root_dir=project_root,
         baseline_locale=baseline,
         target_locales=targets,
@@ -116,19 +152,30 @@ def run_validation(
         start_defect_index=next_id,
     )
 
-    deterministic_defects = [*locale_defects, *dom_defects]
-    all_defects, ai_summary, _ = run_ai_qa_and_repair(
-        defects=deterministic_defects,
-        baseline=baseline,
-        target_locales=targets,
-        template_files=template_files,
+    sim_defects, sim_summary, next_id = run_simulations(
+        template_files=resolved_templates,
         root_dir=project_root,
-        requested_mode=ai_mode,
-        model_override=ai_model,
+        baseline_locale=baseline,
+        target_locales=targets,
+        existing_defects=[*locale_defects, *dom_defects],
+        expansion_factor=sim_expansion_factor,
+        rtl_locales=rtl_locales,
         start_defect_index=next_id,
     )
 
-    # Re-rollup per-locale and per-template counts including any AI R10 findings
+    deterministic_defects = [*locale_defects, *dom_defects, *sim_defects]
+    all_defects, all_patches, ai_summary, _ = run_ai_qa_and_repair(
+        defects=deterministic_defects,
+        baseline=baseline,
+        target_locales=targets,
+        template_files=resolved_templates,
+        root_dir=project_root,
+        requested_mode=ai_mode,
+        model_override=ai_model,
+        tone_constraint=tone_constraint,
+        start_defect_index=next_id,
+    )
+
     _recompute_sub_summaries(all_defects, locale_summaries, template_summaries)
 
     report = ParityReport(
@@ -139,7 +186,9 @@ def run_validation(
         summary=build_report_summary(all_defects),
         locale_summaries=locale_summaries,
         template_summaries=template_summaries,
+        simulation=sim_summary,
         ai_repair=ai_summary,
+        patches=all_patches,
         defects=all_defects,
     )
 
@@ -153,7 +202,7 @@ def _recompute_sub_summaries(
     locale_summaries: list,
     template_summaries: list,
 ) -> None:
-    """Update defect counts in locale and template summaries after R10 findings are added."""
+    """Update defect counts in locale and template summaries after simulation and R10 findings."""
     loc_by_file = {ls.file: ls for ls in locale_summaries}
     tmpl_by_file = {ts.file: ts for ts in template_summaries}
 
@@ -174,11 +223,65 @@ def _recompute_sub_summaries(
             tmpl_by_file[f].defects_by_rule[d.rule_id] = tmpl_by_file[f].defects_by_rule.get(d.rule_id, 0) + 1
 
 
-def _print_console_summary(report: ParityReport, output_path: Path) -> None:
-    """Print an intuitive validation summary to stdout."""
-    print("=" * 72)
+def render_patches_markdown(reports_with_labels: list[tuple[str, ParityReport]]) -> str:
+    """Render a clean Markdown collection of RTL CSS and variable-preserved translation patches."""
+    lines: list[str] = [
+        "# Generated RTL CSS & Variable-Preserved Translation Patch Snippets",
+        "",
+        "Generated from automated QA audits across the 3 sample fixtures.",
+        "",
+    ]
+    for label, report in reports_with_labels:
+        lines.append(f"## {label}")
+        lines.append(
+            f"- **Report Status**: `{report.summary.overall_status}` (QA Score: `{report.summary.qa_score}/100`, "
+            f"Total Defects: `{report.summary.total_defects}`, Patches: `{len(report.patches)}`)"
+        )
+        lines.append("")
+
+        css_patches = [
+            p
+            for p in report.patches
+            if p.file.endswith((".html", ".htm"))
+            and p.patch_type in {"rtl_css", "html_attribute", "bidi_isolation", "container_sizing"}
+        ]
+        trans_patches = [
+            p for p in report.patches if p not in css_patches
+        ]
+
+        if css_patches:
+            lines.append("### RTL CSS & Layout Patch Snippets")
+            for p in css_patches:
+                lang_fence = "html" if p.patch_type in {"html_attribute", "bidi_isolation"} else "css"
+                cmt_open = "<!-- Before --> " if lang_fence == "html" else "/* Before */ "
+                cmt_after = "<!-- After  --> " if lang_fence == "html" else "/* After  */ "
+                lines.append(f"- **`{p.defect_id}` ({p.rule_id})** — `{p.file}` → `{p.target}`")
+                lines.append(f"  ```{lang_fence}")
+                lines.append(f"  {cmt_open}{p.before}")
+                lines.append(f"  {cmt_after}{p.after}")
+                lines.append("  ```")
+            lines.append("")
+
+        if trans_patches:
+            lines.append("### Variable-Preserved Translation & i18n Patch Snippets")
+            for p in trans_patches:
+                vars_str = ", ".join(p.preserved_variables) if p.preserved_variables else "none"
+                lines.append(
+                    f"- **`{p.defect_id}` ({p.rule_id})** — `{p.file}` → `{p.target}` "
+                    f"(Preserved variables: `{vars_str}`)"
+                )
+                lines.append(f"  - Before: `{p.before}`")
+                lines.append(f"  - After:  `{p.after}`")
+            lines.append("")
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _print_console_summary(report: ParityReport, output_path: Path, verbose: bool = False) -> None:
+    """Print an intuitive validation summary (and optional verbose audit trace) to stdout."""
+    print("=" * 76)
     print("AI Localization (i18n) & RTL Layout QA Validator")
-    print("=" * 72)
+    print("=" * 76)
     print(f"Baseline        : {report.baseline_file} ({report.baseline_locale})")
     print(f"Overall Status  : {report.summary.overall_status}  (QA Score: {report.summary.qa_score}/100)")
     print(
@@ -188,8 +291,16 @@ def _print_console_summary(report: ParityReport, output_path: Path) -> None:
     )
     print(f"By Severity     : {report.summary.by_severity}")
     print(f"By Rule         : {report.summary.by_rule}")
-    print(f"AI Repair Mode  : {report.ai_repair.mode} ({report.ai_repair.repairs_generated} repairs)")
-    print("-" * 72)
+    print(
+        f"AI Repair Mode  : {report.ai_repair.mode} ({report.ai_repair.repairs_generated} repairs, "
+        f"tone='{report.ai_repair.tone_constraint}')"
+    )
+    print(
+        f"Var Guardrail   : checked={report.ai_repair.variable_guardrail_checked}, "
+        f"auto_repaired={report.ai_repair.variable_guardrail_repaired}, "
+        f"passed={report.ai_repair.variable_guardrail_passed_pct:.1f}%"
+    )
+    print("-" * 76)
     print("Locales:")
     for ls in report.locale_summaries:
         print(
@@ -200,10 +311,50 @@ def _print_console_summary(report: ParityReport, output_path: Path) -> None:
     print("Templates:")
     for ts in report.template_summaries:
         print(
-            f"  - {ts.file:<32} | lang={ts.declared_lang or 'MISSING':<7} dir={ts.declared_dir or 'MISSING':<7} | "
+            f"  - {ts.file:<34} | lang={ts.declared_lang or 'MISSING':<7} dir={ts.declared_dir or 'MISSING':<7} | "
             f"Defects: {ts.defect_count:<2} | Rules: {ts.defects_by_rule}"
         )
-    print("-" * 72)
+
+    if report.simulation:
+        sim = report.simulation
+        print("-" * 76)
+        print(
+            f"Simulations     : +{int(sim.expansion_factor * 100)}% {sim.expansion_target_locale.upper()} Expansion "
+            f"({sim.expansion_overflow_count}/{sim.expansion_cases_evaluated} overflow) | "
+            f"RTL Script {sim.rtl_locales_simulated} ({sim.rtl_issue_count}/{sim.rtl_cases_evaluated} flagged)"
+        )
+
+    if verbose:
+        print("-" * 76)
+        print("Detailed Simulation Trace:")
+        if report.simulation:
+            for c in report.simulation.expansion_cases:
+                status_tag = "OVERFLOW" if (c.overflows_at_35pct or c.overflows_actual) else "OK"
+                print(
+                    f"  [EXP +35%] [{status_tag}] {c.file} -> {c.selector} | "
+                    f"key={c.i18n_key or 'inline'} | {c.baseline_chars} -> {c.simulated_chars_35pct} chars "
+                    f"(~{c.simulated_width_px}px vs limit {c.container_width_px or c.max_width_px}px)"
+                )
+            for r in report.simulation.rtl_cases:
+                r_tag = "PASS" if r.passed else "FAIL"
+                print(
+                    f"  [RTL {r.target_locale.upper()}] [{r_tag}] {r.file} | "
+                    f"dir={r.declared_dir or 'MISSING'}, lang={r.declared_lang or 'MISSING'} | {r.notes}"
+                )
+        print("-" * 76)
+        print(f"Strict Defect Mapping Trace ({len(report.defects)} defects):")
+        for d in report.defects:
+            print(f"  {d.id} [{d.rule_id}][{d.severity.value.upper()}] {d.location.canonical_target}: {d.message}")
+            if d.metrics.get("variable_guardrail"):
+                vg = d.metrics["variable_guardrail"]
+                print(
+                    f"      -> Guardrail: expected={vg.get('expected_tokens')} "
+                    f"preserved_all={vg.get('preserved_all')} auto_repaired={vg.get('auto_repaired')}"
+                )
+            if d.suggested_fix:
+                print(f"      -> Fix: {d.suggested_fix}")
+
+    print("-" * 76)
     print(f"Report written  : {output_path}")
 
 
@@ -214,6 +365,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("--fixtures-dir", type=Path, default=Path("fixtures"), help="Base fixtures directory.")
     parser.add_argument("--locales-dir", type=Path, default=None, help="Directory with locale JSON/YAML files.")
     parser.add_argument("--templates-dir", type=Path, default=None, help="Directory with HTML templates.")
+    parser.add_argument("--locales", nargs="+", type=Path, default=None, help="Specific locale file(s) to audit.")
+    parser.add_argument("--templates", nargs="+", type=Path, default=None, help="Specific HTML template(s) to audit.")
     parser.add_argument("--baseline", type=str, default="en.json", help="Baseline locale filename inside locales-dir.")
     parser.add_argument(
         "--output",
@@ -222,10 +375,22 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         help="Output JSON report path.",
     )
     parser.add_argument(
+        "--patches-out",
+        type=Path,
+        default=None,
+        help="Optional Markdown file path to write collected CSS & translation patch snippets.",
+    )
+    parser.add_argument(
         "--expansion-threshold",
         type=float,
         default=0.40,
         help="Max allowed relative string expansion before flagging R05 (default: 0.40).",
+    )
+    parser.add_argument(
+        "--sim-expansion",
+        type=float,
+        default=0.35,
+        help="Expansion simulation ratio for layout stress testing (default: 0.35 for +35%%).",
     )
     parser.add_argument(
         "--rtl-locales",
@@ -241,6 +406,12 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument("--ai-model", type=str, default=None, help="Optional LLM model name override.")
     parser.add_argument(
+        "--tone",
+        type=str,
+        default="concise, polite UI microcopy",
+        help="Tone constraint passed to AI/heuristic localization drafting.",
+    )
+    parser.add_argument(
         "--fail-on-defects",
         action="store_true",
         help="Exit with code 1 if any defects are detected.",
@@ -250,6 +421,7 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         action="store_true",
         help="Exit with code 1 if any critical defects are detected.",
     )
+    parser.add_argument("--verbose", action="store_true", help="Print detailed per-rule and simulation logs.")
     parser.add_argument("--quiet", action="store_true", help="Suppress console summary output.")
     return parser.parse_args(argv)
 
@@ -277,14 +449,23 @@ def main(argv: Optional[list[str]] = None) -> int:
         templates_dir=templates_dir,
         baseline_name=args.baseline,
         output_path=output_path,
+        locale_files=args.locales,
+        template_files=args.templates,
         expansion_threshold=args.expansion_threshold,
+        sim_expansion_factor=args.sim_expansion,
         rtl_locales=rtl_list,
         ai_mode=args.ai_mode,
         ai_model=args.ai_model,
+        tone_constraint=args.tone,
     )
 
+    if args.patches_out:
+        patches_path = args.patches_out if args.patches_out.is_absolute() else (project_root / args.patches_out)
+        patches_path.parent.mkdir(parents=True, exist_ok=True)
+        patches_path.write_text(render_patches_markdown([("Audit Run", report)]), encoding="utf-8")
+
     if not args.quiet:
-        _print_console_summary(report, output_path)
+        _print_console_summary(report, output_path, verbose=args.verbose)
 
     if args.fail_on_defects and report.summary.total_defects > 0:
         return 1

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at": "2026-12-07T10:16:40+00:00",
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-08T10:10:28+00:00",
   "baseline_locale": "en",
   "baseline_file": "fixtures/locales/en.json",
   "expansion_threshold": 0.4,
@@ -167,15 +167,974 @@
       }
     }
   ],
+  "simulation": {
+    "expansion_factor": 0.35,
+    "expansion_target_locale": "de",
+    "expansion_cases_evaluated": 7,
+    "expansion_overflow_count": 5,
+    "expansion_cases": [
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > section.billing-card",
+        "i18n_key": "checkout.card_title",
+        "target_locale": "de",
+        "baseline_text": "Billing details",
+        "baseline_chars": 15,
+        "simulated_chars_35pct": 21,
+        "actual_target_chars": 36,
+        "container_width_px": 220.0,
+        "max_width_px": null,
+        "white_space_nowrap": false,
+        "overflow_hidden": true,
+        "simulated_width_px": 196.2,
+        "actual_width_px": 319.2,
+        "overflows_at_35pct": false,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]",
+        "i18n_key": "checkout.pay_now",
+        "target_locale": "de",
+        "baseline_text": "Pay now",
+        "baseline_chars": 7,
+        "simulated_chars_35pct": 10,
+        "actual_target_chars": 30,
+        "container_width_px": 110.0,
+        "max_width_px": null,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 106.0,
+        "actual_width_px": 270.0,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]",
+        "i18n_key": "checkout.apply_coupon",
+        "target_locale": "de",
+        "baseline_text": "Apply",
+        "baseline_chars": 5,
+        "simulated_chars_35pct": 7,
+        "actual_target_chars": 22,
+        "container_width_px": 85.0,
+        "max_width_px": null,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 81.4,
+        "actual_width_px": 204.4,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]",
+        "i18n_key": "checkout.express_pay",
+        "target_locale": "de",
+        "baseline_text": "Express checkout",
+        "baseline_chars": 16,
+        "simulated_chars_35pct": 22,
+        "actual_target_chars": 35,
+        "container_width_px": null,
+        "max_width_px": 140.0,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 204.4,
+        "actual_width_px": 311.0,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
+        "i18n_key": "checkout.secure_badge",
+        "target_locale": "de",
+        "baseline_text": "256-bit SSL secured",
+        "baseline_chars": 19,
+        "simulated_chars_35pct": 26,
+        "actual_target_chars": 43,
+        "container_width_px": 150.0,
+        "max_width_px": null,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 237.2,
+        "actual_width_px": 376.6,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/dashboard.html",
+        "selector": "div.dashboard-shell > aside.sidebar",
+        "i18n_key": "dashboard.sidebar.overview",
+        "target_locale": "de",
+        "baseline_text": "Overview",
+        "baseline_chars": 8,
+        "simulated_chars_35pct": 11,
+        "actual_target_chars": 9,
+        "container_width_px": 240.0,
+        "max_width_px": null,
+        "white_space_nowrap": false,
+        "overflow_hidden": false,
+        "simulated_width_px": 114.2,
+        "actual_width_px": 97.8,
+        "overflows_at_35pct": false,
+        "overflows_actual": false
+      },
+      {
+        "file": "fixtures/templates/login.html",
+        "selector": "main.login-card",
+        "i18n_key": "auth.login.title",
+        "target_locale": "de",
+        "baseline_text": "Sign in to your account",
+        "baseline_chars": 23,
+        "simulated_chars_35pct": 32,
+        "actual_target_chars": 24,
+        "container_width_px": null,
+        "max_width_px": 420.0,
+        "white_space_nowrap": false,
+        "overflow_hidden": false,
+        "simulated_width_px": 286.4,
+        "actual_width_px": 220.8,
+        "overflows_at_35pct": false,
+        "overflows_actual": false
+      }
+    ],
+    "rtl_locales_simulated": [
+      "ar",
+      "ur"
+    ],
+    "rtl_cases_evaluated": 8,
+    "rtl_issue_count": 6,
+    "rtl_cases": [
+      {
+        "file": "fixtures/templates/checkout.html",
+        "target_locale": "ar",
+        "declared_lang": "de",
+        "declared_dir": "ltr",
+        "has_dir_rtl": false,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [],
+        "passed": true,
+        "notes": "Passed RTL script simulation."
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "target_locale": "ur",
+        "declared_lang": "de",
+        "declared_dir": "ltr",
+        "has_dir_rtl": false,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [
+          "main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]",
+          "main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]",
+          "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]"
+        ],
+        "passed": false,
+        "notes": "RTL script clipping risk at main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"], main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"], main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]"
+      },
+      {
+        "file": "fixtures/templates/dashboard.html",
+        "target_locale": "ar",
+        "declared_lang": "ar",
+        "declared_dir": "rtl",
+        "has_dir_rtl": true,
+        "lang_matches_locale": true,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [],
+        "passed": true,
+        "notes": "Passed RTL script simulation."
+      },
+      {
+        "file": "fixtures/templates/dashboard.html",
+        "target_locale": "ur",
+        "declared_lang": "ar",
+        "declared_dir": "rtl",
+        "has_dir_rtl": true,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [],
+        "passed": false,
+        "notes": "lang='ar' mismatches simulated RTL locale 'ur'"
+      },
+      {
+        "file": "fixtures/templates/login.html",
+        "target_locale": "ar",
+        "declared_lang": null,
+        "declared_dir": null,
+        "has_dir_rtl": false,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [],
+        "passed": false,
+        "notes": "missing dir='rtl'"
+      },
+      {
+        "file": "fixtures/templates/login.html",
+        "target_locale": "ur",
+        "declared_lang": null,
+        "declared_dir": null,
+        "has_dir_rtl": false,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [],
+        "passed": false,
+        "notes": "missing dir='rtl'"
+      },
+      {
+        "file": "fixtures/templates/profile.html",
+        "target_locale": "ar",
+        "declared_lang": "ur",
+        "declared_dir": "rtl",
+        "has_dir_rtl": true,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [
+          "main > a.back-link"
+        ],
+        "bidi_unisolated_selectors": [
+          "main > p.contact-line"
+        ],
+        "clipping_risk_selectors": [],
+        "passed": false,
+        "notes": "lang='ur' mismatches simulated RTL locale 'ar'; un-mirrored arrow(s) at main > a.back-link; un-isolated LTR tokens at main > p.contact-line"
+      },
+      {
+        "file": "fixtures/templates/profile.html",
+        "target_locale": "ur",
+        "declared_lang": "ur",
+        "declared_dir": "rtl",
+        "has_dir_rtl": true,
+        "lang_matches_locale": true,
+        "unmirrored_arrows": [
+          "main > a.back-link"
+        ],
+        "bidi_unisolated_selectors": [
+          "main > p.contact-line"
+        ],
+        "clipping_risk_selectors": [],
+        "passed": false,
+        "notes": "un-mirrored arrow(s) at main > a.back-link; un-isolated LTR tokens at main > p.contact-line"
+      }
+    ]
+  },
   "ai_repair": {
     "mode": "heuristic_fallback",
     "model": null,
     "api_key_configured": false,
+    "tone_constraint": "concise, polite UI microcopy",
     "defects_audited": 63,
     "repairs_generated": 67,
     "additional_ai_defects": 4,
-    "notes": "No LLM API key detected (GEMINI_API_KEY / GOOGLE_API_KEY / OPENAI_API_KEY); executed clean deterministic heuristic fallback mode."
+    "variable_guardrail_checked": 37,
+    "variable_guardrail_repaired": 4,
+    "variable_guardrail_passed_pct": 100.0,
+    "notes": "No LLM API key detected (GEMINI_API_KEY / GOOGLE_API_KEY / OPENAI_API_KEY); executed clean deterministic heuristic fallback mode with strict variable-preservation guardrail."
   },
+  "patches": [
+    {
+      "defect_id": "DEF-0001",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "checkout.secure_badge",
+      "before": "(missing)",
+      "after": "مؤمّن بتشفير SSL 256-بت",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: status badge; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0002",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "dashboard.header.export_button",
+      "before": "(missing)",
+      "after": "تصدير",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0003",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "profile.two_factor_enabled",
+      "before": "(missing)",
+      "after": "تم تفعيل المصادقة الثنائية للبريد {email}",
+      "preserved_variables": [
+        "{email}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: account settings; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0006",
+      "rule_id": "R03",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "cart.items_count",
+      "before": "{\"one\": \"عنصر واحد في السلة ({count})\", \"few\": \"{count} عناصر في السلة\"}",
+      "after": "{\"zero\": \"السلة فارغة ({count} عنصر)\", \"one\": \"عنصر واحد في السلة ({count})\", \"two\": \"عنصران في السلة ({count})\", \"few\": \"{count} عناصر في السلة\", \"many\": \"{count} عنصرًا في السلة\", \"other\": \"{count} عنصر في السلة\"}",
+      "preserved_variables": [
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)"
+    },
+    {
+      "defect_id": "DEF-0008",
+      "rule_id": "R03",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "dashboard.metrics.active_users",
+      "before": "{\"one\": \"{count} مستخدم نشط\", \"other\": \"{count} مستخدمًا نشطًا\"}",
+      "after": "{\"zero\": \"لا يوجد مستخدمون نشطون ({count})\", \"one\": \"مستخدم نشط واحد ({count})\", \"two\": \"مستخدمان نشطان ({count})\", \"few\": \"{count} مستخدمين نشطين\", \"many\": \"{count} مستخدمًا نشطًا\", \"other\": \"{count} مستخدم نشط\"}",
+      "preserved_variables": [
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)"
+    },
+    {
+      "defect_id": "DEF-0010",
+      "rule_id": "R03",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "profile.unread_notifications",
+      "before": "{\"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءين ({count})\", \"other\": \"لديك {count} إشعارًا غير مقروء\"}",
+      "after": "{\"zero\": \"لا توجد إشعارات غير مقروءة ({count})\", \"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءان ({count})\", \"few\": \"لديك {count} إشعارات غير مقروءة\", \"many\": \"لديك {count} إشعارًا غير مقروء\", \"other\": \"لديك {count} إشعار غير مقروء\"}",
+      "preserved_variables": [
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)"
+    },
+    {
+      "defect_id": "DEF-0011",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "auth.login.forgot_password",
+      "before": "Haben Sie Ihr persönliches Passwort vergessen?",
+      "after": "Passwort vergessen?",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: authentication form; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0012",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.apply_coupon",
+      "before": "Gutscheincode anwenden",
+      "after": "Nutzen",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0013",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.card_title",
+      "before": "Rechnungs- und Zahlungsinformationen",
+      "after": "Rechnungsdaten",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0014",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.express_pay",
+      "before": "Schnellkauf ohne Umwege abschließen",
+      "after": "Expresskauf",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: checkout & payment flow; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0015",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.pay_now",
+      "before": "Jetzt kostenpflichtig bezahlen",
+      "after": "Bezahlen",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0016",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.secure_badge",
+      "before": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
+      "after": "SSL-gesichert",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: status badge; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0017",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "dashboard.header.export_button",
+      "before": "Berichtsdaten herunterladen",
+      "after": "Exportieren",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0018",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "dashboard.sidebar.settings",
+      "before": "Kontoeinstellungen und Datenschutz",
+      "after": "Einstellungen",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: navigation menu item; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0019",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "profile.save_changes",
+      "before": "Änderungen dauerhaft speichern",
+      "after": "Speichern",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0020",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "auth.login.forgot_password",
+      "before": "(missing)",
+      "after": "پاس ورڈ بھول گئے؟",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: authentication form; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0021",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.express_pay",
+      "before": "(missing)",
+      "after": "فوری چیک آؤٹ",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: checkout & payment flow; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0022",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "profile.timezone_label",
+      "before": "(missing)",
+      "after": "ٹائم زون",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: account settings; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0024",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "auth.login.subtitle",
+      "before": "خوش آمدید، {username}",
+      "after": "خوش آمدید، {user_name}",
+      "preserved_variables": [
+        "{user_name}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0025",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "auth.login.title",
+      "before": "Sign in to your account",
+      "after": "اپنے اکاؤنٹ میں سائن ان کریں",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0029",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.discount",
+      "before": "رعایت لاگو ہوگئی",
+      "after": "رعایت لاگو ہوگئی ({percent})",
+      "preserved_variables": [
+        "{percent}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: checkout & payment flow; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0031",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.secure_badge",
+      "before": "TODO: translate SSL badge",
+      "after": "256-بٹ SSL سے محفوظ",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: status badge; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0032",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.title",
+      "before": "Order Summary",
+      "after": "آرڈر کا خلاصہ",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0034",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "dashboard.header.greeting",
+      "before": "ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں",
+      "after": "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں",
+      "preserved_variables": [
+        "{user_name}",
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0035",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "dashboard.sidebar.analytics",
+      "before": "Analytics",
+      "after": "تجزیات",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: navigation menu item; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0037",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "profile.two_factor_enabled",
+      "before": "{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے",
+      "after": "{email} کے لیے دو مرحلہ تصدیق فعال ہے",
+      "preserved_variables": [
+        "{email}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: account settings; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0038",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > section.billing-card",
+      "before": ".billing-card { width: 220px; }",
+      "after": ".billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0039",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]",
+      "before": ".btn-pay { width: 110px; }",
+      "after": ".btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0040",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]",
+      "before": ".btn-coupon { width: 85px; }",
+      "after": ".btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0041",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]",
+      "before": ".express-pill { max-width: 140px; }",
+      "after": ".express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0042",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
+      "before": "style=\"... width: 150px; ...\"",
+      "after": "style=\"... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0043",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > aside.sidebar",
+      "before": ".sidebar { border-right: 1px solid #e2e8f0; }",
+      "after": ".sidebar { border-inline-end: 1px solid #e2e8f0; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0044",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > aside.sidebar",
+      "before": ".sidebar { padding-left: 16px; }",
+      "after": ".sidebar { padding-inline-start: 16px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0045",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area",
+      "before": ".content-area { margin-left: 240px; }",
+      "after": ".content-area { margin-inline-start: 240px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0046",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area",
+      "before": ".content-area { padding-right: 24px; }",
+      "after": ".content-area { padding-inline-end: 24px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0047",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area",
+      "before": ".content-area { text-align: left; }",
+      "after": ".content-area { text-align: start; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0048",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > section.metric-card",
+      "before": ".metric-card { border-left: 4px solid #2563eb; }",
+      "after": ".metric-card { border-inline-start: 4px solid #2563eb; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0049",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > section.metric-card",
+      "before": ".metric-card { padding-left: 12px; }",
+      "after": ".metric-card { padding-inline-start: 12px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0050",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+      "before": "style=\"... padding-right: 14px; ...\"",
+      "after": "style=\"... padding-inline-end: 14px; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0051",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+      "before": "style=\"... margin-left: 12px; ...\"",
+      "after": "style=\"... margin-inline-start: 12px; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0052",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > section.metric-card",
+      "before": "style=\"... text-align: left; ...\"",
+      "after": "style=\"... text-align: start; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0053",
+      "rule_id": "R06",
+      "patch_type": "html_attribute",
+      "file": "fixtures/templates/login.html",
+      "target": "html",
+      "before": "<html>",
+      "after": "<html lang=\"{{locale}}\" dir=\"{{dir}}\">",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Enforces explicit lang and RTL dir attributes on root document"
+    },
+    {
+      "defect_id": "DEF-0054",
+      "rule_id": "R06",
+      "patch_type": "html_attribute",
+      "file": "fixtures/templates/login.html",
+      "target": "html",
+      "before": "<html>",
+      "after": "<html lang=\"{{locale}}\" dir=\"rtl\">",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Enforces explicit lang and RTL dir attributes on root document"
+    },
+    {
+      "defect_id": "DEF-0055",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > img.avatar-badge",
+      "before": ".avatar-badge { float: right; }",
+      "after": ".avatar-badge { float: inline-end; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0056",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > span.status-pill",
+      "before": ".status-pill { float: left; }",
+      "after": ".status-pill { float: inline-start; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0057",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]",
+      "before": ".notification-bell { right: 20px; }",
+      "after": ".notification-bell { inset-inline-end: 20px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0058",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > a.back-link",
+      "before": ".back-link { left: 12px; }",
+      "after": ".back-link { inset-inline-start: 12px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0059",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": ".raw-ltr-block",
+      "before": ".raw-ltr-block { direction: ltr; }",
+      "after": ".raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0060",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+      "before": "style=\"... float: left; ...\"",
+      "after": "style=\"... float: inline-start; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0061",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+      "before": "style=\"... left: 8px; ...\"",
+      "after": "style=\"... inset-inline-start: 8px; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0062",
+      "rule_id": "R08",
+      "patch_type": "bidi_isolation",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > p.contact-line",
+      "before": "Support contact: security@globalpay.example / +92-300-5550199",
+      "after": "Support contact: <bdi>security@globalpay.example</bdi> / <bdi>+92-300-5550199</bdi>",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Isolate embedded LTR email/number/ID inside <bdi> tag"
+    },
+    {
+      "defect_id": "DEF-0063",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > a.back-link",
+      "before": "→",
+      "after": "html[dir=\"rtl\"] .back-link .arrow-icon { display: inline-block; transform: scaleX(-1); }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Mirror directional arrow glyph/icon when dir='rtl'"
+    },
+    {
+      "defect_id": "DEF-0064",
+      "rule_id": "R10",
+      "patch_type": "i18n_binding",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > span.status-pill",
+      "before": "<span>Active</span>",
+      "after": "<span data-i18n=\"profile.active\">Active</span>",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": null
+    },
+    {
+      "defect_id": "DEF-0065",
+      "rule_id": "R10",
+      "patch_type": "i18n_binding",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > p.contact-line",
+      "before": "<p>Support contact: security@globalpay.example / +92-300-5550199</p>",
+      "after": "<p data-i18n=\"profile.support_contact\">Support contact: security@globalpay.example / +92-300-5550199</p>",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": null
+    },
+    {
+      "defect_id": "DEF-0066",
+      "rule_id": "R10",
+      "patch_type": "bidi_isolation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "dashboard.metrics.monthly_revenue",
+      "before": "الإيرادات الشهرية: {currency}{amount}",
+      "after": "الإيرادات الشهرية: ⁦{currency}{amount}⁩",
+      "preserved_variables": [
+        "{currency}",
+        "{amount}"
+      ],
+      "tone_constraint": null,
+      "notes": null
+    },
+    {
+      "defect_id": "DEF-0067",
+      "rule_id": "R10",
+      "patch_type": "bidi_isolation",
+      "file": "fixtures/locales/ur.json",
+      "target": "dashboard.metrics.monthly_revenue",
+      "before": "ماہانہ آمدنی: {currency}{amount}",
+      "after": "ماہانہ آمدنی: ⁦{currency}{amount}⁩",
+      "preserved_variables": [
+        "{currency}",
+        "{amount}"
+      ],
+      "tone_constraint": null,
+      "notes": null
+    }
+  ],
   "defects": [
     {
       "id": "DEF-0001",
@@ -190,14 +1149,30 @@
         "locale": "ar",
         "key_path": "checkout.secure_badge",
         "selector": null,
-        "line": null
+        "line": null,
+        "canonical_target": "ar.yaml -> checkout.secure_badge"
       },
       "baseline_value": "256-bit SSL secured",
       "actual_value": null,
       "metrics": {
-        "issue": "missing_key"
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "status badge",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "مؤمّن بتشفير SSL 256-بت",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Add \"checkout.secure_badge\": \"مؤمّن بتشفير SSL 256-بت\"",
+      "suggested_fix": "Add \"checkout.secure_badge\" (status badge, concise, polite UI microcopy): \"مؤمّن بتشفير SSL 256-بت\"",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -214,14 +1189,30 @@
         "locale": "ar",
         "key_path": "dashboard.header.export_button",
         "selector": null,
-        "line": null
+        "line": null,
+        "canonical_target": "ar.yaml -> dashboard.header.export_button"
       },
       "baseline_value": "Export",
       "actual_value": null,
       "metrics": {
-        "issue": "missing_key"
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "تصدير",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Add \"dashboard.header.export_button\": \"تصدير\"",
+      "suggested_fix": "Add \"dashboard.header.export_button\" (interactive CTA button, concise, polite UI microcopy): \"تصدير\"",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -238,14 +1229,38 @@
         "locale": "ar",
         "key_path": "profile.two_factor_enabled",
         "selector": null,
-        "line": null
+        "line": null,
+        "canonical_target": "ar.yaml -> profile.two_factor_enabled"
       },
       "baseline_value": "Two-factor authentication is enabled for {email}",
       "actual_value": null,
       "metrics": {
-        "issue": "missing_key"
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{email}"
+          ],
+          "drafted_tokens": [
+            "{email}"
+          ],
+          "final_tokens": [
+            "{email}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "تم تفعيل المصادقة الثنائية للبريد {email}",
+          "preserved_variables": [
+            "{email}"
+          ]
+        }
       },
-      "suggested_fix": "Add \"profile.two_factor_enabled\": \"تم تفعيل المصادقة الثنائية لـ {email}\"",
+      "suggested_fix": "Add \"profile.two_factor_enabled\" (account settings, concise, polite UI microcopy): \"تم تفعيل المصادقة الثنائية للبريد {email}\"",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -262,7 +1277,8 @@
         "locale": "ar",
         "key_path": "auth.login.email_label",
         "selector": null,
-        "line": 9
+        "line": 9,
+        "canonical_target": "ar.yaml -> auth.login.email_label"
       },
       "baseline_value": "Email address",
       "actual_value": "عنوان البريد الإلكتروني",
@@ -271,9 +1287,19 @@
         "target_len": 23,
         "expansion_ratio": 0.7692,
         "expansion_pct": 76.9,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "authentication form",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"auth.login.email_label\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ar translation for \"auth.login.email_label\" (authentication form) matching baseline \"Email address\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -290,7 +1316,8 @@
         "locale": "ar",
         "key_path": "auth.login.submit_button",
         "selector": null,
-        "line": 11
+        "line": 11,
+        "canonical_target": "ar.yaml -> auth.login.submit_button"
       },
       "baseline_value": "Sign in",
       "actual_value": "تسجيل الدخول",
@@ -299,9 +1326,19 @@
         "target_len": 12,
         "expansion_ratio": 0.7143,
         "expansion_pct": 71.4,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"auth.login.submit_button\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ar translation for \"auth.login.submit_button\" (interactive CTA button) matching baseline \"Sign in\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -318,7 +1355,8 @@
         "locale": "ar",
         "key_path": "cart.items_count",
         "selector": null,
-        "line": 46
+        "line": 46,
+        "canonical_target": "ar.yaml -> cart.items_count"
       },
       "baseline_value": "{\"one\": \"{count} item in cart\", \"other\": \"{count} items in cart\"}",
       "actual_value": "{\"one\": \"عنصر واحد في السلة ({count})\", \"few\": \"{count} عناصر في السلة\"}",
@@ -340,7 +1378,17 @@
           "two",
           "many",
           "other"
-        ]
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "branches_checked": 6
+        }
       },
       "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'cart.items_count': {\"zero\": \"السلة فارغة ({count} عنصر)\", \"one\": \"عنصر واحد في السلة ({count})\", \"two\": \"عنصران في السلة ({count})\", \"few\": \"{count} عناصر في السلة\", \"many\": \"{count} عنصرًا في السلة\", \"other\": \"{count} عنصر في السلة\"}",
       "repair_confidence": 0.93,
@@ -359,7 +1407,8 @@
         "locale": "ar",
         "key_path": "checkout.subtotal",
         "selector": null,
-        "line": 29
+        "line": 29,
+        "canonical_target": "ar.yaml -> checkout.subtotal"
       },
       "baseline_value": "Subtotal",
       "actual_value": "المجموع الفرعي",
@@ -368,9 +1417,19 @@
         "target_len": 14,
         "expansion_ratio": 0.75,
         "expansion_pct": 75.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"checkout.subtotal\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ar translation for \"checkout.subtotal\" (checkout & payment flow) matching baseline \"Subtotal\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -387,7 +1446,8 @@
         "locale": "ar",
         "key_path": "dashboard.metrics.active_users",
         "selector": null,
-        "line": 23
+        "line": 23,
+        "canonical_target": "ar.yaml -> dashboard.metrics.active_users"
       },
       "baseline_value": "{\"one\": \"{count} active user\", \"other\": \"{count} active users\"}",
       "actual_value": "{\"one\": \"{count} مستخدم نشط\", \"other\": \"{count} مستخدمًا نشطًا\"}",
@@ -409,7 +1469,17 @@
           "two",
           "few",
           "many"
-        ]
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "application UI copy",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "branches_checked": 6
+        }
       },
       "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'dashboard.metrics.active_users': {\"zero\": \"لا يوجد مستخدمون نشطون ({count})\", \"one\": \"مستخدم نشط واحد ({count})\", \"two\": \"مستخدمان نشطان ({count})\", \"few\": \"{count} مستخدمين نشطين\", \"many\": \"{count} مستخدمًا نشطًا\", \"other\": \"{count} مستخدم نشط\"}",
       "repair_confidence": 0.93,
@@ -428,7 +1498,8 @@
         "locale": "ar",
         "key_path": "profile.timezone_label",
         "selector": null,
-        "line": 39
+        "line": 39,
+        "canonical_target": "ar.yaml -> profile.timezone_label"
       },
       "baseline_value": "Time zone",
       "actual_value": "المنطقة الزمنية",
@@ -437,9 +1508,19 @@
         "target_len": 15,
         "expansion_ratio": 0.6667,
         "expansion_pct": 66.7,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"profile.timezone_label\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ar translation for \"profile.timezone_label\" (account settings) matching baseline \"Time zone\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -456,7 +1537,8 @@
         "locale": "ar",
         "key_path": "profile.unread_notifications",
         "selector": null,
-        "line": 40
+        "line": 40,
+        "canonical_target": "ar.yaml -> profile.unread_notifications"
       },
       "baseline_value": "{\"one\": \"You have {count} unread notification\", \"other\": \"You have {count} unread notifications\"}",
       "actual_value": "{\"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءين ({count})\", \"other\": \"لديك {count} إشعارًا غير مقروء\"}",
@@ -478,7 +1560,17 @@
           "zero",
           "few",
           "many"
-        ]
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "branches_checked": 6
+        }
       },
       "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'profile.unread_notifications': {\"zero\": \"لا توجد إشعارات غير مقروءة ({count})\", \"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءان ({count})\", \"few\": \"لديك {count} إشعارات غير مقروءة\", \"many\": \"لديك {count} إشعارًا غير مقروء\", \"other\": \"لديك {count} إشعار غير مقروء\"}",
       "repair_confidence": 0.93,
@@ -497,7 +1589,8 @@
         "locale": "de",
         "key_path": "auth.login.forgot_password",
         "selector": null,
-        "line": 13
+        "line": 13,
+        "canonical_target": "de.json -> auth.login.forgot_password"
       },
       "baseline_value": "Forgot password?",
       "actual_value": "Haben Sie Ihr persönliches Passwort vergessen?",
@@ -506,9 +1599,24 @@
         "target_len": 46,
         "expansion_ratio": 1.875,
         "expansion_pct": 187.5,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "authentication form",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Haben Sie Ihr persönliches Passwort vergessen?",
+          "after": "Passwort vergessen?",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"auth.login.forgot_password\" to \"Passwort vergessen?\" (+18.8% vs baseline).",
+      "suggested_fix": "Shorten \"auth.login.forgot_password\" (authentication form, concise, polite UI microcopy) to \"Passwort vergessen?\" (+18.8% vs baseline).",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -525,7 +1633,8 @@
         "locale": "de",
         "key_path": "checkout.apply_coupon",
         "selector": null,
-        "line": 39
+        "line": 39,
+        "canonical_target": "de.json -> checkout.apply_coupon"
       },
       "baseline_value": "Apply",
       "actual_value": "Gutscheincode anwenden",
@@ -534,9 +1643,24 @@
         "target_len": 22,
         "expansion_ratio": 3.4,
         "expansion_pct": 340.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Gutscheincode anwenden",
+          "after": "Nutzen",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"checkout.apply_coupon\" to \"Nutzen\" (+20.0% vs baseline).",
+      "suggested_fix": "Shorten \"checkout.apply_coupon\" (interactive CTA button, concise, polite UI microcopy) to \"Nutzen\" (+20.0% vs baseline).",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -553,7 +1677,8 @@
         "locale": "de",
         "key_path": "checkout.card_title",
         "selector": null,
-        "line": 41
+        "line": 41,
+        "canonical_target": "de.json -> checkout.card_title"
       },
       "baseline_value": "Billing details",
       "actual_value": "Rechnungs- und Zahlungsinformationen",
@@ -562,9 +1687,24 @@
         "target_len": 36,
         "expansion_ratio": 1.4,
         "expansion_pct": 140.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Rechnungs- und Zahlungsinformationen",
+          "after": "Rechnungsdaten",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"checkout.card_title\" to \"Rechnungsdaten\" (-6.7% vs baseline).",
+      "suggested_fix": "Shorten \"checkout.card_title\" (section heading / banner, concise, polite UI microcopy) to \"Rechnungsdaten\" (-6.7% vs baseline).",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -581,7 +1721,8 @@
         "locale": "de",
         "key_path": "checkout.express_pay",
         "selector": null,
-        "line": 40
+        "line": 40,
+        "canonical_target": "de.json -> checkout.express_pay"
       },
       "baseline_value": "Express checkout",
       "actual_value": "Schnellkauf ohne Umwege abschließen",
@@ -590,9 +1731,24 @@
         "target_len": 35,
         "expansion_ratio": 1.1875,
         "expansion_pct": 118.8,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Schnellkauf ohne Umwege abschließen",
+          "after": "Expresskauf",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"checkout.express_pay\" to \"Expresskauf\" (-31.2% vs baseline).",
+      "suggested_fix": "Shorten \"checkout.express_pay\" (checkout & payment flow, concise, polite UI microcopy) to \"Expresskauf\" (-31.2% vs baseline).",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -609,7 +1765,8 @@
         "locale": "de",
         "key_path": "checkout.pay_now",
         "selector": null,
-        "line": 38
+        "line": 38,
+        "canonical_target": "de.json -> checkout.pay_now"
       },
       "baseline_value": "Pay now",
       "actual_value": "Jetzt kostenpflichtig bezahlen",
@@ -618,9 +1775,24 @@
         "target_len": 30,
         "expansion_ratio": 3.2857,
         "expansion_pct": 328.6,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Jetzt kostenpflichtig bezahlen",
+          "after": "Bezahlen",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"checkout.pay_now\" to \"Bezahlen\" (+14.3% vs baseline).",
+      "suggested_fix": "Shorten \"checkout.pay_now\" (interactive CTA button, concise, polite UI microcopy) to \"Bezahlen\" (+14.3% vs baseline).",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -637,7 +1809,8 @@
         "locale": "de",
         "key_path": "checkout.secure_badge",
         "selector": null,
-        "line": 42
+        "line": 42,
+        "canonical_target": "de.json -> checkout.secure_badge"
       },
       "baseline_value": "256-bit SSL secured",
       "actual_value": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
@@ -646,9 +1819,24 @@
         "target_len": 43,
         "expansion_ratio": 1.2632,
         "expansion_pct": 126.3,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "status badge",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
+          "after": "SSL-gesichert",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"checkout.secure_badge\" to \"SSL-gesichert\" (-31.6% vs baseline).",
+      "suggested_fix": "Shorten \"checkout.secure_badge\" (status badge, concise, polite UI microcopy) to \"SSL-gesichert\" (-31.6% vs baseline).",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -665,7 +1853,8 @@
         "locale": "de",
         "key_path": "dashboard.header.export_button",
         "selector": null,
-        "line": 24
+        "line": 24,
+        "canonical_target": "de.json -> dashboard.header.export_button"
       },
       "baseline_value": "Export",
       "actual_value": "Berichtsdaten herunterladen",
@@ -674,10 +1863,25 @@
         "target_len": 27,
         "expansion_ratio": 3.5,
         "expansion_pct": 350.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Berichtsdaten herunterladen",
+          "after": "Exportieren",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"dashboard.header.export_button\" to \"Exportieren\" (+83.3%) AND ensure parent UI button/container uses flexible min-width + padding-inline.",
-      "repair_confidence": 0.86,
+      "suggested_fix": "Shorten \"dashboard.header.export_button\" to \"Exportieren\" (+83.3%) AND allow flexible min-width + padding-inline.",
+      "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -693,7 +1897,8 @@
         "locale": "de",
         "key_path": "dashboard.sidebar.settings",
         "selector": null,
-        "line": 20
+        "line": 20,
+        "canonical_target": "de.json -> dashboard.sidebar.settings"
       },
       "baseline_value": "Settings",
       "actual_value": "Kontoeinstellungen und Datenschutz",
@@ -702,10 +1907,25 @@
         "target_len": 34,
         "expansion_ratio": 3.25,
         "expansion_pct": 325.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "navigation menu item",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Kontoeinstellungen und Datenschutz",
+          "after": "Einstellungen",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"dashboard.sidebar.settings\" to \"Einstellungen\" (+62.5%) AND ensure parent UI button/container uses flexible min-width + padding-inline.",
-      "repair_confidence": 0.86,
+      "suggested_fix": "Shorten \"dashboard.sidebar.settings\" to \"Einstellungen\" (+62.5%) AND allow flexible min-width + padding-inline.",
+      "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -721,7 +1941,8 @@
         "locale": "de",
         "key_path": "profile.save_changes",
         "selector": null,
-        "line": 46
+        "line": 46,
+        "canonical_target": "de.json -> profile.save_changes"
       },
       "baseline_value": "Save",
       "actual_value": "Änderungen dauerhaft speichern",
@@ -730,10 +1951,25 @@
         "target_len": 30,
         "expansion_ratio": 6.5,
         "expansion_pct": 650.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Änderungen dauerhaft speichern",
+          "after": "Speichern",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Shorten \"profile.save_changes\" to \"Speichern\" (+125.0%) AND ensure parent UI button/container uses flexible min-width + padding-inline.",
-      "repair_confidence": 0.86,
+      "suggested_fix": "Shorten \"profile.save_changes\" to \"Speichern\" (+125.0%) AND allow flexible min-width + padding-inline.",
+      "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -749,14 +1985,30 @@
         "locale": "ur",
         "key_path": "auth.login.forgot_password",
         "selector": null,
-        "line": null
+        "line": null,
+        "canonical_target": "ur.json -> auth.login.forgot_password"
       },
       "baseline_value": "Forgot password?",
       "actual_value": null,
       "metrics": {
-        "issue": "missing_key"
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "authentication form",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "پاس ورڈ بھول گئے؟",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Add \"auth.login.forgot_password\": \"پاس ورڈ بھول گئے؟\"",
+      "suggested_fix": "Add \"auth.login.forgot_password\" (authentication form, concise, polite UI microcopy): \"پاس ورڈ بھول گئے؟\"",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -773,14 +2025,30 @@
         "locale": "ur",
         "key_path": "checkout.express_pay",
         "selector": null,
-        "line": null
+        "line": null,
+        "canonical_target": "ur.json -> checkout.express_pay"
       },
       "baseline_value": "Express checkout",
       "actual_value": null,
       "metrics": {
-        "issue": "missing_key"
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "فوری چیک آؤٹ",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Add \"checkout.express_pay\": \"فوری چیک آؤٹ\"",
+      "suggested_fix": "Add \"checkout.express_pay\" (checkout & payment flow, concise, polite UI microcopy): \"فوری چیک آؤٹ\"",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -797,14 +2065,30 @@
         "locale": "ur",
         "key_path": "profile.timezone_label",
         "selector": null,
-        "line": null
+        "line": null,
+        "canonical_target": "ur.json -> profile.timezone_label"
       },
       "baseline_value": "Time zone",
       "actual_value": null,
       "metrics": {
-        "issue": "missing_key"
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "ٹائم زون",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Add \"profile.timezone_label\": \"ٹائم زون\"",
+      "suggested_fix": "Add \"profile.timezone_label\" (account settings, concise, polite UI microcopy): \"ٹائم زون\"",
       "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
@@ -821,7 +2105,8 @@
         "locale": "ur",
         "key_path": "auth.login.submit_button",
         "selector": null,
-        "line": 12
+        "line": 12,
+        "canonical_target": "ur.json -> auth.login.submit_button"
       },
       "baseline_value": "Sign in",
       "actual_value": "سائن ان کریں",
@@ -830,9 +2115,19 @@
         "target_len": 12,
         "expansion_ratio": 0.7143,
         "expansion_pct": 71.4,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"auth.login.submit_button\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ur translation for \"auth.login.submit_button\" (interactive CTA button) matching baseline \"Sign in\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -849,7 +2144,8 @@
         "locale": "ur",
         "key_path": "auth.login.subtitle",
         "selector": null,
-        "line": 9
+        "line": 9,
+        "canonical_target": "ur.json -> auth.login.subtitle"
       },
       "baseline_value": "Welcome back, {user_name}",
       "actual_value": "خوش آمدید، {username}",
@@ -866,10 +2162,35 @@
         "unexpected_placeholders": [
           "{username}"
         ],
-        "syntax_errors": []
+        "syntax_errors": [],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{user_name}"
+          ],
+          "drafted_tokens": [
+            "{username}"
+          ],
+          "final_tokens": [
+            "{user_name}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{user_name}"
+          ]
+        },
+        "translation_patch": {
+          "before": "خوش آمدید، {username}",
+          "after": "خوش آمدید، {user_name}",
+          "preserved_variables": [
+            "{user_name}"
+          ]
+        }
       },
-      "suggested_fix": "Update \"auth.login.subtitle\" to: \"خوش آمدید، {user_name}\"",
-      "repair_confidence": 0.92,
+      "suggested_fix": "Repair placeholder syntax in \"auth.login.subtitle\" to: \"خوش آمدید، {user_name}\" (preserved: ['{user_name}'])",
+      "repair_confidence": 0.93,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -885,15 +2206,31 @@
         "locale": "ur",
         "key_path": "auth.login.title",
         "selector": null,
-        "line": 8
+        "line": 8,
+        "canonical_target": "ur.json -> auth.login.title"
       },
       "baseline_value": "Sign in to your account",
       "actual_value": "Sign in to your account",
       "metrics": {
-        "issue": "identical_to_baseline"
+        "issue": "identical_to_baseline",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Sign in to your account",
+          "after": "اپنے اکاؤنٹ میں سائن ان کریں",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Replace untranslated value at \"auth.login.title\" with: \"اپنے اکاؤنٹ میں سائن ان کریں\"",
-      "repair_confidence": 0.91,
+      "suggested_fix": "Replace untranslated value at \"auth.login.title\" (section heading / banner) with: \"اپنے اکاؤنٹ میں سائن ان کریں\"",
+      "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -909,7 +2246,8 @@
         "locale": "ur",
         "key_path": "cart.items_count.one",
         "selector": null,
-        "line": 53
+        "line": 53,
+        "canonical_target": "ur.json -> cart.items_count.one"
       },
       "baseline_value": "{count} item in cart",
       "actual_value": "ٹوکری میں {count} شے موجود ہے",
@@ -918,9 +2256,25 @@
         "target_len": 29,
         "expansion_ratio": 0.45,
         "expansion_pct": 45.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "drafted_tokens": [
+            "{count}"
+          ],
+          "final_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"cart.items_count.one\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ur translation for \"cart.items_count.one\" (checkout & payment flow) matching baseline \"{count} item in cart\" and preserving ['{count}'].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -937,7 +2291,8 @@
         "locale": "ur",
         "key_path": "cart.items_count.other",
         "selector": null,
-        "line": 54
+        "line": 54,
+        "canonical_target": "ur.json -> cart.items_count.other"
       },
       "baseline_value": "{count} items in cart",
       "actual_value": "ٹوکری میں {count} اشیاء موجود ہیں",
@@ -946,9 +2301,25 @@
         "target_len": 33,
         "expansion_ratio": 0.5714,
         "expansion_pct": 57.1,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "drafted_tokens": [
+            "{count}"
+          ],
+          "final_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"cart.items_count.other\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ur translation for \"cart.items_count.other\" (checkout & payment flow) matching baseline \"{count} items in cart\" and preserving ['{count}'].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -965,7 +2336,8 @@
         "locale": "ur",
         "key_path": "checkout.apply_coupon",
         "selector": null,
-        "line": 38
+        "line": 38,
+        "canonical_target": "ur.json -> checkout.apply_coupon"
       },
       "baseline_value": "Apply",
       "actual_value": "لاگو کریں",
@@ -974,9 +2346,19 @@
         "target_len": 9,
         "expansion_ratio": 0.8,
         "expansion_pct": 80.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"checkout.apply_coupon\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ur translation for \"checkout.apply_coupon\" (interactive CTA button) matching baseline \"Apply\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -993,7 +2375,8 @@
         "locale": "ur",
         "key_path": "checkout.discount",
         "selector": null,
-        "line": 36
+        "line": 36,
+        "canonical_target": "ur.json -> checkout.discount"
       },
       "baseline_value": "Discount applied: {percent}%",
       "actual_value": "رعایت لاگو ہوگئی",
@@ -1006,10 +2389,33 @@
           "{percent}"
         ],
         "unexpected_placeholders": [],
-        "syntax_errors": []
+        "syntax_errors": [],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{percent}"
+          ],
+          "drafted_tokens": [],
+          "final_tokens": [
+            "{percent}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{percent}"
+          ]
+        },
+        "translation_patch": {
+          "before": "رعایت لاگو ہوگئی",
+          "after": "رعایت لاگو ہوگئی ({percent})",
+          "preserved_variables": [
+            "{percent}"
+          ]
+        }
       },
-      "suggested_fix": "Update \"checkout.discount\" to: \"رعایت لاگو ہوگئی ({percent})\"",
-      "repair_confidence": 0.92,
+      "suggested_fix": "Repair placeholder syntax in \"checkout.discount\" to: \"رعایت لاگو ہوگئی ({percent})\" (preserved: ['{percent}'])",
+      "repair_confidence": 0.93,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1025,7 +2431,8 @@
         "locale": "ur",
         "key_path": "checkout.pay_now",
         "selector": null,
-        "line": 37
+        "line": 37,
+        "canonical_target": "ur.json -> checkout.pay_now"
       },
       "baseline_value": "Pay now",
       "actual_value": "ابھی ادائیگی کریں",
@@ -1034,9 +2441,19 @@
         "target_len": 17,
         "expansion_ratio": 1.4286,
         "expansion_pct": 142.9,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"checkout.pay_now\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ur translation for \"checkout.pay_now\" (interactive CTA button) matching baseline \"Pay now\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -1053,15 +2470,31 @@
         "locale": "ur",
         "key_path": "checkout.secure_badge",
         "selector": null,
-        "line": 40
+        "line": 40,
+        "canonical_target": "ur.json -> checkout.secure_badge"
       },
       "baseline_value": "256-bit SSL secured",
       "actual_value": "TODO: translate SSL badge",
       "metrics": {
-        "issue": "todo_stub"
+        "issue": "todo_stub",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "status badge",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "TODO: translate SSL badge",
+          "after": "256-بٹ SSL سے محفوظ",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Replace untranslated value at \"checkout.secure_badge\" with: \"256-بٹ SSL سے محفوظ\"",
-      "repair_confidence": 0.91,
+      "suggested_fix": "Replace untranslated value at \"checkout.secure_badge\" (status badge) with: \"256-بٹ SSL سے محفوظ\"",
+      "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1077,15 +2510,31 @@
         "locale": "ur",
         "key_path": "checkout.title",
         "selector": null,
-        "line": 34
+        "line": 34,
+        "canonical_target": "ur.json -> checkout.title"
       },
       "baseline_value": "Order Summary",
       "actual_value": "Order Summary",
       "metrics": {
-        "issue": "identical_to_baseline"
+        "issue": "identical_to_baseline",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Order Summary",
+          "after": "آرڈر کا خلاصہ",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Replace untranslated value at \"checkout.title\" with: \"آرڈر کا خلاصہ\"",
-      "repair_confidence": 0.91,
+      "suggested_fix": "Replace untranslated value at \"checkout.title\" (section heading / banner) with: \"آرڈر کا خلاصہ\"",
+      "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1101,7 +2550,8 @@
         "locale": "ur",
         "key_path": "dashboard.header.export_button",
         "selector": null,
-        "line": 23
+        "line": 23,
+        "canonical_target": "ur.json -> dashboard.header.export_button"
       },
       "baseline_value": "Export",
       "actual_value": "برآمد کریں",
@@ -1110,9 +2560,19 @@
         "target_len": 10,
         "expansion_ratio": 0.6667,
         "expansion_pct": 66.7,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"dashboard.header.export_button\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ur translation for \"dashboard.header.export_button\" (interactive CTA button) matching baseline \"Export\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -1129,7 +2589,8 @@
         "locale": "ur",
         "key_path": "dashboard.header.greeting",
         "selector": null,
-        "line": 22
+        "line": 22,
+        "canonical_target": "ur.json -> dashboard.header.greeting"
       },
       "baseline_value": "Hello {user_name}, you have {count} alerts",
       "actual_value": "ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں",
@@ -1147,10 +2608,38 @@
         "unexpected_placeholders": [],
         "syntax_errors": [
           "Unclosed '{' placeholder (1 unclosed brace(s))"
-        ]
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{user_name}",
+            "{count}"
+          ],
+          "drafted_tokens": [
+            "{user_name}"
+          ],
+          "final_tokens": [
+            "{user_name}",
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{count}"
+          ]
+        },
+        "translation_patch": {
+          "before": "ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں",
+          "after": "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں",
+          "preserved_variables": [
+            "{user_name}",
+            "{count}"
+          ]
+        }
       },
-      "suggested_fix": "Update \"dashboard.header.greeting\" to: \"ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں\"",
-      "repair_confidence": 0.92,
+      "suggested_fix": "Repair placeholder syntax in \"dashboard.header.greeting\" to: \"ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں\" (preserved: ['{user_name}', '{count}'])",
+      "repair_confidence": 0.93,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1166,15 +2655,31 @@
         "locale": "ur",
         "key_path": "dashboard.sidebar.analytics",
         "selector": null,
-        "line": 18
+        "line": 18,
+        "canonical_target": "ur.json -> dashboard.sidebar.analytics"
       },
       "baseline_value": "Analytics",
       "actual_value": "Analytics",
       "metrics": {
-        "issue": "identical_to_baseline"
+        "issue": "identical_to_baseline",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "navigation menu item",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Analytics",
+          "after": "تجزیات",
+          "preserved_variables": []
+        }
       },
-      "suggested_fix": "Replace untranslated value at \"dashboard.sidebar.analytics\" with: \"تجزیات\"",
-      "repair_confidence": 0.91,
+      "suggested_fix": "Replace untranslated value at \"dashboard.sidebar.analytics\" (navigation menu item) with: \"تجزیات\"",
+      "repair_confidence": 0.9,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1190,7 +2695,8 @@
         "locale": "ur",
         "key_path": "profile.save_changes",
         "selector": null,
-        "line": 44
+        "line": 44,
+        "canonical_target": "ur.json -> profile.save_changes"
       },
       "baseline_value": "Save",
       "actual_value": "محفوظ کریں",
@@ -1199,9 +2705,19 @@
         "target_len": 10,
         "expansion_ratio": 1.5,
         "expansion_pct": 150.0,
-        "threshold_pct": 40.0
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
       },
-      "suggested_fix": "Condense \"profile.save_changes\" to <=1.4x baseline length or allow flexible container wrapping.",
+      "suggested_fix": "Draft concise, polite ur translation for \"profile.save_changes\" (interactive CTA button) matching baseline \"Save\" and preserving [].",
       "repair_confidence": 0.74,
       "repair_mode": "heuristic_fallback"
     },
@@ -1218,7 +2734,8 @@
         "locale": "ur",
         "key_path": "profile.two_factor_enabled",
         "selector": null,
-        "line": 45
+        "line": 45,
+        "canonical_target": "ur.json -> profile.two_factor_enabled"
       },
       "baseline_value": "Two-factor authentication is enabled for {email}",
       "actual_value": "{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے",
@@ -1235,10 +2752,35 @@
         "unexpected_placeholders": [
           "{email_addr}"
         ],
-        "syntax_errors": []
+        "syntax_errors": [],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{email}"
+          ],
+          "drafted_tokens": [
+            "{email_addr}"
+          ],
+          "final_tokens": [
+            "{email}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{email}"
+          ]
+        },
+        "translation_patch": {
+          "before": "{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے",
+          "after": "{email} کے لیے دو مرحلہ تصدیق فعال ہے",
+          "preserved_variables": [
+            "{email}"
+          ]
+        }
       },
-      "suggested_fix": "Update \"profile.two_factor_enabled\" to: \"{email} کے لیے دو مرحلہ تصدیق فعال ہے\"",
-      "repair_confidence": 0.92,
+      "suggested_fix": "Repair placeholder syntax in \"profile.two_factor_enabled\" to: \"{email} کے لیے دو مرحلہ تصدیق فعال ہے\" (preserved: ['{email}'])",
+      "repair_confidence": 0.93,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1248,18 +2790,20 @@
       "category": "overflow_risk",
       "severity": "high",
       "source": "deterministic",
-      "message": "Rigid container constraint 'width: 220px' on '.billing-card' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.card_title' expands +140.0% in 'de' ('Rechnungs- und Zahlungsinformationen').",
+      "message": "Rigid container constraint 'width: 220px' on 'main.checkout-page > section.billing-card' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.card_title' expands +140.0% in 'de' ('Rechnungs- und Zahlungsinformationen').",
       "location": {
         "file": "fixtures/templates/checkout.html",
         "locale": "de",
         "key_path": null,
-        "selector": ".billing-card",
-        "line": 8
+        "selector": "main.checkout-page > section.billing-card",
+        "line": 8,
+        "canonical_target": "checkout.html -> main.checkout-page > section.billing-card"
       },
       "baseline_value": null,
       "actual_value": "width: 220px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".billing-card",
         "constraint": "width: 220px",
         "white_space_nowrap": false,
         "overflow_hidden": true,
@@ -1267,6 +2811,11 @@
           "checkout.card_title",
           "checkout.subtotal"
         ],
+        "rtl_css_patch": {
+          "before": ".billing-card { width: 220px; }",
+          "after": ".billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".billing-card"
+        },
         "overflow_correlations": [
           {
             "key": "checkout.card_title",
@@ -1295,9 +2844,19 @@
           "expansion_pct": 140.0,
           "estimated_rendered_px": 312.0,
           "container_width_px": 220.0
-        }
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 15,
+          "simulated_chars_35pct": 21,
+          "simulated_width_px": 196.2,
+          "container_limit_px": 220.0,
+          "overflows_at_35pct": false,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `width: 220px; white-space: nowrap; overflow: hidden;` with `min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere;`.",
+      "suggested_fix": "Replace `.billing-card { width: 220px; }` with `.billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
       "repair_confidence": 0.92,
       "repair_mode": "heuristic_fallback"
     },
@@ -1308,24 +2867,31 @@
       "category": "overflow_risk",
       "severity": "high",
       "source": "deterministic",
-      "message": "Rigid container constraint 'width: 110px' on '.btn-pay' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.pay_now' expands +328.6% in 'de' ('Jetzt kostenpflichtig bezahlen').",
+      "message": "Rigid container constraint 'width: 110px' on 'main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.pay_now' expands +328.6% in 'de' ('Jetzt kostenpflichtig bezahlen').",
       "location": {
         "file": "fixtures/templates/checkout.html",
         "locale": "de",
         "key_path": null,
-        "selector": ".btn-pay",
-        "line": 15
+        "selector": "main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]",
+        "line": 15,
+        "canonical_target": "checkout.html -> main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]"
       },
       "baseline_value": null,
       "actual_value": "width: 110px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".btn-pay",
         "constraint": "width: 110px",
         "white_space_nowrap": true,
         "overflow_hidden": true,
         "linked_i18n_keys": [
           "checkout.pay_now"
         ],
+        "rtl_css_patch": {
+          "before": ".btn-pay { width: 110px; }",
+          "after": ".btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".btn-pay"
+        },
         "overflow_correlations": [
           {
             "key": "checkout.pay_now",
@@ -1354,9 +2920,19 @@
           "expansion_pct": 328.6,
           "estimated_rendered_px": 264.0,
           "container_width_px": 110.0
-        }
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 7,
+          "simulated_chars_35pct": 10,
+          "simulated_width_px": 106.0,
+          "container_limit_px": 110.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `width: 110px; white-space: nowrap; overflow: hidden;` with `min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere;`.",
+      "suggested_fix": "Replace `.btn-pay { width: 110px; }` with `.btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
       "repair_confidence": 0.92,
       "repair_mode": "heuristic_fallback"
     },
@@ -1367,24 +2943,31 @@
       "category": "overflow_risk",
       "severity": "high",
       "source": "deterministic",
-      "message": "Rigid container constraint 'width: 85px' on '.btn-coupon' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.apply_coupon' expands +340.0% in 'de' ('Gutscheincode anwenden').",
+      "message": "Rigid container constraint 'width: 85px' on 'main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.apply_coupon' expands +340.0% in 'de' ('Gutscheincode anwenden').",
       "location": {
         "file": "fixtures/templates/checkout.html",
         "locale": "de",
         "key_path": null,
-        "selector": ".btn-coupon",
-        "line": 21
+        "selector": "main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]",
+        "line": 21,
+        "canonical_target": "checkout.html -> main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]"
       },
       "baseline_value": null,
       "actual_value": "width: 85px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".btn-coupon",
         "constraint": "width: 85px",
         "white_space_nowrap": true,
         "overflow_hidden": true,
         "linked_i18n_keys": [
           "checkout.apply_coupon"
         ],
+        "rtl_css_patch": {
+          "before": ".btn-coupon { width: 85px; }",
+          "after": ".btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".btn-coupon"
+        },
         "overflow_correlations": [
           {
             "key": "checkout.apply_coupon",
@@ -1413,9 +2996,19 @@
           "expansion_pct": 340.0,
           "estimated_rendered_px": 200.0,
           "container_width_px": 85.0
-        }
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 5,
+          "simulated_chars_35pct": 7,
+          "simulated_width_px": 81.4,
+          "container_limit_px": 85.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `width: 85px; white-space: nowrap; overflow: hidden;` with `min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere;`.",
+      "suggested_fix": "Replace `.btn-coupon { width: 85px; }` with `.btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
       "repair_confidence": 0.92,
       "repair_mode": "heuristic_fallback"
     },
@@ -1426,24 +3019,31 @@
       "category": "overflow_risk",
       "severity": "high",
       "source": "deterministic",
-      "message": "Rigid container constraint 'max-width: 140px' on '.express-pill' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.express_pay' expands +118.8% in 'de' ('Schnellkauf ohne Umwege abschließen').",
+      "message": "Rigid container constraint 'max-width: 140px' on 'main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.express_pay' expands +118.8% in 'de' ('Schnellkauf ohne Umwege abschließen').",
       "location": {
         "file": "fixtures/templates/checkout.html",
         "locale": "de",
         "key_path": null,
-        "selector": ".express-pill",
-        "line": 26
+        "selector": "main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]",
+        "line": 26,
+        "canonical_target": "checkout.html -> main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]"
       },
       "baseline_value": null,
       "actual_value": "max-width: 140px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".express-pill",
         "constraint": "max-width: 140px",
         "white_space_nowrap": true,
         "overflow_hidden": true,
         "linked_i18n_keys": [
           "checkout.express_pay"
         ],
+        "rtl_css_patch": {
+          "before": ".express-pill { max-width: 140px; }",
+          "after": ".express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".express-pill"
+        },
         "overflow_correlations": [
           {
             "key": "checkout.express_pay",
@@ -1463,9 +3063,19 @@
           "expansion_pct": 118.8,
           "estimated_rendered_px": 304.0,
           "container_width_px": 140.0
-        }
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 16,
+          "simulated_chars_35pct": 22,
+          "simulated_width_px": 204.4,
+          "container_limit_px": 140.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `max-width: 140px; white-space: nowrap; overflow: hidden;` with `min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere;`.",
+      "suggested_fix": "Replace `.express-pill { max-width: 140px; }` with `.express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
       "repair_confidence": 0.92,
       "repair_mode": "heuristic_fallback"
     },
@@ -1476,24 +3086,31 @@
       "category": "overflow_risk",
       "severity": "high",
       "source": "deterministic",
-      "message": "Rigid container constraint 'width: 150px' on 'span.ssl-badge[data-i18n=\"checkout.secure_badge\"]' (inline) risks truncating expanded localized strings. Correlated key 'checkout.secure_badge' expands +126.3% in 'de' ('Mit 256-Bit-SSL-Verschlüsselung abgesichert').",
+      "message": "Rigid container constraint 'width: 150px' on 'main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]' (inline) risks truncating expanded localized strings. Correlated key 'checkout.secure_badge' expands +126.3% in 'de' ('Mit 256-Bit-SSL-Verschlüsselung abgesichert').",
       "location": {
         "file": "fixtures/templates/checkout.html",
         "locale": "de",
         "key_path": null,
-        "selector": "span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
-        "line": 48
+        "selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
+        "line": 48,
+        "canonical_target": "checkout.html -> main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]"
       },
       "baseline_value": null,
       "actual_value": "width: 150px",
       "metrics": {
         "origin": "inline",
+        "css_rule_selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
         "constraint": "width: 150px",
         "white_space_nowrap": true,
         "overflow_hidden": true,
         "linked_i18n_keys": [
           "checkout.secure_badge"
         ],
+        "rtl_css_patch": {
+          "before": "style=\"... width: 150px; ...\"",
+          "after": "style=\"... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ...\"",
+          "target_selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]"
+        },
         "overflow_correlations": [
           {
             "key": "checkout.secure_badge",
@@ -1522,9 +3139,19 @@
           "expansion_pct": 126.3,
           "estimated_rendered_px": 368.0,
           "container_width_px": 150.0
-        }
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 19,
+          "simulated_chars_35pct": 26,
+          "simulated_width_px": 237.2,
+          "container_limit_px": 150.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `width: 150px; white-space: nowrap; overflow: hidden;` with `min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere;`.",
+      "suggested_fix": "Replace `style=\"... width: 150px; ...\"` with `style=\"... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ...\"`",
       "repair_confidence": 0.92,
       "repair_mode": "heuristic_fallback"
     },
@@ -1535,22 +3162,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'border-right: 1px solid #e2e8f0' in <style> rule '.sidebar'; use 'border-inline-end' for RTL mirroring.",
+      "message": "Non-logical CSS property 'border-right: 1px solid #e2e8f0' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'border-inline-end' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": ".sidebar",
-        "line": 12
+        "selector": "div.dashboard-shell > aside.sidebar",
+        "line": 12,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > aside.sidebar"
       },
       "baseline_value": null,
       "actual_value": "border-right: 1px solid #e2e8f0",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".sidebar",
         "property": "border-right",
-        "logical_equivalent": "border-inline-end"
+        "logical_equivalent": "border-inline-end",
+        "rtl_css_patch": {
+          "before": ".sidebar { border-right: 1px solid #e2e8f0; }",
+          "after": ".sidebar { border-inline-end: 1px solid #e2e8f0; }",
+          "target_selector": ".sidebar"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `border-right: 1px solid #e2e8f0` with `border-inline-end: 1px solid #e2e8f0;`",
+      "suggested_fix": "Replace `.sidebar { border-right: 1px solid #e2e8f0; }` with `.sidebar { border-inline-end: 1px solid #e2e8f0; }`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1561,22 +3196,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'padding-left: 16px' in <style> rule '.sidebar'; use 'padding-inline-start' for RTL mirroring.",
+      "message": "Non-logical CSS property 'padding-left: 16px' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'padding-inline-start' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": ".sidebar",
-        "line": 13
+        "selector": "div.dashboard-shell > aside.sidebar",
+        "line": 13,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > aside.sidebar"
       },
       "baseline_value": null,
       "actual_value": "padding-left: 16px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".sidebar",
         "property": "padding-left",
-        "logical_equivalent": "padding-inline-start"
+        "logical_equivalent": "padding-inline-start",
+        "rtl_css_patch": {
+          "before": ".sidebar { padding-left: 16px; }",
+          "after": ".sidebar { padding-inline-start: 16px; }",
+          "target_selector": ".sidebar"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `padding-left: 16px` with `padding-inline-start: 16px;`",
+      "suggested_fix": "Replace `.sidebar { padding-left: 16px; }` with `.sidebar { padding-inline-start: 16px; }`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1587,22 +3230,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'margin-left: 240px' in <style> rule '.content-area'; use 'margin-inline-start' for RTL mirroring.",
+      "message": "Non-logical CSS property 'margin-left: 240px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'margin-inline-start' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": ".content-area",
-        "line": 16
+        "selector": "div.dashboard-shell > main.content-area",
+        "line": 16,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area"
       },
       "baseline_value": null,
       "actual_value": "margin-left: 240px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".content-area",
         "property": "margin-left",
-        "logical_equivalent": "margin-inline-start"
+        "logical_equivalent": "margin-inline-start",
+        "rtl_css_patch": {
+          "before": ".content-area { margin-left: 240px; }",
+          "after": ".content-area { margin-inline-start: 240px; }",
+          "target_selector": ".content-area"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `margin-left: 240px` with `margin-inline-start: 240px;`",
+      "suggested_fix": "Replace `.content-area { margin-left: 240px; }` with `.content-area { margin-inline-start: 240px; }`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1613,22 +3264,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'padding-right: 24px' in <style> rule '.content-area'; use 'padding-inline-end' for RTL mirroring.",
+      "message": "Non-logical CSS property 'padding-right: 24px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'padding-inline-end' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": ".content-area",
-        "line": 17
+        "selector": "div.dashboard-shell > main.content-area",
+        "line": 17,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area"
       },
       "baseline_value": null,
       "actual_value": "padding-right: 24px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".content-area",
         "property": "padding-right",
-        "logical_equivalent": "padding-inline-end"
+        "logical_equivalent": "padding-inline-end",
+        "rtl_css_patch": {
+          "before": ".content-area { padding-right: 24px; }",
+          "after": ".content-area { padding-inline-end: 24px; }",
+          "target_selector": ".content-area"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `padding-right: 24px` with `padding-inline-end: 24px;`",
+      "suggested_fix": "Replace `.content-area { padding-right: 24px; }` with `.content-area { padding-inline-end: 24px; }`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1639,22 +3298,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical text alignment 'text-align: left' in <style> rule '.content-area'; use 'text-align: start'.",
+      "message": "Physical text alignment 'text-align: left' in <style> rule 'div.dashboard-shell > main.content-area'; use 'text-align: start'.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": ".content-area",
-        "line": 18
+        "selector": "div.dashboard-shell > main.content-area",
+        "line": 18,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area"
       },
       "baseline_value": null,
       "actual_value": "text-align: left",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".content-area",
         "property": "text-align",
-        "logical_equivalent": "text-align: start"
+        "logical_equivalent": "text-align: start",
+        "rtl_css_patch": {
+          "before": ".content-area { text-align: left; }",
+          "after": ".content-area { text-align: start; }",
+          "target_selector": ".content-area"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `text-align: left` with `text-align: start;`",
+      "suggested_fix": "Replace `.content-area { text-align: left; }` with `.content-area { text-align: start; }`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1665,22 +3332,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'border-left: 4px solid #2563eb' in <style> rule '.metric-card'; use 'border-inline-start' for RTL mirroring.",
+      "message": "Non-logical CSS property 'border-left: 4px solid #2563eb' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'border-inline-start' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": ".metric-card",
-        "line": 21
+        "selector": "div.dashboard-shell > main.content-area > section.metric-card",
+        "line": 21,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card"
       },
       "baseline_value": null,
       "actual_value": "border-left: 4px solid #2563eb",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".metric-card",
         "property": "border-left",
-        "logical_equivalent": "border-inline-start"
+        "logical_equivalent": "border-inline-start",
+        "rtl_css_patch": {
+          "before": ".metric-card { border-left: 4px solid #2563eb; }",
+          "after": ".metric-card { border-inline-start: 4px solid #2563eb; }",
+          "target_selector": ".metric-card"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `border-left: 4px solid #2563eb` with `border-inline-start: 4px solid #2563eb;`",
+      "suggested_fix": "Replace `.metric-card { border-left: 4px solid #2563eb; }` with `.metric-card { border-inline-start: 4px solid #2563eb; }`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1691,22 +3366,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'padding-left: 12px' in <style> rule '.metric-card'; use 'padding-inline-start' for RTL mirroring.",
+      "message": "Non-logical CSS property 'padding-left: 12px' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'padding-inline-start' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": ".metric-card",
-        "line": 22
+        "selector": "div.dashboard-shell > main.content-area > section.metric-card",
+        "line": 22,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card"
       },
       "baseline_value": null,
       "actual_value": "padding-left: 12px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".metric-card",
         "property": "padding-left",
-        "logical_equivalent": "padding-inline-start"
+        "logical_equivalent": "padding-inline-start",
+        "rtl_css_patch": {
+          "before": ".metric-card { padding-left: 12px; }",
+          "after": ".metric-card { padding-inline-start: 12px; }",
+          "target_selector": ".metric-card"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `padding-left: 12px` with `padding-inline-start: 12px;`",
+      "suggested_fix": "Replace `.metric-card { padding-left: 12px; }` with `.metric-card { padding-inline-start: 12px; }`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1717,22 +3400,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'padding-right: 14px' in inline rule 'button.export-btn[data-i18n=\"dashboard.header.export_button\"]'; use 'padding-inline-end' for RTL mirroring.",
+      "message": "Non-logical CSS property 'padding-right: 14px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]'; use 'padding-inline-end' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": "button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
-        "line": 38
+        "selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+        "line": 38,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
       },
       "baseline_value": null,
       "actual_value": "padding-right: 14px",
       "metrics": {
         "origin": "inline",
+        "css_rule_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
         "property": "padding-right",
-        "logical_equivalent": "padding-inline-end"
+        "logical_equivalent": "padding-inline-end",
+        "rtl_css_patch": {
+          "before": "style=\"... padding-right: 14px; ...\"",
+          "after": "style=\"... padding-inline-end: 14px; ...\"",
+          "target_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `padding-right: 14px` with `padding-inline-end: 14px;`",
+      "suggested_fix": "Replace `style=\"... padding-right: 14px; ...\"` with `style=\"... padding-inline-end: 14px; ...\"`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1743,22 +3434,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Non-logical CSS property 'margin-left: 12px' in inline rule 'button.export-btn[data-i18n=\"dashboard.header.export_button\"]'; use 'margin-inline-start' for RTL mirroring.",
+      "message": "Non-logical CSS property 'margin-left: 12px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]'; use 'margin-inline-start' for RTL mirroring.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": "button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
-        "line": 38
+        "selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+        "line": 38,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
       },
       "baseline_value": null,
       "actual_value": "margin-left: 12px",
       "metrics": {
         "origin": "inline",
+        "css_rule_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
         "property": "margin-left",
-        "logical_equivalent": "margin-inline-start"
+        "logical_equivalent": "margin-inline-start",
+        "rtl_css_patch": {
+          "before": "style=\"... margin-left: 12px; ...\"",
+          "after": "style=\"... margin-inline-start: 12px; ...\"",
+          "target_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `margin-left: 12px` with `margin-inline-start: 12px;`",
+      "suggested_fix": "Replace `style=\"... margin-left: 12px; ...\"` with `style=\"... margin-inline-start: 12px; ...\"`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1769,22 +3468,30 @@
       "category": "non_logical_css",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical text alignment 'text-align: left' in inline rule 'section.metric-card'; use 'text-align: start'.",
+      "message": "Physical text alignment 'text-align: left' in inline rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'text-align: start'.",
       "location": {
         "file": "fixtures/templates/dashboard.html",
         "locale": "ar",
         "key_path": null,
-        "selector": "section.metric-card",
-        "line": 40
+        "selector": "div.dashboard-shell > main.content-area > section.metric-card",
+        "line": 40,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card"
       },
       "baseline_value": null,
       "actual_value": "text-align: left",
       "metrics": {
         "origin": "inline",
+        "css_rule_selector": "div.dashboard-shell > main.content-area > section.metric-card",
         "property": "text-align",
-        "logical_equivalent": "text-align: start"
+        "logical_equivalent": "text-align: start",
+        "rtl_css_patch": {
+          "before": "style=\"... text-align: left; ...\"",
+          "after": "style=\"... text-align: start; ...\"",
+          "target_selector": "div.dashboard-shell > main.content-area > section.metric-card"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `text-align: left` with `text-align: start;`",
+      "suggested_fix": "Replace `style=\"... text-align: left; ...\"` with `style=\"... text-align: start; ...\"`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1801,14 +3508,20 @@
         "locale": null,
         "key_path": null,
         "selector": "html",
-        "line": 2
+        "line": 2,
+        "canonical_target": "login.html -> html"
       },
       "baseline_value": null,
       "actual_value": "<html>",
       "metrics": {
-        "missing_attribute": "lang"
+        "missing_attribute": "lang",
+        "rtl_css_patch": {
+          "before": "<html>",
+          "after": "<html lang=\"{{locale}}\" dir=\"{{dir}}\">"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Update root element to `<html lang=\"{{locale}}\" dir=\"{{dir}}\">` (e.g., `<html lang=\"ar\" dir=\"rtl\">` for RTL locales).",
+      "suggested_fix": "Update root element: `<html>` -> `<html lang=\"{{locale}}\" dir=\"{{dir}}\">`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1825,14 +3538,20 @@
         "locale": null,
         "key_path": null,
         "selector": "html",
-        "line": 2
+        "line": 2,
+        "canonical_target": "login.html -> html"
       },
       "baseline_value": null,
       "actual_value": "<html>",
       "metrics": {
-        "missing_attribute": "dir"
+        "missing_attribute": "dir",
+        "rtl_css_patch": {
+          "before": "<html>",
+          "after": "<html lang=\"{{locale}}\" dir=\"rtl\">"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Update root element to `<html lang=\"{{locale}}\" dir=\"{{dir}}\">` (e.g., `<html lang=\"ar\" dir=\"rtl\">` for RTL locales).",
+      "suggested_fix": "Update root element: `<html>` -> `<html lang=\"{{locale}}\" dir=\"rtl\">`",
       "repair_confidence": 0.96,
       "repair_mode": "heuristic_fallback"
     },
@@ -1843,23 +3562,31 @@
       "category": "directional_layout",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical 'float: right' in <style> rule '.avatar-badge' breaks RTL flow symmetry; prefer 'float: inline-end' or Flex/Grid.",
+      "message": "Physical 'float: right' in <style> rule 'header.profile-header > img.avatar-badge' breaks RTL flow symmetry; prefer 'float: inline-end' or Flex/Grid.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": ".avatar-badge",
-        "line": 12
+        "selector": "header.profile-header > img.avatar-badge",
+        "line": 12,
+        "canonical_target": "profile.html -> header.profile-header > img.avatar-badge"
       },
       "baseline_value": null,
       "actual_value": "float: right",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".avatar-badge",
         "property": "float",
-        "logical_equivalent": "float: inline-end"
+        "logical_equivalent": "float: inline-end",
+        "rtl_css_patch": {
+          "before": ".avatar-badge { float: right; }",
+          "after": ".avatar-badge { float: inline-end; }",
+          "target_selector": ".avatar-badge"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `float: right` with `float: inline-end;` or use CSS Flexbox/Grid logical flow.",
-      "repair_confidence": 0.93,
+      "suggested_fix": "Replace `.avatar-badge { float: right; }` with `.avatar-badge { float: inline-end; }`",
+      "repair_confidence": 0.94,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1869,23 +3596,31 @@
       "category": "directional_layout",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical 'float: left' in <style> rule '.status-pill' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.",
+      "message": "Physical 'float: left' in <style> rule 'header.profile-header > span.status-pill' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": ".status-pill",
-        "line": 17
+        "selector": "header.profile-header > span.status-pill",
+        "line": 17,
+        "canonical_target": "profile.html -> header.profile-header > span.status-pill"
       },
       "baseline_value": null,
       "actual_value": "float: left",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".status-pill",
         "property": "float",
-        "logical_equivalent": "float: inline-start"
+        "logical_equivalent": "float: inline-start",
+        "rtl_css_patch": {
+          "before": ".status-pill { float: left; }",
+          "after": ".status-pill { float: inline-start; }",
+          "target_selector": ".status-pill"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `float: left` with `float: inline-start;` or use CSS Flexbox/Grid logical flow.",
-      "repair_confidence": 0.93,
+      "suggested_fix": "Replace `.status-pill { float: left; }` with `.status-pill { float: inline-start; }`",
+      "repair_confidence": 0.94,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1895,23 +3630,31 @@
       "category": "directional_layout",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical positioning 'right: 20px' in <style> rule '.notification-bell' fails to mirror in RTL; use 'inset-inline-end: 20px'.",
+      "message": "Physical positioning 'right: 20px' in <style> rule 'header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]' fails to mirror in RTL; use 'inset-inline-end: 20px'.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": ".notification-bell",
-        "line": 21
+        "selector": "header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]",
+        "line": 21,
+        "canonical_target": "profile.html -> header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]"
       },
       "baseline_value": null,
       "actual_value": "right: 20px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".notification-bell",
         "property": "right",
-        "logical_equivalent": "inset-inline-end"
+        "logical_equivalent": "inset-inline-end",
+        "rtl_css_patch": {
+          "before": ".notification-bell { right: 20px; }",
+          "after": ".notification-bell { inset-inline-end: 20px; }",
+          "target_selector": ".notification-bell"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `right: 20px` with `inset-inline-end: 20px;`",
-      "repair_confidence": 0.95,
+      "suggested_fix": "Replace `.notification-bell { right: 20px; }` with `.notification-bell { inset-inline-end: 20px; }`",
+      "repair_confidence": 0.94,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1921,23 +3664,31 @@
       "category": "directional_layout",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical positioning 'left: 12px' in <style> rule '.back-link' fails to mirror in RTL; use 'inset-inline-start: 12px'.",
+      "message": "Physical positioning 'left: 12px' in <style> rule 'main > a.back-link' fails to mirror in RTL; use 'inset-inline-start: 12px'.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": ".back-link",
-        "line": 26
+        "selector": "main > a.back-link",
+        "line": 26,
+        "canonical_target": "profile.html -> main > a.back-link"
       },
       "baseline_value": null,
       "actual_value": "left: 12px",
       "metrics": {
         "origin": "<style>",
+        "css_rule_selector": ".back-link",
         "property": "left",
-        "logical_equivalent": "inset-inline-start"
+        "logical_equivalent": "inset-inline-start",
+        "rtl_css_patch": {
+          "before": ".back-link { left: 12px; }",
+          "after": ".back-link { inset-inline-start: 12px; }",
+          "target_selector": ".back-link"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `left: 12px` with `inset-inline-start: 12px;`",
-      "repair_confidence": 0.95,
+      "suggested_fix": "Replace `.back-link { left: 12px; }` with `.back-link { inset-inline-start: 12px; }`",
+      "repair_confidence": 0.94,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1953,16 +3704,24 @@
         "locale": "ur",
         "key_path": null,
         "selector": ".raw-ltr-block",
-        "line": 29
+        "line": 29,
+        "canonical_target": "profile.html -> .raw-ltr-block"
       },
       "baseline_value": null,
       "actual_value": "direction: ltr",
       "metrics": {
         "origin": "<style>",
-        "property": "direction"
+        "css_rule_selector": ".raw-ltr-block",
+        "property": "direction",
+        "rtl_css_patch": {
+          "before": ".raw-ltr-block { direction: ltr; }",
+          "after": ".raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }",
+          "target_selector": ".raw-ltr-block"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Remove forced LTR override or wrap only inline LTR tokens (emails, IDs, URLs) in `<bdi>`.",
-      "repair_confidence": 0.89,
+      "suggested_fix": "Replace `.raw-ltr-block { direction: ltr; }` with `.raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }`",
+      "repair_confidence": 0.94,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1972,23 +3731,31 @@
       "category": "directional_layout",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical 'float: left' in inline rule 'div.security-note[data-i18n=\"profile.two_factor_enabled\"]' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.",
+      "message": "Physical 'float: left' in inline rule 'main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": "div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
-        "line": 41
+        "selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+        "line": 41,
+        "canonical_target": "profile.html -> main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
       },
       "baseline_value": null,
       "actual_value": "float: left",
       "metrics": {
         "origin": "inline",
+        "css_rule_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
         "property": "float",
-        "logical_equivalent": "float: inline-start"
+        "logical_equivalent": "float: inline-start",
+        "rtl_css_patch": {
+          "before": "style=\"... float: left; ...\"",
+          "after": "style=\"... float: inline-start; ...\"",
+          "target_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `float: left` with `float: inline-start;` or use CSS Flexbox/Grid logical flow.",
-      "repair_confidence": 0.93,
+      "suggested_fix": "Replace `style=\"... float: left; ...\"` with `style=\"... float: inline-start; ...\"`",
+      "repair_confidence": 0.94,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -1998,23 +3765,31 @@
       "category": "directional_layout",
       "severity": "high",
       "source": "deterministic",
-      "message": "Physical positioning 'left: 8px' in inline rule 'div.security-note[data-i18n=\"profile.two_factor_enabled\"]' fails to mirror in RTL; use 'inset-inline-start: 8px'.",
+      "message": "Physical positioning 'left: 8px' in inline rule 'main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]' fails to mirror in RTL; use 'inset-inline-start: 8px'.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": "div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
-        "line": 41
+        "selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+        "line": 41,
+        "canonical_target": "profile.html -> main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
       },
       "baseline_value": null,
       "actual_value": "left: 8px",
       "metrics": {
         "origin": "inline",
+        "css_rule_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
         "property": "left",
-        "logical_equivalent": "inset-inline-start"
+        "logical_equivalent": "inset-inline-start",
+        "rtl_css_patch": {
+          "before": "style=\"... left: 8px; ...\"",
+          "after": "style=\"... inset-inline-start: 8px; ...\"",
+          "target_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Replace `left: 8px` with `inset-inline-start: 8px;`",
-      "repair_confidence": 0.95,
+      "suggested_fix": "Replace `style=\"... left: 8px; ...\"` with `style=\"... inset-inline-start: 8px; ...\"`",
+      "repair_confidence": 0.94,
       "repair_mode": "heuristic_fallback"
     },
     {
@@ -2024,13 +3799,14 @@
       "category": "directional_layout",
       "severity": "medium",
       "source": "deterministic",
-      "message": "Embedded LTR data (security@globalpay.example, +92-300-5550199) inside RTL element 'p.contact-line' lacks <bdi> isolation, risking character reordering.",
+      "message": "Embedded LTR data (security@globalpay.example, +92-300-5550199) inside RTL element 'main > p.contact-line' lacks <bdi> isolation, risking character reordering.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": "p.contact-line",
-        "line": 42
+        "selector": "main > p.contact-line",
+        "line": 42,
+        "canonical_target": "profile.html -> main > p.contact-line"
       },
       "baseline_value": null,
       "actual_value": "Support contact: security@globalpay.example / +92-300-5550199",
@@ -2039,9 +3815,10 @@
         "tokens": [
           "security@globalpay.example",
           "+92-300-5550199"
-        ]
+        ],
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Wrap embedded LTR tokens inside `<bdi>security@globalpay.example</bdi>` to prevent bidirectional reordering.",
+      "suggested_fix": "Wrap embedded LTR token(s) in `<bdi>`: `Support contact: <bdi>security@globalpay.example</bdi> / <bdi>+92-300-5550199</bdi>`",
       "repair_confidence": 0.92,
       "repair_mode": "heuristic_fallback"
     },
@@ -2052,21 +3829,23 @@
       "category": "directional_layout",
       "severity": "medium",
       "source": "deterministic",
-      "message": "Un-mirrored directional glyph(s) '→' inside RTL element 'a.back-link'; use logical icons or CSS RTL mirroring.",
+      "message": "Un-mirrored directional glyph(s) '→' inside RTL element 'main > a.back-link'; use logical icons or CSS RTL mirroring.",
       "location": {
         "file": "fixtures/templates/profile.html",
         "locale": "ur",
         "key_path": null,
-        "selector": "a.back-link",
-        "line": 43
+        "selector": "main > a.back-link",
+        "line": 43,
+        "canonical_target": "profile.html -> main > a.back-link"
       },
       "baseline_value": null,
       "actual_value": "→",
       "metrics": {
         "issue": "unmirrored_directional_glyph",
-        "glyphs": "→"
+        "glyphs": "→",
+        "tone_constraint": "concise, polite UI microcopy"
       },
-      "suggested_fix": "Use logical start/end icons or apply `html[dir=\"rtl\"] .icon { transform: scaleX(-1); }`.",
+      "suggested_fix": "Mirror directional indicator in RTL: `html[dir=\"rtl\"] .back-link .arrow-icon { display: inline-block; transform: scaleX(-1); }`",
       "repair_confidence": 0.88,
       "repair_mode": "heuristic_fallback"
     },
@@ -2082,8 +3861,9 @@
         "file": "fixtures/templates/profile.html",
         "locale": null,
         "key_path": null,
-        "selector": "span.status-pill",
-        "line": 37
+        "selector": "header.profile-header > span.status-pill",
+        "line": 37,
+        "canonical_target": "profile.html -> header.profile-header > span.status-pill"
       },
       "baseline_value": null,
       "actual_value": "Active",
@@ -2107,8 +3887,9 @@
         "file": "fixtures/templates/profile.html",
         "locale": null,
         "key_path": null,
-        "selector": "p.contact-line",
-        "line": 42
+        "selector": "main > p.contact-line",
+        "line": 42,
+        "canonical_target": "profile.html -> main > p.contact-line"
       },
       "baseline_value": null,
       "actual_value": "Support contact: security@globalpay.example / +92-300-5550199",
@@ -2133,12 +3914,17 @@
         "locale": "ar",
         "key_path": "dashboard.metrics.monthly_revenue",
         "selector": null,
-        "line": 22
+        "line": 22,
+        "canonical_target": "ar.yaml -> dashboard.metrics.monthly_revenue"
       },
       "baseline_value": null,
       "actual_value": "الإيرادات الشهرية: {currency}{amount}",
       "metrics": {
-        "issue": "bidi_adjacent_placeholders"
+        "issue": "bidi_adjacent_placeholders",
+        "preserved_variables": [
+          "{currency}",
+          "{amount}"
+        ]
       },
       "suggested_fix": "Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{currency}{amount}\\u2069`) or `<bdi>` in \"dashboard.metrics.monthly_revenue\".",
       "repair_confidence": 0.84,
@@ -2157,12 +3943,17 @@
         "locale": "ur",
         "key_path": "dashboard.metrics.monthly_revenue",
         "selector": null,
-        "line": 26
+        "line": 26,
+        "canonical_target": "ur.json -> dashboard.metrics.monthly_revenue"
       },
       "baseline_value": null,
       "actual_value": "ماہانہ آمدنی: {currency}{amount}",
       "metrics": {
-        "issue": "bidi_adjacent_placeholders"
+        "issue": "bidi_adjacent_placeholders",
+        "preserved_variables": [
+          "{currency}",
+          "{amount}"
+        ]
       },
       "suggested_fix": "Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{currency}{amount}\\u2069`) or `<bdi>` in \"dashboard.metrics.monthly_revenue\".",
       "repair_confidence": 0.84,

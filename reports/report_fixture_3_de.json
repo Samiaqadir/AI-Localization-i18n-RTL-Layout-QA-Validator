@@ -1,0 +1,1118 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-08T10:10:27+00:00",
+  "baseline_locale": "en",
+  "baseline_file": "fixtures/locales/en.json",
+  "expansion_threshold": 0.4,
+  "target_rtl_locales": [
+    "ar",
+    "ur"
+  ],
+  "summary": {
+    "total_defects": 14,
+    "deterministic_defects": 14,
+    "ai_assisted_defects": 0,
+    "by_severity": {
+      "high": 14
+    },
+    "by_rule": {
+      "R05": 9,
+      "R09": 5
+    },
+    "by_category": {
+      "overflow_risk": 5,
+      "text_expansion": 9
+    },
+    "overall_status": "FAIL",
+    "qa_score": 48.8
+  },
+  "locale_summaries": [
+    {
+      "locale": "de",
+      "file": "fixtures/locales/de.json",
+      "format": "json",
+      "direction": "ltr",
+      "total_baseline_keys": 29,
+      "present_keys": 29,
+      "missing_keys": 0,
+      "key_parity_pct": 100.0,
+      "defect_count": 9,
+      "defects_by_rule": {
+        "R05": 9
+      }
+    }
+  ],
+  "template_summaries": [
+    {
+      "file": "fixtures/templates/checkout.html",
+      "declared_lang": "de",
+      "declared_dir": "ltr",
+      "i18n_keys_referenced": [
+        "checkout.apply_coupon",
+        "checkout.card_title",
+        "checkout.express_pay",
+        "checkout.pay_now",
+        "checkout.secure_badge",
+        "checkout.subtotal",
+        "checkout.title"
+      ],
+      "defect_count": 5,
+      "defects_by_rule": {
+        "R09": 5
+      }
+    }
+  ],
+  "simulation": {
+    "expansion_factor": 0.35,
+    "expansion_target_locale": "de",
+    "expansion_cases_evaluated": 5,
+    "expansion_overflow_count": 5,
+    "expansion_cases": [
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > section.billing-card",
+        "i18n_key": "checkout.card_title",
+        "target_locale": "de",
+        "baseline_text": "Billing details",
+        "baseline_chars": 15,
+        "simulated_chars_35pct": 21,
+        "actual_target_chars": 36,
+        "container_width_px": 220.0,
+        "max_width_px": null,
+        "white_space_nowrap": false,
+        "overflow_hidden": true,
+        "simulated_width_px": 196.2,
+        "actual_width_px": 319.2,
+        "overflows_at_35pct": false,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]",
+        "i18n_key": "checkout.pay_now",
+        "target_locale": "de",
+        "baseline_text": "Pay now",
+        "baseline_chars": 7,
+        "simulated_chars_35pct": 10,
+        "actual_target_chars": 30,
+        "container_width_px": 110.0,
+        "max_width_px": null,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 106.0,
+        "actual_width_px": 270.0,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]",
+        "i18n_key": "checkout.apply_coupon",
+        "target_locale": "de",
+        "baseline_text": "Apply",
+        "baseline_chars": 5,
+        "simulated_chars_35pct": 7,
+        "actual_target_chars": 22,
+        "container_width_px": 85.0,
+        "max_width_px": null,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 81.4,
+        "actual_width_px": 204.4,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]",
+        "i18n_key": "checkout.express_pay",
+        "target_locale": "de",
+        "baseline_text": "Express checkout",
+        "baseline_chars": 16,
+        "simulated_chars_35pct": 22,
+        "actual_target_chars": 35,
+        "container_width_px": null,
+        "max_width_px": 140.0,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 204.4,
+        "actual_width_px": 311.0,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
+        "i18n_key": "checkout.secure_badge",
+        "target_locale": "de",
+        "baseline_text": "256-bit SSL secured",
+        "baseline_chars": 19,
+        "simulated_chars_35pct": 26,
+        "actual_target_chars": 43,
+        "container_width_px": 150.0,
+        "max_width_px": null,
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "simulated_width_px": 237.2,
+        "actual_width_px": 376.6,
+        "overflows_at_35pct": true,
+        "overflows_actual": true
+      }
+    ],
+    "rtl_locales_simulated": [
+      "ar",
+      "ur"
+    ],
+    "rtl_cases_evaluated": 2,
+    "rtl_issue_count": 2,
+    "rtl_cases": [
+      {
+        "file": "fixtures/templates/checkout.html",
+        "target_locale": "ar",
+        "declared_lang": "de",
+        "declared_dir": "ltr",
+        "has_dir_rtl": false,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [
+          "main.checkout-page > section.billing-card"
+        ],
+        "passed": false,
+        "notes": "RTL script clipping risk at main.checkout-page > section.billing-card"
+      },
+      {
+        "file": "fixtures/templates/checkout.html",
+        "target_locale": "ur",
+        "declared_lang": "de",
+        "declared_dir": "ltr",
+        "has_dir_rtl": false,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [
+          "main.checkout-page > section.billing-card"
+        ],
+        "passed": false,
+        "notes": "RTL script clipping risk at main.checkout-page > section.billing-card"
+      }
+    ]
+  },
+  "ai_repair": {
+    "mode": "heuristic_fallback",
+    "model": null,
+    "api_key_configured": false,
+    "tone_constraint": "concise, polite UI microcopy",
+    "defects_audited": 14,
+    "repairs_generated": 14,
+    "additional_ai_defects": 0,
+    "variable_guardrail_checked": 9,
+    "variable_guardrail_repaired": 0,
+    "variable_guardrail_passed_pct": 100.0,
+    "notes": "No LLM API key detected (GEMINI_API_KEY / GOOGLE_API_KEY / OPENAI_API_KEY); executed clean deterministic heuristic fallback mode with strict variable-preservation guardrail."
+  },
+  "patches": [
+    {
+      "defect_id": "DEF-0001",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "auth.login.forgot_password",
+      "before": "Haben Sie Ihr persönliches Passwort vergessen?",
+      "after": "Passwort vergessen?",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: authentication form; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0002",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.apply_coupon",
+      "before": "Gutscheincode anwenden",
+      "after": "Nutzen",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0003",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.card_title",
+      "before": "Rechnungs- und Zahlungsinformationen",
+      "after": "Rechnungsdaten",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0004",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.express_pay",
+      "before": "Schnellkauf ohne Umwege abschließen",
+      "after": "Expresskauf",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: checkout & payment flow; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0005",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.pay_now",
+      "before": "Jetzt kostenpflichtig bezahlen",
+      "after": "Bezahlen",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0006",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "checkout.secure_badge",
+      "before": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
+      "after": "SSL-gesichert",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: status badge; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0007",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "dashboard.header.export_button",
+      "before": "Berichtsdaten herunterladen",
+      "after": "Exportieren",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0008",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "dashboard.sidebar.settings",
+      "before": "Kontoeinstellungen und Datenschutz",
+      "after": "Einstellungen",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: navigation menu item; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0009",
+      "rule_id": "R05",
+      "patch_type": "translation",
+      "file": "fixtures/locales/de.json",
+      "target": "profile.save_changes",
+      "before": "Änderungen dauerhaft speichern",
+      "after": "Speichern",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0010",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > section.billing-card",
+      "before": ".billing-card { width: 220px; }",
+      "after": ".billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0011",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]",
+      "before": ".btn-pay { width: 110px; }",
+      "after": ".btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0012",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]",
+      "before": ".btn-coupon { width: 85px; }",
+      "after": ".btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0013",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]",
+      "before": ".express-pill { max-width: 140px; }",
+      "after": ".express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    },
+    {
+      "defect_id": "DEF-0014",
+      "rule_id": "R09",
+      "patch_type": "container_sizing",
+      "file": "fixtures/templates/checkout.html",
+      "target": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
+      "before": "style=\"... width: 150px; ...\"",
+      "after": "style=\"... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Flexible container sizing to prevent +35%/+40% German or RTL text clipping"
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-0001",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'auth.login.forgot_password' in 'de': +187.5% (16 -> 46 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "auth.login.forgot_password",
+        "selector": null,
+        "line": 13,
+        "canonical_target": "de.json -> auth.login.forgot_password"
+      },
+      "baseline_value": "Forgot password?",
+      "actual_value": "Haben Sie Ihr persönliches Passwort vergessen?",
+      "metrics": {
+        "baseline_len": 16,
+        "target_len": 46,
+        "expansion_ratio": 1.875,
+        "expansion_pct": 187.5,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "authentication form",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Haben Sie Ihr persönliches Passwort vergessen?",
+          "after": "Passwort vergessen?",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"auth.login.forgot_password\" (authentication form, concise, polite UI microcopy) to \"Passwort vergessen?\" (+18.8% vs baseline).",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0002",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.apply_coupon' in 'de': +340.0% (5 -> 22 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "checkout.apply_coupon",
+        "selector": null,
+        "line": 39,
+        "canonical_target": "de.json -> checkout.apply_coupon"
+      },
+      "baseline_value": "Apply",
+      "actual_value": "Gutscheincode anwenden",
+      "metrics": {
+        "baseline_len": 5,
+        "target_len": 22,
+        "expansion_ratio": 3.4,
+        "expansion_pct": 340.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Gutscheincode anwenden",
+          "after": "Nutzen",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"checkout.apply_coupon\" (interactive CTA button, concise, polite UI microcopy) to \"Nutzen\" (+20.0% vs baseline).",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0003",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.card_title' in 'de': +140.0% (15 -> 36 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "checkout.card_title",
+        "selector": null,
+        "line": 41,
+        "canonical_target": "de.json -> checkout.card_title"
+      },
+      "baseline_value": "Billing details",
+      "actual_value": "Rechnungs- und Zahlungsinformationen",
+      "metrics": {
+        "baseline_len": 15,
+        "target_len": 36,
+        "expansion_ratio": 1.4,
+        "expansion_pct": 140.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Rechnungs- und Zahlungsinformationen",
+          "after": "Rechnungsdaten",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"checkout.card_title\" (section heading / banner, concise, polite UI microcopy) to \"Rechnungsdaten\" (-6.7% vs baseline).",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0004",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.express_pay' in 'de': +118.8% (16 -> 35 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "checkout.express_pay",
+        "selector": null,
+        "line": 40,
+        "canonical_target": "de.json -> checkout.express_pay"
+      },
+      "baseline_value": "Express checkout",
+      "actual_value": "Schnellkauf ohne Umwege abschließen",
+      "metrics": {
+        "baseline_len": 16,
+        "target_len": 35,
+        "expansion_ratio": 1.1875,
+        "expansion_pct": 118.8,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Schnellkauf ohne Umwege abschließen",
+          "after": "Expresskauf",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"checkout.express_pay\" (checkout & payment flow, concise, polite UI microcopy) to \"Expresskauf\" (-31.2% vs baseline).",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0005",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.pay_now' in 'de': +328.6% (7 -> 30 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "checkout.pay_now",
+        "selector": null,
+        "line": 38,
+        "canonical_target": "de.json -> checkout.pay_now"
+      },
+      "baseline_value": "Pay now",
+      "actual_value": "Jetzt kostenpflichtig bezahlen",
+      "metrics": {
+        "baseline_len": 7,
+        "target_len": 30,
+        "expansion_ratio": 3.2857,
+        "expansion_pct": 328.6,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Jetzt kostenpflichtig bezahlen",
+          "after": "Bezahlen",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"checkout.pay_now\" (interactive CTA button, concise, polite UI microcopy) to \"Bezahlen\" (+14.3% vs baseline).",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0006",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.secure_badge' in 'de': +126.3% (19 -> 43 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "checkout.secure_badge",
+        "selector": null,
+        "line": 42,
+        "canonical_target": "de.json -> checkout.secure_badge"
+      },
+      "baseline_value": "256-bit SSL secured",
+      "actual_value": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
+      "metrics": {
+        "baseline_len": 19,
+        "target_len": 43,
+        "expansion_ratio": 1.2632,
+        "expansion_pct": 126.3,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "status badge",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
+          "after": "SSL-gesichert",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"checkout.secure_badge\" (status badge, concise, polite UI microcopy) to \"SSL-gesichert\" (-31.6% vs baseline).",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0007",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'dashboard.header.export_button' in 'de': +350.0% (6 -> 27 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "dashboard.header.export_button",
+        "selector": null,
+        "line": 24,
+        "canonical_target": "de.json -> dashboard.header.export_button"
+      },
+      "baseline_value": "Export",
+      "actual_value": "Berichtsdaten herunterladen",
+      "metrics": {
+        "baseline_len": 6,
+        "target_len": 27,
+        "expansion_ratio": 3.5,
+        "expansion_pct": 350.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Berichtsdaten herunterladen",
+          "after": "Exportieren",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"dashboard.header.export_button\" to \"Exportieren\" (+83.3%) AND allow flexible min-width + padding-inline.",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0008",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'dashboard.sidebar.settings' in 'de': +325.0% (8 -> 34 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "dashboard.sidebar.settings",
+        "selector": null,
+        "line": 20,
+        "canonical_target": "de.json -> dashboard.sidebar.settings"
+      },
+      "baseline_value": "Settings",
+      "actual_value": "Kontoeinstellungen und Datenschutz",
+      "metrics": {
+        "baseline_len": 8,
+        "target_len": 34,
+        "expansion_ratio": 3.25,
+        "expansion_pct": 325.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "navigation menu item",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Kontoeinstellungen und Datenschutz",
+          "after": "Einstellungen",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"dashboard.sidebar.settings\" to \"Einstellungen\" (+62.5%) AND allow flexible min-width + padding-inline.",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0009",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'profile.save_changes' in 'de': +650.0% (4 -> 30 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/de.json",
+        "locale": "de",
+        "key_path": "profile.save_changes",
+        "selector": null,
+        "line": 46,
+        "canonical_target": "de.json -> profile.save_changes"
+      },
+      "baseline_value": "Save",
+      "actual_value": "Änderungen dauerhaft speichern",
+      "metrics": {
+        "baseline_len": 4,
+        "target_len": 30,
+        "expansion_ratio": 6.5,
+        "expansion_pct": 650.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Änderungen dauerhaft speichern",
+          "after": "Speichern",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Shorten \"profile.save_changes\" to \"Speichern\" (+125.0%) AND allow flexible min-width + padding-inline.",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0010",
+      "rule_id": "R09",
+      "rule_name": "Fixed-Width UI Containers & Cross-Locale Overflow Risk",
+      "category": "overflow_risk",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Rigid container constraint 'width: 220px' on 'main.checkout-page > section.billing-card' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.card_title' expands +140.0% in 'de' ('Rechnungs- und Zahlungsinformationen').",
+      "location": {
+        "file": "fixtures/templates/checkout.html",
+        "locale": "de",
+        "key_path": null,
+        "selector": "main.checkout-page > section.billing-card",
+        "line": 8,
+        "canonical_target": "checkout.html -> main.checkout-page > section.billing-card"
+      },
+      "baseline_value": null,
+      "actual_value": "width: 220px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".billing-card",
+        "constraint": "width: 220px",
+        "white_space_nowrap": false,
+        "overflow_hidden": true,
+        "linked_i18n_keys": [
+          "checkout.card_title",
+          "checkout.subtotal"
+        ],
+        "rtl_css_patch": {
+          "before": ".billing-card { width: 220px; }",
+          "after": ".billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".billing-card"
+        },
+        "overflow_correlations": [
+          {
+            "key": "checkout.card_title",
+            "locale": "de",
+            "baseline_text": "Billing details",
+            "target_text": "Rechnungs- und Zahlungsinformationen",
+            "expansion_pct": 140.0,
+            "estimated_rendered_px": 312.0,
+            "container_width_px": 220.0
+          }
+        ],
+        "worst_expansion": {
+          "key": "checkout.card_title",
+          "locale": "de",
+          "baseline_text": "Billing details",
+          "target_text": "Rechnungs- und Zahlungsinformationen",
+          "expansion_pct": 140.0,
+          "estimated_rendered_px": 312.0,
+          "container_width_px": 220.0
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 15,
+          "simulated_chars_35pct": 21,
+          "simulated_width_px": 196.2,
+          "container_limit_px": 220.0,
+          "overflows_at_35pct": false,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.billing-card { width: 220px; }` with `.billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
+      "repair_confidence": 0.92,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0011",
+      "rule_id": "R09",
+      "rule_name": "Fixed-Width UI Containers & Cross-Locale Overflow Risk",
+      "category": "overflow_risk",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Rigid container constraint 'width: 110px' on 'main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.pay_now' expands +328.6% in 'de' ('Jetzt kostenpflichtig bezahlen').",
+      "location": {
+        "file": "fixtures/templates/checkout.html",
+        "locale": "de",
+        "key_path": null,
+        "selector": "main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]",
+        "line": 15,
+        "canonical_target": "checkout.html -> main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n=\"checkout.pay_now\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "width: 110px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".btn-pay",
+        "constraint": "width: 110px",
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "linked_i18n_keys": [
+          "checkout.pay_now"
+        ],
+        "rtl_css_patch": {
+          "before": ".btn-pay { width: 110px; }",
+          "after": ".btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".btn-pay"
+        },
+        "overflow_correlations": [
+          {
+            "key": "checkout.pay_now",
+            "locale": "de",
+            "baseline_text": "Pay now",
+            "target_text": "Jetzt kostenpflichtig bezahlen",
+            "expansion_pct": 328.6,
+            "estimated_rendered_px": 264.0,
+            "container_width_px": 110.0
+          }
+        ],
+        "worst_expansion": {
+          "key": "checkout.pay_now",
+          "locale": "de",
+          "baseline_text": "Pay now",
+          "target_text": "Jetzt kostenpflichtig bezahlen",
+          "expansion_pct": 328.6,
+          "estimated_rendered_px": 264.0,
+          "container_width_px": 110.0
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 7,
+          "simulated_chars_35pct": 10,
+          "simulated_width_px": 106.0,
+          "container_limit_px": 110.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.btn-pay { width: 110px; }` with `.btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
+      "repair_confidence": 0.92,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0012",
+      "rule_id": "R09",
+      "rule_name": "Fixed-Width UI Containers & Cross-Locale Overflow Risk",
+      "category": "overflow_risk",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Rigid container constraint 'width: 85px' on 'main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.apply_coupon' expands +340.0% in 'de' ('Gutscheincode anwenden').",
+      "location": {
+        "file": "fixtures/templates/checkout.html",
+        "locale": "de",
+        "key_path": null,
+        "selector": "main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]",
+        "line": 21,
+        "canonical_target": "checkout.html -> main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n=\"checkout.apply_coupon\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "width: 85px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".btn-coupon",
+        "constraint": "width: 85px",
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "linked_i18n_keys": [
+          "checkout.apply_coupon"
+        ],
+        "rtl_css_patch": {
+          "before": ".btn-coupon { width: 85px; }",
+          "after": ".btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".btn-coupon"
+        },
+        "overflow_correlations": [
+          {
+            "key": "checkout.apply_coupon",
+            "locale": "de",
+            "baseline_text": "Apply",
+            "target_text": "Gutscheincode anwenden",
+            "expansion_pct": 340.0,
+            "estimated_rendered_px": 200.0,
+            "container_width_px": 85.0
+          }
+        ],
+        "worst_expansion": {
+          "key": "checkout.apply_coupon",
+          "locale": "de",
+          "baseline_text": "Apply",
+          "target_text": "Gutscheincode anwenden",
+          "expansion_pct": 340.0,
+          "estimated_rendered_px": 200.0,
+          "container_width_px": 85.0
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 5,
+          "simulated_chars_35pct": 7,
+          "simulated_width_px": 81.4,
+          "container_limit_px": 85.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.btn-coupon { width: 85px; }` with `.btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
+      "repair_confidence": 0.92,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0013",
+      "rule_id": "R09",
+      "rule_name": "Fixed-Width UI Containers & Cross-Locale Overflow Risk",
+      "category": "overflow_risk",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Rigid container constraint 'max-width: 140px' on 'main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.express_pay' expands +118.8% in 'de' ('Schnellkauf ohne Umwege abschließen').",
+      "location": {
+        "file": "fixtures/templates/checkout.html",
+        "locale": "de",
+        "key_path": null,
+        "selector": "main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]",
+        "line": 26,
+        "canonical_target": "checkout.html -> main.checkout-page > div.checkout-actions > button.express-pill[data-i18n=\"checkout.express_pay\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "max-width: 140px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".express-pill",
+        "constraint": "max-width: 140px",
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "linked_i18n_keys": [
+          "checkout.express_pay"
+        ],
+        "rtl_css_patch": {
+          "before": ".express-pill { max-width: 140px; }",
+          "after": ".express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }",
+          "target_selector": ".express-pill"
+        },
+        "overflow_correlations": [
+          {
+            "key": "checkout.express_pay",
+            "locale": "de",
+            "baseline_text": "Express checkout",
+            "target_text": "Schnellkauf ohne Umwege abschließen",
+            "expansion_pct": 118.8,
+            "estimated_rendered_px": 304.0,
+            "container_width_px": 140.0
+          }
+        ],
+        "worst_expansion": {
+          "key": "checkout.express_pay",
+          "locale": "de",
+          "baseline_text": "Express checkout",
+          "target_text": "Schnellkauf ohne Umwege abschließen",
+          "expansion_pct": 118.8,
+          "estimated_rendered_px": 304.0,
+          "container_width_px": 140.0
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 16,
+          "simulated_chars_35pct": 22,
+          "simulated_width_px": 204.4,
+          "container_limit_px": 140.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.express-pill { max-width: 140px; }` with `.express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`",
+      "repair_confidence": 0.92,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0014",
+      "rule_id": "R09",
+      "rule_name": "Fixed-Width UI Containers & Cross-Locale Overflow Risk",
+      "category": "overflow_risk",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Rigid container constraint 'width: 150px' on 'main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]' (inline) risks truncating expanded localized strings. Correlated key 'checkout.secure_badge' expands +126.3% in 'de' ('Mit 256-Bit-SSL-Verschlüsselung abgesichert').",
+      "location": {
+        "file": "fixtures/templates/checkout.html",
+        "locale": "de",
+        "key_path": null,
+        "selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
+        "line": 48,
+        "canonical_target": "checkout.html -> main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "width: 150px",
+      "metrics": {
+        "origin": "inline",
+        "css_rule_selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]",
+        "constraint": "width: 150px",
+        "white_space_nowrap": true,
+        "overflow_hidden": true,
+        "linked_i18n_keys": [
+          "checkout.secure_badge"
+        ],
+        "rtl_css_patch": {
+          "before": "style=\"... width: 150px; ...\"",
+          "after": "style=\"... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ...\"",
+          "target_selector": "main.checkout-page > span.ssl-badge[data-i18n=\"checkout.secure_badge\"]"
+        },
+        "overflow_correlations": [
+          {
+            "key": "checkout.secure_badge",
+            "locale": "de",
+            "baseline_text": "256-bit SSL secured",
+            "target_text": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
+            "expansion_pct": 126.3,
+            "estimated_rendered_px": 368.0,
+            "container_width_px": 150.0
+          }
+        ],
+        "worst_expansion": {
+          "key": "checkout.secure_badge",
+          "locale": "de",
+          "baseline_text": "256-bit SSL secured",
+          "target_text": "Mit 256-Bit-SSL-Verschlüsselung abgesichert",
+          "expansion_pct": 126.3,
+          "estimated_rendered_px": 368.0,
+          "container_width_px": 150.0
+        },
+        "simulation_35pct": {
+          "expansion_factor_pct": 35.0,
+          "baseline_chars": 19,
+          "simulated_chars_35pct": 26,
+          "simulated_width_px": 237.2,
+          "container_limit_px": 150.0,
+          "overflows_at_35pct": true,
+          "overflows_actual": true
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `style=\"... width: 150px; ...\"` with `style=\"... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ...\"`",
+      "repair_confidence": 0.92,
+      "repair_mode": "heuristic_fallback"
+    }
+  ]
+}

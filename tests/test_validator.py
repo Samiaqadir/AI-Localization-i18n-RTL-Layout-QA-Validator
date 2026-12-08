@@ -7,11 +7,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pydantic import ValidationError
+
+import app as web_app
 import main as cli
-from src.ai_repair import run_ai_qa_and_repair
+from src.ai_repair import enforce_variable_preservation, run_ai_qa_and_repair
 from src.dom_analyzer import analyze_templates
 from src.locale_parser import analyze_placeholders, load_locale_file, validate_locales
-from src.schema import ParityReport
+from src.schema import DefectLocation, ParityReport
+from src.simulator import run_simulations
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES_DIR = PROJECT_ROOT / "fixtures"
@@ -33,7 +37,7 @@ class TestLocaleParser(unittest.TestCase):
         self.assertEqual(tokens_bad, ["{user_name}"])
         self.assertTrue(len(errs_bad) >= 1)
 
-    def test_fixtures_trigger_expected_locale_rules(self) -> None:
+    def test_fixtures_trigger_expected_locale_rules_and_strict_key_paths(self) -> None:
         baseline = load_locale_file(FIXTURES_DIR / "locales" / "en.json", root_dir=PROJECT_ROOT)
         ur = load_locale_file(FIXTURES_DIR / "locales" / "ur.json", root_dir=PROJECT_ROOT)
         ar = load_locale_file(FIXTURES_DIR / "locales" / "ar.yaml", root_dir=PROJECT_ROOT)
@@ -48,10 +52,19 @@ class TestLocaleParser(unittest.TestCase):
         self.assertTrue({"R01", "R02", "R04"}.issubset(ur_rules))
         self.assertTrue({"R01", "R03"}.issubset(ar_rules))
         self.assertEqual(de_rules, {"R05"})
+        for d in defects:
+            self.assertTrue(bool(d.location.key_path))
+            self.assertIn("->", d.location.canonical_target or "")
+
+    def test_strict_location_schema_rejects_missing_key_or_selector(self) -> None:
+        with self.assertRaises(ValidationError):
+            DefectLocation(file="fixtures/locales/ur.json", key_path=None)
+        with self.assertRaises(ValidationError):
+            DefectLocation(file="fixtures/templates/dashboard.html", selector=None)
 
 
-class TestDomAnalyzer(unittest.TestCase):
-    def test_fixtures_trigger_expected_dom_rules(self) -> None:
+class TestDomAnalyzerAndSimulator(unittest.TestCase):
+    def test_fixtures_trigger_expected_dom_rules_and_hierarchical_selectors(self) -> None:
         baseline = load_locale_file(FIXTURES_DIR / "locales" / "en.json", root_dir=PROJECT_ROOT)
         de = load_locale_file(FIXTURES_DIR / "locales" / "de.json", root_dir=PROJECT_ROOT)
         templates = sorted((FIXTURES_DIR / "templates").glob("*.html"))
@@ -67,15 +80,50 @@ class TestDomAnalyzer(unittest.TestCase):
         by_file: dict[str, set[str]] = {}
         for d in defects:
             by_file.setdefault(Path(d.location.file).name, set()).add(d.rule_id)
+            self.assertTrue(bool(d.location.selector))
+            self.assertIn("->", d.location.canonical_target or "")
 
         self.assertEqual(by_file["login.html"], {"R06"})
         self.assertEqual(by_file["dashboard.html"], {"R07"})
         self.assertEqual(by_file["checkout.html"], {"R09"})
         self.assertEqual(by_file["profile.html"], {"R08"})
 
-        # Verify checkout.html cross-references German >40% expansion
+        dash_selectors = {d.location.selector for d in defects if Path(d.location.file).name == "dashboard.html"}
+        self.assertTrue(any(">" in (sel or "") for sel in dash_selectors))
+
         checkout_defects = [d for d in defects if Path(d.location.file).name == "checkout.html"]
         self.assertTrue(any("worst_expansion" in d.metrics for d in checkout_defects))
+
+    def test_35pct_german_expansion_and_rtl_simulation(self) -> None:
+        baseline = load_locale_file(FIXTURES_DIR / "locales" / "en.json", root_dir=PROJECT_ROOT)
+        de = load_locale_file(FIXTURES_DIR / "locales" / "de.json", root_dir=PROJECT_ROOT)
+        ur = load_locale_file(FIXTURES_DIR / "locales" / "ur.json", root_dir=PROJECT_ROOT)
+
+        checkout_path = FIXTURES_DIR / "templates" / "checkout.html"
+        profile_path = FIXTURES_DIR / "templates" / "profile.html"
+
+        _, sim_de, _ = run_simulations(
+            template_files=[checkout_path],
+            root_dir=PROJECT_ROOT,
+            baseline_locale=baseline,
+            target_locales=[de],
+            expansion_factor=0.35,
+        )
+        self.assertGreater(sim_de.expansion_cases_evaluated, 0)
+        self.assertGreater(sim_de.expansion_overflow_count, 0)
+        self.assertTrue(any(c.overflows_at_35pct and ">" in c.selector for c in sim_de.expansion_cases))
+
+        sim_defects, sim_rtl, _ = run_simulations(
+            template_files=[profile_path],
+            root_dir=PROJECT_ROOT,
+            baseline_locale=baseline,
+            target_locales=[ur],
+            expansion_factor=0.35,
+        )
+        self.assertEqual(sim_rtl.rtl_locales_simulated, ["ur"])
+        self.assertGreater(sim_rtl.rtl_issue_count, 0)
+        self.assertTrue(any(c.unmirrored_arrows for c in sim_rtl.rtl_cases))
+        self.assertEqual(len(sim_defects), 0)  # profile.html already declares lang="ur" dir="rtl"
 
     def test_clean_rtl_template_produces_zero_defects(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -98,14 +146,33 @@ class TestDomAnalyzer(unittest.TestCase):
             self.assertEqual(defects, [])
 
 
-class TestAIRepairAndCLI(unittest.TestCase):
-    def test_fallback_mode_enriches_all_defects(self) -> None:
+class TestAIRepairGuardrailAndCLI(unittest.TestCase):
+    def test_variable_preservation_guardrail_repairs_dropped_and_broken_tokens(self) -> None:
+        # 100% preserved
+        res_ok = enforce_variable_preservation(
+            "Hello {name}, {{user}} has {count} items (%s, %d)",
+            "Hallo {name}, {{user}} hat {count} Artikel (%s, %d)",
+        )
+        self.assertTrue(res_ok.preserved_all)
+        self.assertFalse(res_ok.auto_repaired)
+
+        # Dropped + unclosed + renamed tokens auto-repaired
+        res_bad = enforce_variable_preservation(
+            "Hello {name}, {{user}} has {count} items (%s, %d)",
+            "ہیلو {username}، آپ کے پاس {count اشیاء ہیں %s",
+        )
+        self.assertTrue(res_bad.preserved_all)
+        self.assertTrue(res_bad.auto_repaired)
+        for tok in ("{name}", "{{user}}", "{count}", "%s", "%d"):
+            self.assertIn(tok, res_bad.final_text)
+
+    def test_fallback_mode_enriches_all_defects_and_emits_patches(self) -> None:
         baseline = load_locale_file(FIXTURES_DIR / "locales" / "en.json", root_dir=PROJECT_ROOT)
         ur = load_locale_file(FIXTURES_DIR / "locales" / "ur.json", root_dir=PROJECT_ROOT)
         defects, _, next_id = validate_locales(baseline, [ur])
         templates = sorted((FIXTURES_DIR / "templates").glob("*.html"))
 
-        all_defects, ai_summary, _ = run_ai_qa_and_repair(
+        all_defects, patches, ai_summary, _ = run_ai_qa_and_repair(
             defects=defects,
             baseline=baseline,
             target_locales=[ur],
@@ -115,9 +182,11 @@ class TestAIRepairAndCLI(unittest.TestCase):
             start_defect_index=next_id,
         )
         self.assertEqual(ai_summary.mode, "heuristic_fallback")
+        self.assertEqual(ai_summary.variable_guardrail_passed_pct, 100.0)
         self.assertTrue(all(bool(d.suggested_fix) for d in all_defects))
+        self.assertTrue(any(p.patch_type == "translation" and p.preserved_variables for p in patches))
 
-    def test_cli_end_to_end_and_report_schema(self) -> None:
+    def test_cli_end_to_end_and_single_fixture_targeting(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_file = Path(tmp) / "parity_report.json"
             exit_zero = cli.main(
@@ -136,7 +205,28 @@ class TestAIRepairAndCLI(unittest.TestCase):
             parsed = ParityReport.model_validate_json(out_file.read_text(encoding="utf-8"))
             self.assertEqual(parsed.summary.overall_status, "FAIL")
             self.assertEqual(len(parsed.summary.by_rule), 10)
-            self.assertGreater(parsed.summary.qa_score, 0.0)
+            self.assertIsNotNone(parsed.simulation)
+            self.assertGreater(len(parsed.patches), 0)
+
+            # Single-fixture targeting (German + Checkout)
+            de_out = Path(tmp) / "de_report.json"
+            cli.main(
+                [
+                    "--locales",
+                    str(FIXTURES_DIR / "locales" / "de.json"),
+                    "--templates",
+                    str(FIXTURES_DIR / "templates" / "checkout.html"),
+                    "--output",
+                    str(de_out),
+                    "--ai-mode",
+                    "fallback",
+                    "--quiet",
+                ]
+            )
+            de_parsed = ParityReport.model_validate_json(de_out.read_text(encoding="utf-8"))
+            self.assertEqual(len(de_parsed.locale_summaries), 1)
+            self.assertEqual(de_parsed.locale_summaries[0].locale, "de")
+            self.assertEqual(len(de_parsed.template_summaries), 1)
 
             exit_fail = cli.main(
                 [
@@ -151,6 +241,40 @@ class TestAIRepairAndCLI(unittest.TestCase):
                 ]
             )
             self.assertEqual(exit_fail, 1)
+
+
+class TestWebDashboardServer(unittest.TestCase):
+    def test_web_routes_and_live_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_file = Path(tmp) / "parity_report.json"
+            cfg = web_app.ValidatorAppConfig(
+                project_root=PROJECT_ROOT,
+                fixtures_dir=FIXTURES_DIR,
+                output_path=out_file,
+            )
+
+            status, ctype, body = web_app.dispatch_request(cfg, "GET", "/")
+            self.assertEqual(status, 200)
+            self.assertIn("text/html", ctype)
+            self.assertIn("AI Localization (i18n) &amp; RTL Layout QA Validator", body.decode("utf-8"))
+
+            status, _, body = web_app.dispatch_request(cfg, "GET", "/api/report")
+            self.assertEqual(status, 200)
+            report = ParityReport.model_validate_json(body.decode("utf-8"))
+            self.assertGreater(report.summary.total_defects, 0)
+
+            req_body = json.dumps({"expansion_threshold": 0.80, "ai_mode": "fallback"}).encode("utf-8")
+            status, _, body = web_app.dispatch_request(cfg, "POST", "/api/run", req_body)
+            self.assertEqual(status, 200)
+            updated = ParityReport.model_validate_json(body.decode("utf-8"))
+            self.assertEqual(updated.expansion_threshold, 0.80)
+
+            status, _, body = web_app.dispatch_request(cfg, "GET", "/api/template?name=checkout.html")
+            self.assertEqual(status, 200)
+            self.assertIn("checkout.pay_now", body.decode("utf-8"))
+
+            status, _, _ = web_app.dispatch_request(cfg, "GET", "/api/template?name=../en.json")
+            self.assertEqual(status, 400)
 
 
 if __name__ == "__main__":

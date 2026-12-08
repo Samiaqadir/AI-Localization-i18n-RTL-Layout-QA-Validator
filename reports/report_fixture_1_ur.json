@@ -1,0 +1,1645 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-08T10:10:25+00:00",
+  "baseline_locale": "en",
+  "baseline_file": "fixtures/locales/en.json",
+  "expansion_threshold": 0.4,
+  "target_rtl_locales": [
+    "ar",
+    "ur"
+  ],
+  "summary": {
+    "total_defects": 30,
+    "deterministic_defects": 29,
+    "ai_assisted_defects": 1,
+    "by_severity": {
+      "critical": 4,
+      "high": 23,
+      "low": 1,
+      "medium": 2
+    },
+    "by_rule": {
+      "R01": 3,
+      "R02": 4,
+      "R04": 4,
+      "R05": 7,
+      "R07": 10,
+      "R08": 1,
+      "R10": 1
+    },
+    "by_category": {
+      "ai_semantic_qa": 1,
+      "directional_layout": 1,
+      "locale_parity": 3,
+      "non_logical_css": 10,
+      "placeholder": 4,
+      "text_expansion": 7,
+      "untranslated": 4
+    },
+    "overall_status": "FAIL",
+    "qa_score": 29.3
+  },
+  "locale_summaries": [
+    {
+      "locale": "ur",
+      "file": "fixtures/locales/ur.json",
+      "format": "json",
+      "direction": "rtl",
+      "total_baseline_keys": 29,
+      "present_keys": 26,
+      "missing_keys": 3,
+      "key_parity_pct": 89.66,
+      "defect_count": 19,
+      "defects_by_rule": {
+        "R01": 3,
+        "R05": 7,
+        "R02": 4,
+        "R04": 4,
+        "R10": 1
+      }
+    }
+  ],
+  "template_summaries": [
+    {
+      "file": "fixtures/templates/dashboard.html",
+      "declared_lang": "ar",
+      "declared_dir": "rtl",
+      "i18n_keys_referenced": [
+        "dashboard.header.export_button",
+        "dashboard.header.greeting",
+        "dashboard.metrics.monthly_revenue",
+        "dashboard.sidebar.analytics",
+        "dashboard.sidebar.overview",
+        "dashboard.sidebar.settings"
+      ],
+      "defect_count": 11,
+      "defects_by_rule": {
+        "R07": 10,
+        "R08": 1
+      }
+    }
+  ],
+  "simulation": {
+    "expansion_factor": 0.35,
+    "expansion_target_locale": "de",
+    "expansion_cases_evaluated": 1,
+    "expansion_overflow_count": 0,
+    "expansion_cases": [
+      {
+        "file": "fixtures/templates/dashboard.html",
+        "selector": "div.dashboard-shell > aside.sidebar",
+        "i18n_key": "dashboard.sidebar.overview",
+        "target_locale": "de",
+        "baseline_text": "Overview",
+        "baseline_chars": 8,
+        "simulated_chars_35pct": 11,
+        "actual_target_chars": null,
+        "container_width_px": 240.0,
+        "max_width_px": null,
+        "white_space_nowrap": false,
+        "overflow_hidden": false,
+        "simulated_width_px": 114.2,
+        "actual_width_px": null,
+        "overflows_at_35pct": false,
+        "overflows_actual": false
+      }
+    ],
+    "rtl_locales_simulated": [
+      "ur"
+    ],
+    "rtl_cases_evaluated": 1,
+    "rtl_issue_count": 1,
+    "rtl_cases": [
+      {
+        "file": "fixtures/templates/dashboard.html",
+        "target_locale": "ur",
+        "declared_lang": "ar",
+        "declared_dir": "rtl",
+        "has_dir_rtl": true,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [],
+        "bidi_unisolated_selectors": [],
+        "clipping_risk_selectors": [],
+        "passed": false,
+        "notes": "lang='ar' mismatches simulated RTL locale 'ur'"
+      }
+    ]
+  },
+  "ai_repair": {
+    "mode": "heuristic_fallback",
+    "model": null,
+    "api_key_configured": false,
+    "tone_constraint": "concise, polite UI microcopy",
+    "defects_audited": 29,
+    "repairs_generated": 30,
+    "additional_ai_defects": 1,
+    "variable_guardrail_checked": 18,
+    "variable_guardrail_repaired": 4,
+    "variable_guardrail_passed_pct": 100.0,
+    "notes": "No LLM API key detected (GEMINI_API_KEY / GOOGLE_API_KEY / OPENAI_API_KEY); executed clean deterministic heuristic fallback mode with strict variable-preservation guardrail."
+  },
+  "patches": [
+    {
+      "defect_id": "DEF-0001",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "auth.login.forgot_password",
+      "before": "(missing)",
+      "after": "پاس ورڈ بھول گئے؟",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: authentication form; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0002",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.express_pay",
+      "before": "(missing)",
+      "after": "فوری چیک آؤٹ",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: checkout & payment flow; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0003",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "profile.timezone_label",
+      "before": "(missing)",
+      "after": "ٹائم زون",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: account settings; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0005",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "auth.login.subtitle",
+      "before": "خوش آمدید، {username}",
+      "after": "خوش آمدید، {user_name}",
+      "preserved_variables": [
+        "{user_name}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0006",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "auth.login.title",
+      "before": "Sign in to your account",
+      "after": "اپنے اکاؤنٹ میں سائن ان کریں",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0010",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.discount",
+      "before": "رعایت لاگو ہوگئی",
+      "after": "رعایت لاگو ہوگئی ({percent})",
+      "preserved_variables": [
+        "{percent}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: checkout & payment flow; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0012",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.secure_badge",
+      "before": "TODO: translate SSL badge",
+      "after": "256-بٹ SSL سے محفوظ",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: status badge; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0013",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "checkout.title",
+      "before": "Order Summary",
+      "after": "آرڈر کا خلاصہ",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0015",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "dashboard.header.greeting",
+      "before": "ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں",
+      "after": "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں",
+      "preserved_variables": [
+        "{user_name}",
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: section heading / banner; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0016",
+      "rule_id": "R04",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "dashboard.sidebar.analytics",
+      "before": "Analytics",
+      "after": "تجزیات",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: navigation menu item; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0018",
+      "rule_id": "R02",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ur.json",
+      "target": "profile.two_factor_enabled",
+      "before": "{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے",
+      "after": "{email} کے لیے دو مرحلہ تصدیق فعال ہے",
+      "preserved_variables": [
+        "{email}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: account settings; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0019",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > aside.sidebar",
+      "before": ".sidebar { border-right: 1px solid #e2e8f0; }",
+      "after": ".sidebar { border-inline-end: 1px solid #e2e8f0; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0020",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > aside.sidebar",
+      "before": ".sidebar { padding-left: 16px; }",
+      "after": ".sidebar { padding-inline-start: 16px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0021",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area",
+      "before": ".content-area { margin-left: 240px; }",
+      "after": ".content-area { margin-inline-start: 240px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0022",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area",
+      "before": ".content-area { padding-right: 24px; }",
+      "after": ".content-area { padding-inline-end: 24px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0023",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area",
+      "before": ".content-area { text-align: left; }",
+      "after": ".content-area { text-align: start; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0024",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > section.metric-card",
+      "before": ".metric-card { border-left: 4px solid #2563eb; }",
+      "after": ".metric-card { border-inline-start: 4px solid #2563eb; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0025",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > section.metric-card",
+      "before": ".metric-card { padding-left: 12px; }",
+      "after": ".metric-card { padding-inline-start: 12px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0026",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+      "before": "style=\"... padding-right: 14px; ...\"",
+      "after": "style=\"... padding-inline-end: 14px; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0027",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+      "before": "style=\"... margin-left: 12px; ...\"",
+      "after": "style=\"... margin-inline-start: 12px; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0028",
+      "rule_id": "R07",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "div.dashboard-shell > main.content-area > section.metric-card",
+      "before": "style=\"... text-align: left; ...\"",
+      "after": "style=\"... text-align: start; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "CSS Logical Property replacement for automatic LTR/RTL mirroring"
+    },
+    {
+      "defect_id": "DEF-0029",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/dashboard.html",
+      "target": "html",
+      "before": "<html lang=\"ar\" dir=\"rtl\">",
+      "after": "<html lang=\"ur\" dir=\"rtl\">",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0030",
+      "rule_id": "R10",
+      "patch_type": "bidi_isolation",
+      "file": "fixtures/locales/ur.json",
+      "target": "dashboard.metrics.monthly_revenue",
+      "before": "ماہانہ آمدنی: {currency}{amount}",
+      "after": "ماہانہ آمدنی: ⁦{currency}{amount}⁩",
+      "preserved_variables": [
+        "{currency}",
+        "{amount}"
+      ],
+      "tone_constraint": null,
+      "notes": null
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-0001",
+      "rule_id": "R01",
+      "rule_name": "Baseline Key Parity & Value Completeness",
+      "category": "locale_parity",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Missing key 'auth.login.forgot_password' in locale 'ur' (present in baseline 'en').",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "auth.login.forgot_password",
+        "selector": null,
+        "line": null,
+        "canonical_target": "ur.json -> auth.login.forgot_password"
+      },
+      "baseline_value": "Forgot password?",
+      "actual_value": null,
+      "metrics": {
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "authentication form",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "پاس ورڈ بھول گئے؟",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Add \"auth.login.forgot_password\" (authentication form, concise, polite UI microcopy): \"پاس ورڈ بھول گئے؟\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0002",
+      "rule_id": "R01",
+      "rule_name": "Baseline Key Parity & Value Completeness",
+      "category": "locale_parity",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Missing key 'checkout.express_pay' in locale 'ur' (present in baseline 'en').",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "checkout.express_pay",
+        "selector": null,
+        "line": null,
+        "canonical_target": "ur.json -> checkout.express_pay"
+      },
+      "baseline_value": "Express checkout",
+      "actual_value": null,
+      "metrics": {
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "فوری چیک آؤٹ",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Add \"checkout.express_pay\" (checkout & payment flow, concise, polite UI microcopy): \"فوری چیک آؤٹ\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0003",
+      "rule_id": "R01",
+      "rule_name": "Baseline Key Parity & Value Completeness",
+      "category": "locale_parity",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Missing key 'profile.timezone_label' in locale 'ur' (present in baseline 'en').",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "profile.timezone_label",
+        "selector": null,
+        "line": null,
+        "canonical_target": "ur.json -> profile.timezone_label"
+      },
+      "baseline_value": "Time zone",
+      "actual_value": null,
+      "metrics": {
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "ٹائم زون",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Add \"profile.timezone_label\" (account settings, concise, polite UI microcopy): \"ٹائم زون\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0004",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'auth.login.submit_button' in 'ur': +71.4% (7 -> 12 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "auth.login.submit_button",
+        "selector": null,
+        "line": 12,
+        "canonical_target": "ur.json -> auth.login.submit_button"
+      },
+      "baseline_value": "Sign in",
+      "actual_value": "سائن ان کریں",
+      "metrics": {
+        "baseline_len": 7,
+        "target_len": 12,
+        "expansion_ratio": 0.7143,
+        "expansion_pct": 71.4,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ur translation for \"auth.login.submit_button\" (interactive CTA button) matching baseline \"Sign in\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0005",
+      "rule_id": "R02",
+      "rule_name": "Interpolation Placeholder Integrity",
+      "category": "placeholder",
+      "severity": "critical",
+      "source": "deterministic",
+      "message": "Placeholder integrity error at 'auth.login.subtitle' in 'ur': missing placeholder(s): {user_name}; unexpected placeholder(s): {username}.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "auth.login.subtitle",
+        "selector": null,
+        "line": 9,
+        "canonical_target": "ur.json -> auth.login.subtitle"
+      },
+      "baseline_value": "Welcome back, {user_name}",
+      "actual_value": "خوش آمدید، {username}",
+      "metrics": {
+        "expected_placeholders": [
+          "{user_name}"
+        ],
+        "actual_placeholders": [
+          "{username}"
+        ],
+        "missing_placeholders": [
+          "{user_name}"
+        ],
+        "unexpected_placeholders": [
+          "{username}"
+        ],
+        "syntax_errors": [],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{user_name}"
+          ],
+          "drafted_tokens": [
+            "{username}"
+          ],
+          "final_tokens": [
+            "{user_name}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{user_name}"
+          ]
+        },
+        "translation_patch": {
+          "before": "خوش آمدید، {username}",
+          "after": "خوش آمدید، {user_name}",
+          "preserved_variables": [
+            "{user_name}"
+          ]
+        }
+      },
+      "suggested_fix": "Repair placeholder syntax in \"auth.login.subtitle\" to: \"خوش آمدید، {user_name}\" (preserved: ['{user_name}'])",
+      "repair_confidence": 0.93,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0006",
+      "rule_id": "R04",
+      "rule_name": "Untranslated Content & Target Script Verification",
+      "category": "untranslated",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Untranslated text at 'auth.login.title' in 'ur' matches baseline verbatim.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "auth.login.title",
+        "selector": null,
+        "line": 8,
+        "canonical_target": "ur.json -> auth.login.title"
+      },
+      "baseline_value": "Sign in to your account",
+      "actual_value": "Sign in to your account",
+      "metrics": {
+        "issue": "identical_to_baseline",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Sign in to your account",
+          "after": "اپنے اکاؤنٹ میں سائن ان کریں",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Replace untranslated value at \"auth.login.title\" (section heading / banner) with: \"اپنے اکاؤنٹ میں سائن ان کریں\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0007",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'cart.items_count.one' in 'ur': +45.0% (20 -> 29 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "cart.items_count.one",
+        "selector": null,
+        "line": 53,
+        "canonical_target": "ur.json -> cart.items_count.one"
+      },
+      "baseline_value": "{count} item in cart",
+      "actual_value": "ٹوکری میں {count} شے موجود ہے",
+      "metrics": {
+        "baseline_len": 20,
+        "target_len": 29,
+        "expansion_ratio": 0.45,
+        "expansion_pct": 45.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "drafted_tokens": [
+            "{count}"
+          ],
+          "final_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ur translation for \"cart.items_count.one\" (checkout & payment flow) matching baseline \"{count} item in cart\" and preserving ['{count}'].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0008",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "medium",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'cart.items_count.other' in 'ur': +57.1% (21 -> 33 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "cart.items_count.other",
+        "selector": null,
+        "line": 54,
+        "canonical_target": "ur.json -> cart.items_count.other"
+      },
+      "baseline_value": "{count} items in cart",
+      "actual_value": "ٹوکری میں {count} اشیاء موجود ہیں",
+      "metrics": {
+        "baseline_len": 21,
+        "target_len": 33,
+        "expansion_ratio": 0.5714,
+        "expansion_pct": 57.1,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "drafted_tokens": [
+            "{count}"
+          ],
+          "final_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ur translation for \"cart.items_count.other\" (checkout & payment flow) matching baseline \"{count} items in cart\" and preserving ['{count}'].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0009",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.apply_coupon' in 'ur': +80.0% (5 -> 9 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "checkout.apply_coupon",
+        "selector": null,
+        "line": 38,
+        "canonical_target": "ur.json -> checkout.apply_coupon"
+      },
+      "baseline_value": "Apply",
+      "actual_value": "لاگو کریں",
+      "metrics": {
+        "baseline_len": 5,
+        "target_len": 9,
+        "expansion_ratio": 0.8,
+        "expansion_pct": 80.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ur translation for \"checkout.apply_coupon\" (interactive CTA button) matching baseline \"Apply\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0010",
+      "rule_id": "R02",
+      "rule_name": "Interpolation Placeholder Integrity",
+      "category": "placeholder",
+      "severity": "critical",
+      "source": "deterministic",
+      "message": "Placeholder integrity error at 'checkout.discount' in 'ur': missing placeholder(s): {percent}.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "checkout.discount",
+        "selector": null,
+        "line": 36,
+        "canonical_target": "ur.json -> checkout.discount"
+      },
+      "baseline_value": "Discount applied: {percent}%",
+      "actual_value": "رعایت لاگو ہوگئی",
+      "metrics": {
+        "expected_placeholders": [
+          "{percent}"
+        ],
+        "actual_placeholders": [],
+        "missing_placeholders": [
+          "{percent}"
+        ],
+        "unexpected_placeholders": [],
+        "syntax_errors": [],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{percent}"
+          ],
+          "drafted_tokens": [],
+          "final_tokens": [
+            "{percent}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{percent}"
+          ]
+        },
+        "translation_patch": {
+          "before": "رعایت لاگو ہوگئی",
+          "after": "رعایت لاگو ہوگئی ({percent})",
+          "preserved_variables": [
+            "{percent}"
+          ]
+        }
+      },
+      "suggested_fix": "Repair placeholder syntax in \"checkout.discount\" to: \"رعایت لاگو ہوگئی ({percent})\" (preserved: ['{percent}'])",
+      "repair_confidence": 0.93,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0011",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.pay_now' in 'ur': +142.9% (7 -> 17 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "checkout.pay_now",
+        "selector": null,
+        "line": 37,
+        "canonical_target": "ur.json -> checkout.pay_now"
+      },
+      "baseline_value": "Pay now",
+      "actual_value": "ابھی ادائیگی کریں",
+      "metrics": {
+        "baseline_len": 7,
+        "target_len": 17,
+        "expansion_ratio": 1.4286,
+        "expansion_pct": 142.9,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ur translation for \"checkout.pay_now\" (interactive CTA button) matching baseline \"Pay now\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0012",
+      "rule_id": "R04",
+      "rule_name": "Untranslated Content & Target Script Verification",
+      "category": "untranslated",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Translation stub marker found at 'checkout.secure_badge' in 'ur'.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "checkout.secure_badge",
+        "selector": null,
+        "line": 40,
+        "canonical_target": "ur.json -> checkout.secure_badge"
+      },
+      "baseline_value": "256-bit SSL secured",
+      "actual_value": "TODO: translate SSL badge",
+      "metrics": {
+        "issue": "todo_stub",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "status badge",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "TODO: translate SSL badge",
+          "after": "256-بٹ SSL سے محفوظ",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Replace untranslated value at \"checkout.secure_badge\" (status badge) with: \"256-بٹ SSL سے محفوظ\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0013",
+      "rule_id": "R04",
+      "rule_name": "Untranslated Content & Target Script Verification",
+      "category": "untranslated",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Untranslated text at 'checkout.title' in 'ur' matches baseline verbatim.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "checkout.title",
+        "selector": null,
+        "line": 34,
+        "canonical_target": "ur.json -> checkout.title"
+      },
+      "baseline_value": "Order Summary",
+      "actual_value": "Order Summary",
+      "metrics": {
+        "issue": "identical_to_baseline",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Order Summary",
+          "after": "آرڈر کا خلاصہ",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Replace untranslated value at \"checkout.title\" (section heading / banner) with: \"آرڈر کا خلاصہ\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0014",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'dashboard.header.export_button' in 'ur': +66.7% (6 -> 10 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "dashboard.header.export_button",
+        "selector": null,
+        "line": 23,
+        "canonical_target": "ur.json -> dashboard.header.export_button"
+      },
+      "baseline_value": "Export",
+      "actual_value": "برآمد کریں",
+      "metrics": {
+        "baseline_len": 6,
+        "target_len": 10,
+        "expansion_ratio": 0.6667,
+        "expansion_pct": 66.7,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ur translation for \"dashboard.header.export_button\" (interactive CTA button) matching baseline \"Export\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0015",
+      "rule_id": "R02",
+      "rule_name": "Interpolation Placeholder Integrity",
+      "category": "placeholder",
+      "severity": "critical",
+      "source": "deterministic",
+      "message": "Placeholder integrity error at 'dashboard.header.greeting' in 'ur': Unclosed '{' placeholder (1 unclosed brace(s)); missing placeholder(s): {count}.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "dashboard.header.greeting",
+        "selector": null,
+        "line": 22,
+        "canonical_target": "ur.json -> dashboard.header.greeting"
+      },
+      "baseline_value": "Hello {user_name}, you have {count} alerts",
+      "actual_value": "ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں",
+      "metrics": {
+        "expected_placeholders": [
+          "{user_name}",
+          "{count}"
+        ],
+        "actual_placeholders": [
+          "{user_name}"
+        ],
+        "missing_placeholders": [
+          "{count}"
+        ],
+        "unexpected_placeholders": [],
+        "syntax_errors": [
+          "Unclosed '{' placeholder (1 unclosed brace(s))"
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "section heading / banner",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{user_name}",
+            "{count}"
+          ],
+          "drafted_tokens": [
+            "{user_name}"
+          ],
+          "final_tokens": [
+            "{user_name}",
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{count}"
+          ]
+        },
+        "translation_patch": {
+          "before": "ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں",
+          "after": "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں",
+          "preserved_variables": [
+            "{user_name}",
+            "{count}"
+          ]
+        }
+      },
+      "suggested_fix": "Repair placeholder syntax in \"dashboard.header.greeting\" to: \"ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں\" (preserved: ['{user_name}', '{count}'])",
+      "repair_confidence": 0.93,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0016",
+      "rule_id": "R04",
+      "rule_name": "Untranslated Content & Target Script Verification",
+      "category": "untranslated",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Untranslated text at 'dashboard.sidebar.analytics' in 'ur' matches baseline verbatim.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "dashboard.sidebar.analytics",
+        "selector": null,
+        "line": 18,
+        "canonical_target": "ur.json -> dashboard.sidebar.analytics"
+      },
+      "baseline_value": "Analytics",
+      "actual_value": "Analytics",
+      "metrics": {
+        "issue": "identical_to_baseline",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "navigation menu item",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "Analytics",
+          "after": "تجزیات",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Replace untranslated value at \"dashboard.sidebar.analytics\" (navigation menu item) with: \"تجزیات\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0017",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'profile.save_changes' in 'ur': +150.0% (4 -> 10 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "profile.save_changes",
+        "selector": null,
+        "line": 44,
+        "canonical_target": "ur.json -> profile.save_changes"
+      },
+      "baseline_value": "Save",
+      "actual_value": "محفوظ کریں",
+      "metrics": {
+        "baseline_len": 4,
+        "target_len": 10,
+        "expansion_ratio": 1.5,
+        "expansion_pct": 150.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ur translation for \"profile.save_changes\" (interactive CTA button) matching baseline \"Save\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0018",
+      "rule_id": "R02",
+      "rule_name": "Interpolation Placeholder Integrity",
+      "category": "placeholder",
+      "severity": "critical",
+      "source": "deterministic",
+      "message": "Placeholder integrity error at 'profile.two_factor_enabled' in 'ur': missing placeholder(s): {email}; unexpected placeholder(s): {email_addr}.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "profile.two_factor_enabled",
+        "selector": null,
+        "line": 45,
+        "canonical_target": "ur.json -> profile.two_factor_enabled"
+      },
+      "baseline_value": "Two-factor authentication is enabled for {email}",
+      "actual_value": "{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے",
+      "metrics": {
+        "expected_placeholders": [
+          "{email}"
+        ],
+        "actual_placeholders": [
+          "{email_addr}"
+        ],
+        "missing_placeholders": [
+          "{email}"
+        ],
+        "unexpected_placeholders": [
+          "{email_addr}"
+        ],
+        "syntax_errors": [],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{email}"
+          ],
+          "drafted_tokens": [
+            "{email_addr}"
+          ],
+          "final_tokens": [
+            "{email}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": true,
+          "dropped_or_broken_tokens": [
+            "{email}"
+          ]
+        },
+        "translation_patch": {
+          "before": "{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے",
+          "after": "{email} کے لیے دو مرحلہ تصدیق فعال ہے",
+          "preserved_variables": [
+            "{email}"
+          ]
+        }
+      },
+      "suggested_fix": "Repair placeholder syntax in \"profile.two_factor_enabled\" to: \"{email} کے لیے دو مرحلہ تصدیق فعال ہے\" (preserved: ['{email}'])",
+      "repair_confidence": 0.93,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0019",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'border-right: 1px solid #e2e8f0' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'border-inline-end' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > aside.sidebar",
+        "line": 12,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > aside.sidebar"
+      },
+      "baseline_value": null,
+      "actual_value": "border-right: 1px solid #e2e8f0",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".sidebar",
+        "property": "border-right",
+        "logical_equivalent": "border-inline-end",
+        "rtl_css_patch": {
+          "before": ".sidebar { border-right: 1px solid #e2e8f0; }",
+          "after": ".sidebar { border-inline-end: 1px solid #e2e8f0; }",
+          "target_selector": ".sidebar"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.sidebar { border-right: 1px solid #e2e8f0; }` with `.sidebar { border-inline-end: 1px solid #e2e8f0; }`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0020",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'padding-left: 16px' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'padding-inline-start' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > aside.sidebar",
+        "line": 13,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > aside.sidebar"
+      },
+      "baseline_value": null,
+      "actual_value": "padding-left: 16px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".sidebar",
+        "property": "padding-left",
+        "logical_equivalent": "padding-inline-start",
+        "rtl_css_patch": {
+          "before": ".sidebar { padding-left: 16px; }",
+          "after": ".sidebar { padding-inline-start: 16px; }",
+          "target_selector": ".sidebar"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.sidebar { padding-left: 16px; }` with `.sidebar { padding-inline-start: 16px; }`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0021",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'margin-left: 240px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'margin-inline-start' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area",
+        "line": 16,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area"
+      },
+      "baseline_value": null,
+      "actual_value": "margin-left: 240px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".content-area",
+        "property": "margin-left",
+        "logical_equivalent": "margin-inline-start",
+        "rtl_css_patch": {
+          "before": ".content-area { margin-left: 240px; }",
+          "after": ".content-area { margin-inline-start: 240px; }",
+          "target_selector": ".content-area"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.content-area { margin-left: 240px; }` with `.content-area { margin-inline-start: 240px; }`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0022",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'padding-right: 24px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'padding-inline-end' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area",
+        "line": 17,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area"
+      },
+      "baseline_value": null,
+      "actual_value": "padding-right: 24px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".content-area",
+        "property": "padding-right",
+        "logical_equivalent": "padding-inline-end",
+        "rtl_css_patch": {
+          "before": ".content-area { padding-right: 24px; }",
+          "after": ".content-area { padding-inline-end: 24px; }",
+          "target_selector": ".content-area"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.content-area { padding-right: 24px; }` with `.content-area { padding-inline-end: 24px; }`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0023",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical text alignment 'text-align: left' in <style> rule 'div.dashboard-shell > main.content-area'; use 'text-align: start'.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area",
+        "line": 18,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area"
+      },
+      "baseline_value": null,
+      "actual_value": "text-align: left",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".content-area",
+        "property": "text-align",
+        "logical_equivalent": "text-align: start",
+        "rtl_css_patch": {
+          "before": ".content-area { text-align: left; }",
+          "after": ".content-area { text-align: start; }",
+          "target_selector": ".content-area"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.content-area { text-align: left; }` with `.content-area { text-align: start; }`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0024",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'border-left: 4px solid #2563eb' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'border-inline-start' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area > section.metric-card",
+        "line": 21,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card"
+      },
+      "baseline_value": null,
+      "actual_value": "border-left: 4px solid #2563eb",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".metric-card",
+        "property": "border-left",
+        "logical_equivalent": "border-inline-start",
+        "rtl_css_patch": {
+          "before": ".metric-card { border-left: 4px solid #2563eb; }",
+          "after": ".metric-card { border-inline-start: 4px solid #2563eb; }",
+          "target_selector": ".metric-card"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.metric-card { border-left: 4px solid #2563eb; }` with `.metric-card { border-inline-start: 4px solid #2563eb; }`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0025",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'padding-left: 12px' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'padding-inline-start' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area > section.metric-card",
+        "line": 22,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card"
+      },
+      "baseline_value": null,
+      "actual_value": "padding-left: 12px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".metric-card",
+        "property": "padding-left",
+        "logical_equivalent": "padding-inline-start",
+        "rtl_css_patch": {
+          "before": ".metric-card { padding-left: 12px; }",
+          "after": ".metric-card { padding-inline-start: 12px; }",
+          "target_selector": ".metric-card"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.metric-card { padding-left: 12px; }` with `.metric-card { padding-inline-start: 12px; }`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0026",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'padding-right: 14px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]'; use 'padding-inline-end' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+        "line": 38,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "padding-right: 14px",
+      "metrics": {
+        "origin": "inline",
+        "css_rule_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+        "property": "padding-right",
+        "logical_equivalent": "padding-inline-end",
+        "rtl_css_patch": {
+          "before": "style=\"... padding-right: 14px; ...\"",
+          "after": "style=\"... padding-inline-end: 14px; ...\"",
+          "target_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `style=\"... padding-right: 14px; ...\"` with `style=\"... padding-inline-end: 14px; ...\"`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0027",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Non-logical CSS property 'margin-left: 12px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]'; use 'margin-inline-start' for RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+        "line": 38,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "margin-left: 12px",
+      "metrics": {
+        "origin": "inline",
+        "css_rule_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]",
+        "property": "margin-left",
+        "logical_equivalent": "margin-inline-start",
+        "rtl_css_patch": {
+          "before": "style=\"... margin-left: 12px; ...\"",
+          "after": "style=\"... margin-inline-start: 12px; ...\"",
+          "target_selector": "div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=\"dashboard.header.export_button\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `style=\"... margin-left: 12px; ...\"` with `style=\"... margin-inline-start: 12px; ...\"`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0028",
+      "rule_id": "R07",
+      "rule_name": "Logical CSS Properties Over Physical Left/Right Rules",
+      "category": "non_logical_css",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical text alignment 'text-align: left' in inline rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'text-align: start'.",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "div.dashboard-shell > main.content-area > section.metric-card",
+        "line": 40,
+        "canonical_target": "dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card"
+      },
+      "baseline_value": null,
+      "actual_value": "text-align: left",
+      "metrics": {
+        "origin": "inline",
+        "css_rule_selector": "div.dashboard-shell > main.content-area > section.metric-card",
+        "property": "text-align",
+        "logical_equivalent": "text-align: start",
+        "rtl_css_patch": {
+          "before": "style=\"... text-align: left; ...\"",
+          "after": "style=\"... text-align: start; ...\"",
+          "target_selector": "div.dashboard-shell > main.content-area > section.metric-card"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `style=\"... text-align: left; ...\"` with `style=\"... text-align: start; ...\"`",
+      "repair_confidence": 0.96,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0029",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "medium",
+      "source": "deterministic",
+      "message": "[RTL Script Simulation (ur)] Template declares lang=\"ar\" while rendering 'ur' script; font shaping (Nastaliq vs Naskh) requires matching lang=\"ur\".",
+      "location": {
+        "file": "fixtures/templates/dashboard.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "html",
+        "line": 2,
+        "canonical_target": "dashboard.html -> html"
+      },
+      "baseline_value": "lang=\"ur\" dir=\"rtl\"",
+      "actual_value": "lang=\"ar\" dir=\"rtl\"",
+      "metrics": {
+        "issue": "rtl_lang_mismatch",
+        "expected_lang": "ur",
+        "declared_lang": "ar",
+        "rtl_css_patch": {
+          "before": "<html lang=\"ar\" dir=\"rtl\">",
+          "after": "<html lang=\"ur\" dir=\"rtl\">"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Set dynamic `<html lang=\"ur\" dir=\"rtl\">` when serving ur locale.",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0030",
+      "rule_id": "R10",
+      "rule_name": "AI-Assisted Semantic Fidelity, Cultural QA & Automated Repair",
+      "category": "ai_semantic_qa",
+      "severity": "low",
+      "source": "ai_assisted",
+      "message": "Bidi ordering risk at 'dashboard.metrics.monthly_revenue' in 'ur': adjacent placeholders '{currency}{amount}' after ':' can reorder under RTL bidi algorithm.",
+      "location": {
+        "file": "fixtures/locales/ur.json",
+        "locale": "ur",
+        "key_path": "dashboard.metrics.monthly_revenue",
+        "selector": null,
+        "line": 26,
+        "canonical_target": "ur.json -> dashboard.metrics.monthly_revenue"
+      },
+      "baseline_value": null,
+      "actual_value": "ماہانہ آمدنی: {currency}{amount}",
+      "metrics": {
+        "issue": "bidi_adjacent_placeholders",
+        "preserved_variables": [
+          "{currency}",
+          "{amount}"
+        ]
+      },
+      "suggested_fix": "Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{currency}{amount}\\u2069`) or `<bdi>` in \"dashboard.metrics.monthly_revenue\".",
+      "repair_confidence": 0.84,
+      "repair_mode": "heuristic_fallback"
+    }
+  ]
+}

@@ -1,0 +1,1209 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at": "2026-12-08T10:10:26+00:00",
+  "baseline_locale": "en",
+  "baseline_file": "fixtures/locales/en.json",
+  "expansion_threshold": 0.4,
+  "target_rtl_locales": [
+    "ar",
+    "ur"
+  ],
+  "summary": {
+    "total_defects": 23,
+    "deterministic_defects": 20,
+    "ai_assisted_defects": 3,
+    "by_severity": {
+      "high": 17,
+      "low": 1,
+      "medium": 5
+    },
+    "by_rule": {
+      "R01": 3,
+      "R03": 3,
+      "R05": 4,
+      "R08": 10,
+      "R10": 3
+    },
+    "by_category": {
+      "ai_semantic_qa": 3,
+      "directional_layout": 10,
+      "locale_parity": 3,
+      "pluralization": 3,
+      "text_expansion": 4
+    },
+    "overall_status": "FAIL",
+    "qa_score": 40.4
+  },
+  "locale_summaries": [
+    {
+      "locale": "ar",
+      "file": "fixtures/locales/ar.yaml",
+      "format": "yaml",
+      "direction": "rtl",
+      "total_baseline_keys": 29,
+      "present_keys": 26,
+      "missing_keys": 3,
+      "key_parity_pct": 89.66,
+      "defect_count": 11,
+      "defects_by_rule": {
+        "R01": 3,
+        "R05": 4,
+        "R03": 3,
+        "R10": 1
+      }
+    }
+  ],
+  "template_summaries": [
+    {
+      "file": "fixtures/templates/profile.html",
+      "declared_lang": "ur",
+      "declared_dir": "rtl",
+      "i18n_keys_referenced": [
+        "dashboard.sidebar.settings",
+        "profile.save_changes",
+        "profile.title",
+        "profile.two_factor_enabled",
+        "profile.unread_notifications"
+      ],
+      "defect_count": 12,
+      "defects_by_rule": {
+        "R08": 10,
+        "R10": 2
+      }
+    }
+  ],
+  "simulation": {
+    "expansion_factor": 0.35,
+    "expansion_target_locale": "de",
+    "expansion_cases_evaluated": 0,
+    "expansion_overflow_count": 0,
+    "expansion_cases": [],
+    "rtl_locales_simulated": [
+      "ar"
+    ],
+    "rtl_cases_evaluated": 1,
+    "rtl_issue_count": 1,
+    "rtl_cases": [
+      {
+        "file": "fixtures/templates/profile.html",
+        "target_locale": "ar",
+        "declared_lang": "ur",
+        "declared_dir": "rtl",
+        "has_dir_rtl": true,
+        "lang_matches_locale": false,
+        "unmirrored_arrows": [
+          "main > a.back-link"
+        ],
+        "bidi_unisolated_selectors": [
+          "main > p.contact-line"
+        ],
+        "clipping_risk_selectors": [],
+        "passed": false,
+        "notes": "lang='ur' mismatches simulated RTL locale 'ar'; un-mirrored arrow(s) at main > a.back-link; un-isolated LTR tokens at main > p.contact-line"
+      }
+    ]
+  },
+  "ai_repair": {
+    "mode": "heuristic_fallback",
+    "model": null,
+    "api_key_configured": false,
+    "tone_constraint": "concise, polite UI microcopy",
+    "defects_audited": 20,
+    "repairs_generated": 23,
+    "additional_ai_defects": 3,
+    "variable_guardrail_checked": 10,
+    "variable_guardrail_repaired": 0,
+    "variable_guardrail_passed_pct": 100.0,
+    "notes": "No LLM API key detected (GEMINI_API_KEY / GOOGLE_API_KEY / OPENAI_API_KEY); executed clean deterministic heuristic fallback mode with strict variable-preservation guardrail."
+  },
+  "patches": [
+    {
+      "defect_id": "DEF-0001",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "checkout.secure_badge",
+      "before": "(missing)",
+      "after": "مؤمّن بتشفير SSL 256-بت",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: status badge; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0002",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "dashboard.header.export_button",
+      "before": "(missing)",
+      "after": "تصدير",
+      "preserved_variables": [],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: interactive CTA button; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0003",
+      "rule_id": "R01",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "profile.two_factor_enabled",
+      "before": "(missing)",
+      "after": "تم تفعيل المصادقة الثنائية للبريد {email}",
+      "preserved_variables": [
+        "{email}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "Context: account settings; variable_guardrail=PASS"
+    },
+    {
+      "defect_id": "DEF-0006",
+      "rule_id": "R03",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "cart.items_count",
+      "before": "{\"one\": \"عنصر واحد في السلة ({count})\", \"few\": \"{count} عناصر في السلة\"}",
+      "after": "{\"zero\": \"السلة فارغة ({count} عنصر)\", \"one\": \"عنصر واحد في السلة ({count})\", \"two\": \"عنصران في السلة ({count})\", \"few\": \"{count} عناصر في السلة\", \"many\": \"{count} عنصرًا في السلة\", \"other\": \"{count} عنصر في السلة\"}",
+      "preserved_variables": [
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)"
+    },
+    {
+      "defect_id": "DEF-0008",
+      "rule_id": "R03",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "dashboard.metrics.active_users",
+      "before": "{\"one\": \"{count} مستخدم نشط\", \"other\": \"{count} مستخدمًا نشطًا\"}",
+      "after": "{\"zero\": \"لا يوجد مستخدمون نشطون ({count})\", \"one\": \"مستخدم نشط واحد ({count})\", \"two\": \"مستخدمان نشطان ({count})\", \"few\": \"{count} مستخدمين نشطين\", \"many\": \"{count} مستخدمًا نشطًا\", \"other\": \"{count} مستخدم نشط\"}",
+      "preserved_variables": [
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)"
+    },
+    {
+      "defect_id": "DEF-0010",
+      "rule_id": "R03",
+      "patch_type": "translation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "profile.unread_notifications",
+      "before": "{\"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءين ({count})\", \"other\": \"لديك {count} إشعارًا غير مقروء\"}",
+      "after": "{\"zero\": \"لا توجد إشعارات غير مقروءة ({count})\", \"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءان ({count})\", \"few\": \"لديك {count} إشعارات غير مقروءة\", \"many\": \"لديك {count} إشعارًا غير مقروء\", \"other\": \"لديك {count} إشعار غير مقروء\"}",
+      "preserved_variables": [
+        "{count}"
+      ],
+      "tone_constraint": "concise, polite UI microcopy",
+      "notes": "All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)"
+    },
+    {
+      "defect_id": "DEF-0011",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > img.avatar-badge",
+      "before": ".avatar-badge { float: right; }",
+      "after": ".avatar-badge { float: inline-end; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0012",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > span.status-pill",
+      "before": ".status-pill { float: left; }",
+      "after": ".status-pill { float: inline-start; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0013",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]",
+      "before": ".notification-bell { right: 20px; }",
+      "after": ".notification-bell { inset-inline-end: 20px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0014",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > a.back-link",
+      "before": ".back-link { left: 12px; }",
+      "after": ".back-link { inset-inline-start: 12px; }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0015",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": ".raw-ltr-block",
+      "before": ".raw-ltr-block { direction: ltr; }",
+      "after": ".raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0016",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+      "before": "style=\"... float: left; ...\"",
+      "after": "style=\"... float: inline-start; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0017",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+      "before": "style=\"... left: 8px; ...\"",
+      "after": "style=\"... inset-inline-start: 8px; ...\"",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0018",
+      "rule_id": "R08",
+      "patch_type": "bidi_isolation",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > p.contact-line",
+      "before": "Support contact: security@globalpay.example / +92-300-5550199",
+      "after": "Support contact: <bdi>security@globalpay.example</bdi> / <bdi>+92-300-5550199</bdi>",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Isolate embedded LTR email/number/ID inside <bdi> tag"
+    },
+    {
+      "defect_id": "DEF-0019",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > a.back-link",
+      "before": "→",
+      "after": "html[dir=\"rtl\"] .back-link .arrow-icon { display: inline-block; transform: scaleX(-1); }",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "Mirror directional arrow glyph/icon when dir='rtl'"
+    },
+    {
+      "defect_id": "DEF-0020",
+      "rule_id": "R08",
+      "patch_type": "rtl_css",
+      "file": "fixtures/templates/profile.html",
+      "target": "html",
+      "before": "<html lang=\"ur\" dir=\"rtl\">",
+      "after": "<html lang=\"ar\" dir=\"rtl\">",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": "RTL logical directional positioning / float replacement"
+    },
+    {
+      "defect_id": "DEF-0021",
+      "rule_id": "R10",
+      "patch_type": "i18n_binding",
+      "file": "fixtures/templates/profile.html",
+      "target": "header.profile-header > span.status-pill",
+      "before": "<span>Active</span>",
+      "after": "<span data-i18n=\"profile.active\">Active</span>",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": null
+    },
+    {
+      "defect_id": "DEF-0022",
+      "rule_id": "R10",
+      "patch_type": "i18n_binding",
+      "file": "fixtures/templates/profile.html",
+      "target": "main > p.contact-line",
+      "before": "<p>Support contact: security@globalpay.example / +92-300-5550199</p>",
+      "after": "<p data-i18n=\"profile.support_contact\">Support contact: security@globalpay.example / +92-300-5550199</p>",
+      "preserved_variables": [],
+      "tone_constraint": null,
+      "notes": null
+    },
+    {
+      "defect_id": "DEF-0023",
+      "rule_id": "R10",
+      "patch_type": "bidi_isolation",
+      "file": "fixtures/locales/ar.yaml",
+      "target": "dashboard.metrics.monthly_revenue",
+      "before": "الإيرادات الشهرية: {currency}{amount}",
+      "after": "الإيرادات الشهرية: ⁦{currency}{amount}⁩",
+      "preserved_variables": [
+        "{currency}",
+        "{amount}"
+      ],
+      "tone_constraint": null,
+      "notes": null
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-0001",
+      "rule_id": "R01",
+      "rule_name": "Baseline Key Parity & Value Completeness",
+      "category": "locale_parity",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Missing key 'checkout.secure_badge' in locale 'ar' (present in baseline 'en').",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "checkout.secure_badge",
+        "selector": null,
+        "line": null,
+        "canonical_target": "ar.yaml -> checkout.secure_badge"
+      },
+      "baseline_value": "256-bit SSL secured",
+      "actual_value": null,
+      "metrics": {
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "status badge",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "مؤمّن بتشفير SSL 256-بت",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Add \"checkout.secure_badge\" (status badge, concise, polite UI microcopy): \"مؤمّن بتشفير SSL 256-بت\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0002",
+      "rule_id": "R01",
+      "rule_name": "Baseline Key Parity & Value Completeness",
+      "category": "locale_parity",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Missing key 'dashboard.header.export_button' in locale 'ar' (present in baseline 'en').",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "dashboard.header.export_button",
+        "selector": null,
+        "line": null,
+        "canonical_target": "ar.yaml -> dashboard.header.export_button"
+      },
+      "baseline_value": "Export",
+      "actual_value": null,
+      "metrics": {
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "تصدير",
+          "preserved_variables": []
+        }
+      },
+      "suggested_fix": "Add \"dashboard.header.export_button\" (interactive CTA button, concise, polite UI microcopy): \"تصدير\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0003",
+      "rule_id": "R01",
+      "rule_name": "Baseline Key Parity & Value Completeness",
+      "category": "locale_parity",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Missing key 'profile.two_factor_enabled' in locale 'ar' (present in baseline 'en').",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "profile.two_factor_enabled",
+        "selector": null,
+        "line": null,
+        "canonical_target": "ar.yaml -> profile.two_factor_enabled"
+      },
+      "baseline_value": "Two-factor authentication is enabled for {email}",
+      "actual_value": null,
+      "metrics": {
+        "issue": "missing_key",
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{email}"
+          ],
+          "drafted_tokens": [
+            "{email}"
+          ],
+          "final_tokens": [
+            "{email}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        },
+        "translation_patch": {
+          "before": "(missing)",
+          "after": "تم تفعيل المصادقة الثنائية للبريد {email}",
+          "preserved_variables": [
+            "{email}"
+          ]
+        }
+      },
+      "suggested_fix": "Add \"profile.two_factor_enabled\" (account settings, concise, polite UI microcopy): \"تم تفعيل المصادقة الثنائية للبريد {email}\"",
+      "repair_confidence": 0.9,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0004",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'auth.login.email_label' in 'ar': +76.9% (13 -> 23 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "auth.login.email_label",
+        "selector": null,
+        "line": 9,
+        "canonical_target": "ar.yaml -> auth.login.email_label"
+      },
+      "baseline_value": "Email address",
+      "actual_value": "عنوان البريد الإلكتروني",
+      "metrics": {
+        "baseline_len": 13,
+        "target_len": 23,
+        "expansion_ratio": 0.7692,
+        "expansion_pct": 76.9,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "authentication form",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ar translation for \"auth.login.email_label\" (authentication form) matching baseline \"Email address\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0005",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'auth.login.submit_button' in 'ar': +71.4% (7 -> 12 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "auth.login.submit_button",
+        "selector": null,
+        "line": 11,
+        "canonical_target": "ar.yaml -> auth.login.submit_button"
+      },
+      "baseline_value": "Sign in",
+      "actual_value": "تسجيل الدخول",
+      "metrics": {
+        "baseline_len": 7,
+        "target_len": 12,
+        "expansion_ratio": 0.7143,
+        "expansion_pct": 71.4,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "interactive CTA button",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ar translation for \"auth.login.submit_button\" (interactive CTA button) matching baseline \"Sign in\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0006",
+      "rule_id": "R03",
+      "rule_name": "CLDR Pluralization Completeness & Branch Consistency",
+      "category": "pluralization",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Plural key 'cart.items_count' in 'ar' is missing CLDR plural categories: zero, two, many, other.",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "cart.items_count",
+        "selector": null,
+        "line": 46,
+        "canonical_target": "ar.yaml -> cart.items_count"
+      },
+      "baseline_value": "{\"one\": \"{count} item in cart\", \"other\": \"{count} items in cart\"}",
+      "actual_value": "{\"one\": \"عنصر واحد في السلة ({count})\", \"few\": \"{count} عناصر في السلة\"}",
+      "metrics": {
+        "required_categories": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ],
+        "present_categories": [
+          "one",
+          "few"
+        ],
+        "missing_categories": [
+          "zero",
+          "two",
+          "many",
+          "other"
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "branches_checked": 6
+        }
+      },
+      "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'cart.items_count': {\"zero\": \"السلة فارغة ({count} عنصر)\", \"one\": \"عنصر واحد في السلة ({count})\", \"two\": \"عنصران في السلة ({count})\", \"few\": \"{count} عناصر في السلة\", \"many\": \"{count} عنصرًا في السلة\", \"other\": \"{count} عنصر في السلة\"}",
+      "repair_confidence": 0.93,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0007",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'checkout.subtotal' in 'ar': +75.0% (8 -> 14 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "checkout.subtotal",
+        "selector": null,
+        "line": 29,
+        "canonical_target": "ar.yaml -> checkout.subtotal"
+      },
+      "baseline_value": "Subtotal",
+      "actual_value": "المجموع الفرعي",
+      "metrics": {
+        "baseline_len": 8,
+        "target_len": 14,
+        "expansion_ratio": 0.75,
+        "expansion_pct": 75.0,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "checkout & payment flow",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ar translation for \"checkout.subtotal\" (checkout & payment flow) matching baseline \"Subtotal\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0008",
+      "rule_id": "R03",
+      "rule_name": "CLDR Pluralization Completeness & Branch Consistency",
+      "category": "pluralization",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Plural key 'dashboard.metrics.active_users' in 'ar' is missing CLDR plural categories: zero, two, few, many.",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "dashboard.metrics.active_users",
+        "selector": null,
+        "line": 23,
+        "canonical_target": "ar.yaml -> dashboard.metrics.active_users"
+      },
+      "baseline_value": "{\"one\": \"{count} active user\", \"other\": \"{count} active users\"}",
+      "actual_value": "{\"one\": \"{count} مستخدم نشط\", \"other\": \"{count} مستخدمًا نشطًا\"}",
+      "metrics": {
+        "required_categories": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ],
+        "present_categories": [
+          "one",
+          "other"
+        ],
+        "missing_categories": [
+          "zero",
+          "two",
+          "few",
+          "many"
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "application UI copy",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "branches_checked": 6
+        }
+      },
+      "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'dashboard.metrics.active_users': {\"zero\": \"لا يوجد مستخدمون نشطون ({count})\", \"one\": \"مستخدم نشط واحد ({count})\", \"two\": \"مستخدمان نشطان ({count})\", \"few\": \"{count} مستخدمين نشطين\", \"many\": \"{count} مستخدمًا نشطًا\", \"other\": \"{count} مستخدم نشط\"}",
+      "repair_confidence": 0.93,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0009",
+      "rule_id": "R05",
+      "rule_name": "Text Expansion Overflow Budget (>40%)",
+      "category": "text_expansion",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "String expansion overflow at 'profile.timezone_label' in 'ar': +66.7% (9 -> 15 chars, limit +40%).",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "profile.timezone_label",
+        "selector": null,
+        "line": 39,
+        "canonical_target": "ar.yaml -> profile.timezone_label"
+      },
+      "baseline_value": "Time zone",
+      "actual_value": "المنطقة الزمنية",
+      "metrics": {
+        "baseline_len": 9,
+        "target_len": 15,
+        "expansion_ratio": 0.6667,
+        "expansion_pct": 66.7,
+        "threshold_pct": 40.0,
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [],
+          "drafted_tokens": [],
+          "final_tokens": [],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "dropped_or_broken_tokens": []
+        }
+      },
+      "suggested_fix": "Draft concise, polite ar translation for \"profile.timezone_label\" (account settings) matching baseline \"Time zone\" and preserving [].",
+      "repair_confidence": 0.74,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0010",
+      "rule_id": "R03",
+      "rule_name": "CLDR Pluralization Completeness & Branch Consistency",
+      "category": "pluralization",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Plural key 'profile.unread_notifications' in 'ar' is missing CLDR plural categories: zero, few, many.",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "profile.unread_notifications",
+        "selector": null,
+        "line": 40,
+        "canonical_target": "ar.yaml -> profile.unread_notifications"
+      },
+      "baseline_value": "{\"one\": \"You have {count} unread notification\", \"other\": \"You have {count} unread notifications\"}",
+      "actual_value": "{\"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءين ({count})\", \"other\": \"لديك {count} إشعارًا غير مقروء\"}",
+      "metrics": {
+        "required_categories": [
+          "zero",
+          "one",
+          "two",
+          "few",
+          "many",
+          "other"
+        ],
+        "present_categories": [
+          "one",
+          "two",
+          "other"
+        ],
+        "missing_categories": [
+          "zero",
+          "few",
+          "many"
+        ],
+        "tone_constraint": "concise, polite UI microcopy",
+        "ui_context": "account settings",
+        "variable_guardrail": {
+          "expected_tokens": [
+            "{count}"
+          ],
+          "preserved_all": true,
+          "auto_repaired": false,
+          "branches_checked": 6
+        }
+      },
+      "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'profile.unread_notifications': {\"zero\": \"لا توجد إشعارات غير مقروءة ({count})\", \"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءان ({count})\", \"few\": \"لديك {count} إشعارات غير مقروءة\", \"many\": \"لديك {count} إشعارًا غير مقروء\", \"other\": \"لديك {count} إشعار غير مقروء\"}",
+      "repair_confidence": 0.93,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0011",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical 'float: right' in <style> rule 'header.profile-header > img.avatar-badge' breaks RTL flow symmetry; prefer 'float: inline-end' or Flex/Grid.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "header.profile-header > img.avatar-badge",
+        "line": 12,
+        "canonical_target": "profile.html -> header.profile-header > img.avatar-badge"
+      },
+      "baseline_value": null,
+      "actual_value": "float: right",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".avatar-badge",
+        "property": "float",
+        "logical_equivalent": "float: inline-end",
+        "rtl_css_patch": {
+          "before": ".avatar-badge { float: right; }",
+          "after": ".avatar-badge { float: inline-end; }",
+          "target_selector": ".avatar-badge"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.avatar-badge { float: right; }` with `.avatar-badge { float: inline-end; }`",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0012",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical 'float: left' in <style> rule 'header.profile-header > span.status-pill' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "header.profile-header > span.status-pill",
+        "line": 17,
+        "canonical_target": "profile.html -> header.profile-header > span.status-pill"
+      },
+      "baseline_value": null,
+      "actual_value": "float: left",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".status-pill",
+        "property": "float",
+        "logical_equivalent": "float: inline-start",
+        "rtl_css_patch": {
+          "before": ".status-pill { float: left; }",
+          "after": ".status-pill { float: inline-start; }",
+          "target_selector": ".status-pill"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.status-pill { float: left; }` with `.status-pill { float: inline-start; }`",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0013",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical positioning 'right: 20px' in <style> rule 'header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]' fails to mirror in RTL; use 'inset-inline-end: 20px'.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]",
+        "line": 21,
+        "canonical_target": "profile.html -> header.profile-header > button.notification-bell[data-i18n=\"profile.unread_notifications\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "right: 20px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".notification-bell",
+        "property": "right",
+        "logical_equivalent": "inset-inline-end",
+        "rtl_css_patch": {
+          "before": ".notification-bell { right: 20px; }",
+          "after": ".notification-bell { inset-inline-end: 20px; }",
+          "target_selector": ".notification-bell"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.notification-bell { right: 20px; }` with `.notification-bell { inset-inline-end: 20px; }`",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0014",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical positioning 'left: 12px' in <style> rule 'main > a.back-link' fails to mirror in RTL; use 'inset-inline-start: 12px'.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "main > a.back-link",
+        "line": 26,
+        "canonical_target": "profile.html -> main > a.back-link"
+      },
+      "baseline_value": null,
+      "actual_value": "left: 12px",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".back-link",
+        "property": "left",
+        "logical_equivalent": "inset-inline-start",
+        "rtl_css_patch": {
+          "before": ".back-link { left: 12px; }",
+          "after": ".back-link { inset-inline-start: 12px; }",
+          "target_selector": ".back-link"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.back-link { left: 12px; }` with `.back-link { inset-inline-start: 12px; }`",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0015",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Hardcoded CSS 'direction: ltr' in <style> rule '.raw-ltr-block' inside an RTL document creates mixed directional layout conflicts.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": ".raw-ltr-block",
+        "line": 29,
+        "canonical_target": "profile.html -> .raw-ltr-block"
+      },
+      "baseline_value": null,
+      "actual_value": "direction: ltr",
+      "metrics": {
+        "origin": "<style>",
+        "css_rule_selector": ".raw-ltr-block",
+        "property": "direction",
+        "rtl_css_patch": {
+          "before": ".raw-ltr-block { direction: ltr; }",
+          "after": ".raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }",
+          "target_selector": ".raw-ltr-block"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `.raw-ltr-block { direction: ltr; }` with `.raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }`",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0016",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical 'float: left' in inline rule 'main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+        "line": 41,
+        "canonical_target": "profile.html -> main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "float: left",
+      "metrics": {
+        "origin": "inline",
+        "css_rule_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+        "property": "float",
+        "logical_equivalent": "float: inline-start",
+        "rtl_css_patch": {
+          "before": "style=\"... float: left; ...\"",
+          "after": "style=\"... float: inline-start; ...\"",
+          "target_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `style=\"... float: left; ...\"` with `style=\"... float: inline-start; ...\"`",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0017",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "high",
+      "source": "deterministic",
+      "message": "Physical positioning 'left: 8px' in inline rule 'main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]' fails to mirror in RTL; use 'inset-inline-start: 8px'.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+        "line": 41,
+        "canonical_target": "profile.html -> main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
+      },
+      "baseline_value": null,
+      "actual_value": "left: 8px",
+      "metrics": {
+        "origin": "inline",
+        "css_rule_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]",
+        "property": "left",
+        "logical_equivalent": "inset-inline-start",
+        "rtl_css_patch": {
+          "before": "style=\"... left: 8px; ...\"",
+          "after": "style=\"... inset-inline-start: 8px; ...\"",
+          "target_selector": "main > div.security-note[data-i18n=\"profile.two_factor_enabled\"]"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Replace `style=\"... left: 8px; ...\"` with `style=\"... inset-inline-start: 8px; ...\"`",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0018",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "medium",
+      "source": "deterministic",
+      "message": "Embedded LTR data (security@globalpay.example, +92-300-5550199) inside RTL element 'main > p.contact-line' lacks <bdi> isolation, risking character reordering.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "main > p.contact-line",
+        "line": 42,
+        "canonical_target": "profile.html -> main > p.contact-line"
+      },
+      "baseline_value": null,
+      "actual_value": "Support contact: security@globalpay.example / +92-300-5550199",
+      "metrics": {
+        "issue": "unisolated_bidi_tokens",
+        "tokens": [
+          "security@globalpay.example",
+          "+92-300-5550199"
+        ],
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Wrap embedded LTR token(s) in `<bdi>`: `Support contact: <bdi>security@globalpay.example</bdi> / <bdi>+92-300-5550199</bdi>`",
+      "repair_confidence": 0.92,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0019",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "medium",
+      "source": "deterministic",
+      "message": "Un-mirrored directional glyph(s) '→' inside RTL element 'main > a.back-link'; use logical icons or CSS RTL mirroring.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ur",
+        "key_path": null,
+        "selector": "main > a.back-link",
+        "line": 43,
+        "canonical_target": "profile.html -> main > a.back-link"
+      },
+      "baseline_value": null,
+      "actual_value": "→",
+      "metrics": {
+        "issue": "unmirrored_directional_glyph",
+        "glyphs": "→",
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Mirror directional indicator in RTL: `html[dir=\"rtl\"] .back-link .arrow-icon { display: inline-block; transform: scaleX(-1); }`",
+      "repair_confidence": 0.88,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0020",
+      "rule_id": "R08",
+      "rule_name": "Mixed LTR/RTL Positioning, Floats & Bidi Isolation",
+      "category": "directional_layout",
+      "severity": "medium",
+      "source": "deterministic",
+      "message": "[RTL Script Simulation (ar)] Template declares lang=\"ur\" while rendering 'ar' script; font shaping (Nastaliq vs Naskh) requires matching lang=\"ar\".",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": "ar",
+        "key_path": null,
+        "selector": "html",
+        "line": 2,
+        "canonical_target": "profile.html -> html"
+      },
+      "baseline_value": "lang=\"ar\" dir=\"rtl\"",
+      "actual_value": "lang=\"ur\" dir=\"rtl\"",
+      "metrics": {
+        "issue": "rtl_lang_mismatch",
+        "expected_lang": "ar",
+        "declared_lang": "ur",
+        "rtl_css_patch": {
+          "before": "<html lang=\"ur\" dir=\"rtl\">",
+          "after": "<html lang=\"ar\" dir=\"rtl\">"
+        },
+        "tone_constraint": "concise, polite UI microcopy"
+      },
+      "suggested_fix": "Set dynamic `<html lang=\"ar\" dir=\"rtl\">` when serving ar locale.",
+      "repair_confidence": 0.94,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0021",
+      "rule_id": "R10",
+      "rule_name": "AI-Assisted Semantic Fidelity, Cultural QA & Automated Repair",
+      "category": "ai_semantic_qa",
+      "severity": "medium",
+      "source": "ai_assisted",
+      "message": "Hardcoded visible UI copy 'Active' in <span> lacks a 'data-i18n' localization binding.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": null,
+        "key_path": null,
+        "selector": "header.profile-header > span.status-pill",
+        "line": 37,
+        "canonical_target": "profile.html -> header.profile-header > span.status-pill"
+      },
+      "baseline_value": null,
+      "actual_value": "Active",
+      "metrics": {
+        "issue": "hardcoded_ui_copy",
+        "proposed_key": "profile.active"
+      },
+      "suggested_fix": "Extract copy to locale files as \"profile.active\" and add `data-i18n=\"profile.active\"` to `<span>`.",
+      "repair_confidence": 0.87,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0022",
+      "rule_id": "R10",
+      "rule_name": "AI-Assisted Semantic Fidelity, Cultural QA & Automated Repair",
+      "category": "ai_semantic_qa",
+      "severity": "medium",
+      "source": "ai_assisted",
+      "message": "Hardcoded visible UI copy 'Support contact: security@globalpay.example / +92-300-5550199' in <p> lacks a 'data-i18n' localization binding.",
+      "location": {
+        "file": "fixtures/templates/profile.html",
+        "locale": null,
+        "key_path": null,
+        "selector": "main > p.contact-line",
+        "line": 42,
+        "canonical_target": "profile.html -> main > p.contact-line"
+      },
+      "baseline_value": null,
+      "actual_value": "Support contact: security@globalpay.example / +92-300-5550199",
+      "metrics": {
+        "issue": "hardcoded_ui_copy",
+        "proposed_key": "profile.support_contact"
+      },
+      "suggested_fix": "Extract copy to locale files as \"profile.support_contact\" and add `data-i18n=\"profile.support_contact\"` to `<p>`.",
+      "repair_confidence": 0.87,
+      "repair_mode": "heuristic_fallback"
+    },
+    {
+      "id": "DEF-0023",
+      "rule_id": "R10",
+      "rule_name": "AI-Assisted Semantic Fidelity, Cultural QA & Automated Repair",
+      "category": "ai_semantic_qa",
+      "severity": "low",
+      "source": "ai_assisted",
+      "message": "Bidi ordering risk at 'dashboard.metrics.monthly_revenue' in 'ar': adjacent placeholders '{currency}{amount}' after ':' can reorder under RTL bidi algorithm.",
+      "location": {
+        "file": "fixtures/locales/ar.yaml",
+        "locale": "ar",
+        "key_path": "dashboard.metrics.monthly_revenue",
+        "selector": null,
+        "line": 22,
+        "canonical_target": "ar.yaml -> dashboard.metrics.monthly_revenue"
+      },
+      "baseline_value": null,
+      "actual_value": "الإيرادات الشهرية: {currency}{amount}",
+      "metrics": {
+        "issue": "bidi_adjacent_placeholders",
+        "preserved_variables": [
+          "{currency}",
+          "{amount}"
+        ]
+      },
+      "suggested_fix": "Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{currency}{amount}\\u2069`) or `<bdi>` in \"dashboard.metrics.monthly_revenue\".",
+      "repair_confidence": 0.84,
+      "repair_mode": "heuristic_fallback"
+    }
+  ]
+}

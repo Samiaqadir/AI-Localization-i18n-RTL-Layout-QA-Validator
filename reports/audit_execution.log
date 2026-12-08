@@ -1,0 +1,475 @@
+### Fixture 1: Urdu (ur.json) + RTL Dashboard (dashboard.html)
+$ python main.py --locales fixtures/locales/ur.json --templates fixtures/templates/dashboard.html --output reports/report_fixture_1_ur.json --verbose
+============================================================================
+AI Localization (i18n) & RTL Layout QA Validator
+============================================================================
+Baseline        : fixtures/locales/en.json (en)
+Overall Status  : FAIL  (QA Score: 29.3/100)
+Total Defects   : 30 (Deterministic: 29, AI-Assisted: 1)
+By Severity     : {'critical': 4, 'high': 23, 'low': 1, 'medium': 2}
+By Rule         : {'R01': 3, 'R02': 4, 'R04': 4, 'R05': 7, 'R07': 10, 'R08': 1, 'R10': 1}
+AI Repair Mode  : heuristic_fallback (30 repairs, tone='concise, polite UI microcopy')
+Var Guardrail   : checked=18, auto_repaired=4, passed=100.0%
+----------------------------------------------------------------------------
+Locales:
+  - ur    (JSON, RTL) | Parity:  89.66% (26/29) | Defects: 19 | Rules: {'R01': 3, 'R05': 7, 'R02': 4, 'R04': 4, 'R10': 1}
+Templates:
+  - fixtures/templates/dashboard.html  | lang=ar      dir=rtl     | Defects: 11 | Rules: {'R07': 10, 'R08': 1}
+----------------------------------------------------------------------------
+Simulations     : +35% DE Expansion (0/1 overflow) | RTL Script ['ur'] (1/1 flagged)
+----------------------------------------------------------------------------
+Detailed Simulation Trace:
+  [EXP +35%] [OK] fixtures/templates/dashboard.html -> div.dashboard-shell > aside.sidebar | key=dashboard.sidebar.overview | 8 -> 11 chars (~114.2px vs limit 240.0px)
+  [RTL UR] [FAIL] fixtures/templates/dashboard.html | dir=rtl, lang=ar | lang='ar' mismatches simulated RTL locale 'ur'
+----------------------------------------------------------------------------
+Strict Defect Mapping Trace (30 defects):
+  DEF-0001 [R01][HIGH] ur.json -> auth.login.forgot_password: Missing key 'auth.login.forgot_password' in locale 'ur' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "auth.login.forgot_password" (authentication form, concise, polite UI microcopy): "پاس ورڈ بھول گئے؟"
+  DEF-0002 [R01][HIGH] ur.json -> checkout.express_pay: Missing key 'checkout.express_pay' in locale 'ur' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "checkout.express_pay" (checkout & payment flow, concise, polite UI microcopy): "فوری چیک آؤٹ"
+  DEF-0003 [R01][HIGH] ur.json -> profile.timezone_label: Missing key 'profile.timezone_label' in locale 'ur' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "profile.timezone_label" (account settings, concise, polite UI microcopy): "ٹائم زون"
+  DEF-0004 [R05][HIGH] ur.json -> auth.login.submit_button: String expansion overflow at 'auth.login.submit_button' in 'ur': +71.4% (7 -> 12 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "auth.login.submit_button" (interactive CTA button) matching baseline "Sign in" and preserving [].
+  DEF-0005 [R02][CRITICAL] ur.json -> auth.login.subtitle: Placeholder integrity error at 'auth.login.subtitle' in 'ur': missing placeholder(s): {user_name}; unexpected placeholder(s): {username}.
+      -> Guardrail: expected=['{user_name}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "auth.login.subtitle" to: "خوش آمدید، {user_name}" (preserved: ['{user_name}'])
+  DEF-0006 [R04][HIGH] ur.json -> auth.login.title: Untranslated text at 'auth.login.title' in 'ur' matches baseline verbatim.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "auth.login.title" (section heading / banner) with: "اپنے اکاؤنٹ میں سائن ان کریں"
+  DEF-0007 [R05][HIGH] ur.json -> cart.items_count.one: String expansion overflow at 'cart.items_count.one' in 'ur': +45.0% (20 -> 29 chars, limit +40%).
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "cart.items_count.one" (checkout & payment flow) matching baseline "{count} item in cart" and preserving ['{count}'].
+  DEF-0008 [R05][MEDIUM] ur.json -> cart.items_count.other: String expansion overflow at 'cart.items_count.other' in 'ur': +57.1% (21 -> 33 chars, limit +40%).
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "cart.items_count.other" (checkout & payment flow) matching baseline "{count} items in cart" and preserving ['{count}'].
+  DEF-0009 [R05][HIGH] ur.json -> checkout.apply_coupon: String expansion overflow at 'checkout.apply_coupon' in 'ur': +80.0% (5 -> 9 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "checkout.apply_coupon" (interactive CTA button) matching baseline "Apply" and preserving [].
+  DEF-0010 [R02][CRITICAL] ur.json -> checkout.discount: Placeholder integrity error at 'checkout.discount' in 'ur': missing placeholder(s): {percent}.
+      -> Guardrail: expected=['{percent}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "checkout.discount" to: "رعایت لاگو ہوگئی ({percent})" (preserved: ['{percent}'])
+  DEF-0011 [R05][HIGH] ur.json -> checkout.pay_now: String expansion overflow at 'checkout.pay_now' in 'ur': +142.9% (7 -> 17 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "checkout.pay_now" (interactive CTA button) matching baseline "Pay now" and preserving [].
+  DEF-0012 [R04][HIGH] ur.json -> checkout.secure_badge: Translation stub marker found at 'checkout.secure_badge' in 'ur'.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "checkout.secure_badge" (status badge) with: "256-بٹ SSL سے محفوظ"
+  DEF-0013 [R04][HIGH] ur.json -> checkout.title: Untranslated text at 'checkout.title' in 'ur' matches baseline verbatim.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "checkout.title" (section heading / banner) with: "آرڈر کا خلاصہ"
+  DEF-0014 [R05][HIGH] ur.json -> dashboard.header.export_button: String expansion overflow at 'dashboard.header.export_button' in 'ur': +66.7% (6 -> 10 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "dashboard.header.export_button" (interactive CTA button) matching baseline "Export" and preserving [].
+  DEF-0015 [R02][CRITICAL] ur.json -> dashboard.header.greeting: Placeholder integrity error at 'dashboard.header.greeting' in 'ur': Unclosed '{' placeholder (1 unclosed brace(s)); missing placeholder(s): {count}.
+      -> Guardrail: expected=['{user_name}', '{count}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "dashboard.header.greeting" to: "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں" (preserved: ['{user_name}', '{count}'])
+  DEF-0016 [R04][HIGH] ur.json -> dashboard.sidebar.analytics: Untranslated text at 'dashboard.sidebar.analytics' in 'ur' matches baseline verbatim.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "dashboard.sidebar.analytics" (navigation menu item) with: "تجزیات"
+  DEF-0017 [R05][HIGH] ur.json -> profile.save_changes: String expansion overflow at 'profile.save_changes' in 'ur': +150.0% (4 -> 10 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "profile.save_changes" (interactive CTA button) matching baseline "Save" and preserving [].
+  DEF-0018 [R02][CRITICAL] ur.json -> profile.two_factor_enabled: Placeholder integrity error at 'profile.two_factor_enabled' in 'ur': missing placeholder(s): {email}; unexpected placeholder(s): {email_addr}.
+      -> Guardrail: expected=['{email}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "profile.two_factor_enabled" to: "{email} کے لیے دو مرحلہ تصدیق فعال ہے" (preserved: ['{email}'])
+  DEF-0019 [R07][HIGH] dashboard.html -> div.dashboard-shell > aside.sidebar: Non-logical CSS property 'border-right: 1px solid #e2e8f0' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'border-inline-end' for RTL mirroring.
+      -> Fix: Replace `.sidebar { border-right: 1px solid #e2e8f0; }` with `.sidebar { border-inline-end: 1px solid #e2e8f0; }`
+  DEF-0020 [R07][HIGH] dashboard.html -> div.dashboard-shell > aside.sidebar: Non-logical CSS property 'padding-left: 16px' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'padding-inline-start' for RTL mirroring.
+      -> Fix: Replace `.sidebar { padding-left: 16px; }` with `.sidebar { padding-inline-start: 16px; }`
+  DEF-0021 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area: Non-logical CSS property 'margin-left: 240px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'margin-inline-start' for RTL mirroring.
+      -> Fix: Replace `.content-area { margin-left: 240px; }` with `.content-area { margin-inline-start: 240px; }`
+  DEF-0022 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area: Non-logical CSS property 'padding-right: 24px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'padding-inline-end' for RTL mirroring.
+      -> Fix: Replace `.content-area { padding-right: 24px; }` with `.content-area { padding-inline-end: 24px; }`
+  DEF-0023 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area: Physical text alignment 'text-align: left' in <style> rule 'div.dashboard-shell > main.content-area'; use 'text-align: start'.
+      -> Fix: Replace `.content-area { text-align: left; }` with `.content-area { text-align: start; }`
+  DEF-0024 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card: Non-logical CSS property 'border-left: 4px solid #2563eb' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'border-inline-start' for RTL mirroring.
+      -> Fix: Replace `.metric-card { border-left: 4px solid #2563eb; }` with `.metric-card { border-inline-start: 4px solid #2563eb; }`
+  DEF-0025 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card: Non-logical CSS property 'padding-left: 12px' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'padding-inline-start' for RTL mirroring.
+      -> Fix: Replace `.metric-card { padding-left: 12px; }` with `.metric-card { padding-inline-start: 12px; }`
+  DEF-0026 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]: Non-logical CSS property 'padding-right: 14px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]'; use 'padding-inline-end' for RTL mirroring.
+      -> Fix: Replace `style="... padding-right: 14px; ..."` with `style="... padding-inline-end: 14px; ..."`
+  DEF-0027 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]: Non-logical CSS property 'margin-left: 12px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]'; use 'margin-inline-start' for RTL mirroring.
+      -> Fix: Replace `style="... margin-left: 12px; ..."` with `style="... margin-inline-start: 12px; ..."`
+  DEF-0028 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card: Physical text alignment 'text-align: left' in inline rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'text-align: start'.
+      -> Fix: Replace `style="... text-align: left; ..."` with `style="... text-align: start; ..."`
+  DEF-0029 [R08][MEDIUM] dashboard.html -> html: [RTL Script Simulation (ur)] Template declares lang="ar" while rendering 'ur' script; font shaping (Nastaliq vs Naskh) requires matching lang="ur".
+      -> Fix: Set dynamic `<html lang="ur" dir="rtl">` when serving ur locale.
+  DEF-0030 [R10][LOW] ur.json -> dashboard.metrics.monthly_revenue: Bidi ordering risk at 'dashboard.metrics.monthly_revenue' in 'ur': adjacent placeholders '{currency}{amount}' after ':' can reorder under RTL bidi algorithm.
+      -> Fix: Isolate currency/amount run using Unicode LRI/PDI markers (`\u2066{currency}{amount}\u2069`) or `<bdi>` in "dashboard.metrics.monthly_revenue".
+----------------------------------------------------------------------------
+Report written  : C:\Users\samia\OneDrive\Desktop\Smj projects\AI Localization (i18n) & RTL Layout QA Validator\i18n-rtl-validator\reports\report_fixture_1_ur.json
+
+### Fixture 2: Arabic (ar.yaml) + RTL Profile (profile.html)
+$ python main.py --locales fixtures/locales/ar.yaml --templates fixtures/templates/profile.html --output reports/report_fixture_2_ar.json --verbose
+============================================================================
+AI Localization (i18n) & RTL Layout QA Validator
+============================================================================
+Baseline        : fixtures/locales/en.json (en)
+Overall Status  : FAIL  (QA Score: 40.4/100)
+Total Defects   : 23 (Deterministic: 20, AI-Assisted: 3)
+By Severity     : {'high': 17, 'low': 1, 'medium': 5}
+By Rule         : {'R01': 3, 'R03': 3, 'R05': 4, 'R08': 10, 'R10': 3}
+AI Repair Mode  : heuristic_fallback (23 repairs, tone='concise, polite UI microcopy')
+Var Guardrail   : checked=10, auto_repaired=0, passed=100.0%
+----------------------------------------------------------------------------
+Locales:
+  - ar    (YAML, RTL) | Parity:  89.66% (26/29) | Defects: 11 | Rules: {'R01': 3, 'R05': 4, 'R03': 3, 'R10': 1}
+Templates:
+  - fixtures/templates/profile.html    | lang=ur      dir=rtl     | Defects: 12 | Rules: {'R08': 10, 'R10': 2}
+----------------------------------------------------------------------------
+Simulations     : +35% DE Expansion (0/0 overflow) | RTL Script ['ar'] (1/1 flagged)
+----------------------------------------------------------------------------
+Detailed Simulation Trace:
+  [RTL AR] [FAIL] fixtures/templates/profile.html | dir=rtl, lang=ur | lang='ur' mismatches simulated RTL locale 'ar'; un-mirrored arrow(s) at main > a.back-link; un-isolated LTR tokens at main > p.contact-line
+----------------------------------------------------------------------------
+Strict Defect Mapping Trace (23 defects):
+  DEF-0001 [R01][HIGH] ar.yaml -> checkout.secure_badge: Missing key 'checkout.secure_badge' in locale 'ar' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "checkout.secure_badge" (status badge, concise, polite UI microcopy): "مؤمّن بتشفير SSL 256-بت"
+  DEF-0002 [R01][HIGH] ar.yaml -> dashboard.header.export_button: Missing key 'dashboard.header.export_button' in locale 'ar' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "dashboard.header.export_button" (interactive CTA button, concise, polite UI microcopy): "تصدير"
+  DEF-0003 [R01][HIGH] ar.yaml -> profile.two_factor_enabled: Missing key 'profile.two_factor_enabled' in locale 'ar' (present in baseline 'en').
+      -> Guardrail: expected=['{email}'] preserved_all=True auto_repaired=False
+      -> Fix: Add "profile.two_factor_enabled" (account settings, concise, polite UI microcopy): "تم تفعيل المصادقة الثنائية للبريد {email}"
+  DEF-0004 [R05][HIGH] ar.yaml -> auth.login.email_label: String expansion overflow at 'auth.login.email_label' in 'ar': +76.9% (13 -> 23 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "auth.login.email_label" (authentication form) matching baseline "Email address" and preserving [].
+  DEF-0005 [R05][HIGH] ar.yaml -> auth.login.submit_button: String expansion overflow at 'auth.login.submit_button' in 'ar': +71.4% (7 -> 12 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "auth.login.submit_button" (interactive CTA button) matching baseline "Sign in" and preserving [].
+  DEF-0006 [R03][HIGH] ar.yaml -> cart.items_count: Plural key 'cart.items_count' in 'ar' is missing CLDR plural categories: zero, two, many, other.
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Provide all 6 Arabic CLDR plural forms for 'cart.items_count': {"zero": "السلة فارغة ({count} عنصر)", "one": "عنصر واحد في السلة ({count})", "two": "عنصران في السلة ({count})", "few": "{count} عناصر في السلة", "many": "{count} عنصرًا في السلة", "other": "{count} عنصر في السلة"}
+  DEF-0007 [R05][HIGH] ar.yaml -> checkout.subtotal: String expansion overflow at 'checkout.subtotal' in 'ar': +75.0% (8 -> 14 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "checkout.subtotal" (checkout & payment flow) matching baseline "Subtotal" and preserving [].
+  DEF-0008 [R03][HIGH] ar.yaml -> dashboard.metrics.active_users: Plural key 'dashboard.metrics.active_users' in 'ar' is missing CLDR plural categories: zero, two, few, many.
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Provide all 6 Arabic CLDR plural forms for 'dashboard.metrics.active_users': {"zero": "لا يوجد مستخدمون نشطون ({count})", "one": "مستخدم نشط واحد ({count})", "two": "مستخدمان نشطان ({count})", "few": "{count} مستخدمين نشطين", "many": "{count} مستخدمًا نشطًا", "other": "{count} مستخدم نشط"}
+  DEF-0009 [R05][HIGH] ar.yaml -> profile.timezone_label: String expansion overflow at 'profile.timezone_label' in 'ar': +66.7% (9 -> 15 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "profile.timezone_label" (account settings) matching baseline "Time zone" and preserving [].
+  DEF-0010 [R03][HIGH] ar.yaml -> profile.unread_notifications: Plural key 'profile.unread_notifications' in 'ar' is missing CLDR plural categories: zero, few, many.
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Provide all 6 Arabic CLDR plural forms for 'profile.unread_notifications': {"zero": "لا توجد إشعارات غير مقروءة ({count})", "one": "لديك إشعار واحد غير مقروء ({count})", "two": "لديك إشعاران غير مقروءان ({count})", "few": "لديك {count} إشعارات غير مقروءة", "many": "لديك {count} إشعارًا غير مقروء", "other": "لديك {count} إشعار غير مقروء"}
+  DEF-0011 [R08][HIGH] profile.html -> header.profile-header > img.avatar-badge: Physical 'float: right' in <style> rule 'header.profile-header > img.avatar-badge' breaks RTL flow symmetry; prefer 'float: inline-end' or Flex/Grid.
+      -> Fix: Replace `.avatar-badge { float: right; }` with `.avatar-badge { float: inline-end; }`
+  DEF-0012 [R08][HIGH] profile.html -> header.profile-header > span.status-pill: Physical 'float: left' in <style> rule 'header.profile-header > span.status-pill' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.
+      -> Fix: Replace `.status-pill { float: left; }` with `.status-pill { float: inline-start; }`
+  DEF-0013 [R08][HIGH] profile.html -> header.profile-header > button.notification-bell[data-i18n="profile.unread_notifications"]: Physical positioning 'right: 20px' in <style> rule 'header.profile-header > button.notification-bell[data-i18n="profile.unread_notifications"]' fails to mirror in RTL; use 'inset-inline-end: 20px'.
+      -> Fix: Replace `.notification-bell { right: 20px; }` with `.notification-bell { inset-inline-end: 20px; }`
+  DEF-0014 [R08][HIGH] profile.html -> main > a.back-link: Physical positioning 'left: 12px' in <style> rule 'main > a.back-link' fails to mirror in RTL; use 'inset-inline-start: 12px'.
+      -> Fix: Replace `.back-link { left: 12px; }` with `.back-link { inset-inline-start: 12px; }`
+  DEF-0015 [R08][HIGH] profile.html -> .raw-ltr-block: Hardcoded CSS 'direction: ltr' in <style> rule '.raw-ltr-block' inside an RTL document creates mixed directional layout conflicts.
+      -> Fix: Replace `.raw-ltr-block { direction: ltr; }` with `.raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }`
+  DEF-0016 [R08][HIGH] profile.html -> main > div.security-note[data-i18n="profile.two_factor_enabled"]: Physical 'float: left' in inline rule 'main > div.security-note[data-i18n="profile.two_factor_enabled"]' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.
+      -> Fix: Replace `style="... float: left; ..."` with `style="... float: inline-start; ..."`
+  DEF-0017 [R08][HIGH] profile.html -> main > div.security-note[data-i18n="profile.two_factor_enabled"]: Physical positioning 'left: 8px' in inline rule 'main > div.security-note[data-i18n="profile.two_factor_enabled"]' fails to mirror in RTL; use 'inset-inline-start: 8px'.
+      -> Fix: Replace `style="... left: 8px; ..."` with `style="... inset-inline-start: 8px; ..."`
+  DEF-0018 [R08][MEDIUM] profile.html -> main > p.contact-line: Embedded LTR data (security@globalpay.example, +92-300-5550199) inside RTL element 'main > p.contact-line' lacks <bdi> isolation, risking character reordering.
+      -> Fix: Wrap embedded LTR token(s) in `<bdi>`: `Support contact: <bdi>security@globalpay.example</bdi> / <bdi>+92-300-5550199</bdi>`
+  DEF-0019 [R08][MEDIUM] profile.html -> main > a.back-link: Un-mirrored directional glyph(s) '→' inside RTL element 'main > a.back-link'; use logical icons or CSS RTL mirroring.
+      -> Fix: Mirror directional indicator in RTL: `html[dir="rtl"] .back-link .arrow-icon { display: inline-block; transform: scaleX(-1); }`
+  DEF-0020 [R08][MEDIUM] profile.html -> html: [RTL Script Simulation (ar)] Template declares lang="ur" while rendering 'ar' script; font shaping (Nastaliq vs Naskh) requires matching lang="ar".
+      -> Fix: Set dynamic `<html lang="ar" dir="rtl">` when serving ar locale.
+  DEF-0021 [R10][MEDIUM] profile.html -> header.profile-header > span.status-pill: Hardcoded visible UI copy 'Active' in <span> lacks a 'data-i18n' localization binding.
+      -> Fix: Extract copy to locale files as "profile.active" and add `data-i18n="profile.active"` to `<span>`.
+  DEF-0022 [R10][MEDIUM] profile.html -> main > p.contact-line: Hardcoded visible UI copy 'Support contact: security@globalpay.example / +92-300-5550199' in <p> lacks a 'data-i18n' localization binding.
+      -> Fix: Extract copy to locale files as "profile.support_contact" and add `data-i18n="profile.support_contact"` to `<p>`.
+  DEF-0023 [R10][LOW] ar.yaml -> dashboard.metrics.monthly_revenue: Bidi ordering risk at 'dashboard.metrics.monthly_revenue' in 'ar': adjacent placeholders '{currency}{amount}' after ':' can reorder under RTL bidi algorithm.
+      -> Fix: Isolate currency/amount run using Unicode LRI/PDI markers (`\u2066{currency}{amount}\u2069`) or `<bdi>` in "dashboard.metrics.monthly_revenue".
+----------------------------------------------------------------------------
+Report written  : C:\Users\samia\OneDrive\Desktop\Smj projects\AI Localization (i18n) & RTL Layout QA Validator\i18n-rtl-validator\reports\report_fixture_2_ar.json
+
+### Fixture 3: German (de.json) + Checkout Expansion (checkout.html)
+$ python main.py --locales fixtures/locales/de.json --templates fixtures/templates/checkout.html --output reports/report_fixture_3_de.json --verbose
+============================================================================
+AI Localization (i18n) & RTL Layout QA Validator
+============================================================================
+Baseline        : fixtures/locales/en.json (en)
+Overall Status  : FAIL  (QA Score: 48.8/100)
+Total Defects   : 14 (Deterministic: 14, AI-Assisted: 0)
+By Severity     : {'high': 14}
+By Rule         : {'R05': 9, 'R09': 5}
+AI Repair Mode  : heuristic_fallback (14 repairs, tone='concise, polite UI microcopy')
+Var Guardrail   : checked=9, auto_repaired=0, passed=100.0%
+----------------------------------------------------------------------------
+Locales:
+  - de    (JSON, LTR) | Parity: 100.00% (29/29) | Defects: 9  | Rules: {'R05': 9}
+Templates:
+  - fixtures/templates/checkout.html   | lang=de      dir=ltr     | Defects: 5  | Rules: {'R09': 5}
+----------------------------------------------------------------------------
+Simulations     : +35% DE Expansion (5/5 overflow) | RTL Script ['ar', 'ur'] (2/2 flagged)
+----------------------------------------------------------------------------
+Detailed Simulation Trace:
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > section.billing-card | key=checkout.card_title | 15 -> 21 chars (~196.2px vs limit 220.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n="checkout.pay_now"] | key=checkout.pay_now | 7 -> 10 chars (~106.0px vs limit 110.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n="checkout.apply_coupon"] | key=checkout.apply_coupon | 5 -> 7 chars (~81.4px vs limit 85.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > div.checkout-actions > button.express-pill[data-i18n="checkout.express_pay"] | key=checkout.express_pay | 16 -> 22 chars (~204.4px vs limit 140.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > span.ssl-badge[data-i18n="checkout.secure_badge"] | key=checkout.secure_badge | 19 -> 26 chars (~237.2px vs limit 150.0px)
+  [RTL AR] [FAIL] fixtures/templates/checkout.html | dir=ltr, lang=de | RTL script clipping risk at main.checkout-page > section.billing-card
+  [RTL UR] [FAIL] fixtures/templates/checkout.html | dir=ltr, lang=de | RTL script clipping risk at main.checkout-page > section.billing-card
+----------------------------------------------------------------------------
+Strict Defect Mapping Trace (14 defects):
+  DEF-0001 [R05][HIGH] de.json -> auth.login.forgot_password: String expansion overflow at 'auth.login.forgot_password' in 'de': +187.5% (16 -> 46 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "auth.login.forgot_password" (authentication form, concise, polite UI microcopy) to "Passwort vergessen?" (+18.8% vs baseline).
+  DEF-0002 [R05][HIGH] de.json -> checkout.apply_coupon: String expansion overflow at 'checkout.apply_coupon' in 'de': +340.0% (5 -> 22 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.apply_coupon" (interactive CTA button, concise, polite UI microcopy) to "Nutzen" (+20.0% vs baseline).
+  DEF-0003 [R05][HIGH] de.json -> checkout.card_title: String expansion overflow at 'checkout.card_title' in 'de': +140.0% (15 -> 36 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.card_title" (section heading / banner, concise, polite UI microcopy) to "Rechnungsdaten" (-6.7% vs baseline).
+  DEF-0004 [R05][HIGH] de.json -> checkout.express_pay: String expansion overflow at 'checkout.express_pay' in 'de': +118.8% (16 -> 35 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.express_pay" (checkout & payment flow, concise, polite UI microcopy) to "Expresskauf" (-31.2% vs baseline).
+  DEF-0005 [R05][HIGH] de.json -> checkout.pay_now: String expansion overflow at 'checkout.pay_now' in 'de': +328.6% (7 -> 30 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.pay_now" (interactive CTA button, concise, polite UI microcopy) to "Bezahlen" (+14.3% vs baseline).
+  DEF-0006 [R05][HIGH] de.json -> checkout.secure_badge: String expansion overflow at 'checkout.secure_badge' in 'de': +126.3% (19 -> 43 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.secure_badge" (status badge, concise, polite UI microcopy) to "SSL-gesichert" (-31.6% vs baseline).
+  DEF-0007 [R05][HIGH] de.json -> dashboard.header.export_button: String expansion overflow at 'dashboard.header.export_button' in 'de': +350.0% (6 -> 27 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "dashboard.header.export_button" to "Exportieren" (+83.3%) AND allow flexible min-width + padding-inline.
+  DEF-0008 [R05][HIGH] de.json -> dashboard.sidebar.settings: String expansion overflow at 'dashboard.sidebar.settings' in 'de': +325.0% (8 -> 34 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "dashboard.sidebar.settings" to "Einstellungen" (+62.5%) AND allow flexible min-width + padding-inline.
+  DEF-0009 [R05][HIGH] de.json -> profile.save_changes: String expansion overflow at 'profile.save_changes' in 'de': +650.0% (4 -> 30 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "profile.save_changes" to "Speichern" (+125.0%) AND allow flexible min-width + padding-inline.
+  DEF-0010 [R09][HIGH] checkout.html -> main.checkout-page > section.billing-card: Rigid container constraint 'width: 220px' on 'main.checkout-page > section.billing-card' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.card_title' expands +140.0% in 'de' ('Rechnungs- und Zahlungsinformationen').
+      -> Fix: Replace `.billing-card { width: 220px; }` with `.billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0011 [R09][HIGH] checkout.html -> main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n="checkout.pay_now"]: Rigid container constraint 'width: 110px' on 'main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n="checkout.pay_now"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.pay_now' expands +328.6% in 'de' ('Jetzt kostenpflichtig bezahlen').
+      -> Fix: Replace `.btn-pay { width: 110px; }` with `.btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0012 [R09][HIGH] checkout.html -> main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n="checkout.apply_coupon"]: Rigid container constraint 'width: 85px' on 'main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n="checkout.apply_coupon"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.apply_coupon' expands +340.0% in 'de' ('Gutscheincode anwenden').
+      -> Fix: Replace `.btn-coupon { width: 85px; }` with `.btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0013 [R09][HIGH] checkout.html -> main.checkout-page > div.checkout-actions > button.express-pill[data-i18n="checkout.express_pay"]: Rigid container constraint 'max-width: 140px' on 'main.checkout-page > div.checkout-actions > button.express-pill[data-i18n="checkout.express_pay"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.express_pay' expands +118.8% in 'de' ('Schnellkauf ohne Umwege abschließen').
+      -> Fix: Replace `.express-pill { max-width: 140px; }` with `.express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0014 [R09][HIGH] checkout.html -> main.checkout-page > span.ssl-badge[data-i18n="checkout.secure_badge"]: Rigid container constraint 'width: 150px' on 'main.checkout-page > span.ssl-badge[data-i18n="checkout.secure_badge"]' (inline) risks truncating expanded localized strings. Correlated key 'checkout.secure_badge' expands +126.3% in 'de' ('Mit 256-Bit-SSL-Verschlüsselung abgesichert').
+      -> Fix: Replace `style="... width: 150px; ..."` with `style="... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ..."`
+----------------------------------------------------------------------------
+Report written  : C:\Users\samia\OneDrive\Desktop\Smj projects\AI Localization (i18n) & RTL Layout QA Validator\i18n-rtl-validator\reports\report_fixture_3_de.json
+
+### Full Baseline Audit (All Locales & Templates -> reports/parity_report.json)
+$ python main.py --verbose
+============================================================================
+AI Localization (i18n) & RTL Layout QA Validator
+============================================================================
+Baseline        : fixtures/locales/en.json (en)
+Overall Status  : FAIL  (QA Score: 16.2/100)
+Total Defects   : 67 (Deterministic: 63, AI-Assisted: 4)
+By Severity     : {'critical': 6, 'high': 54, 'low': 2, 'medium': 5}
+By Rule         : {'R01': 6, 'R02': 4, 'R03': 3, 'R04': 4, 'R05': 20, 'R06': 2, 'R07': 10, 'R08': 9, 'R09': 5, 'R10': 4}
+AI Repair Mode  : heuristic_fallback (67 repairs, tone='concise, polite UI microcopy')
+Var Guardrail   : checked=37, auto_repaired=4, passed=100.0%
+----------------------------------------------------------------------------
+Locales:
+  - ar    (YAML, RTL) | Parity:  89.66% (26/29) | Defects: 11 | Rules: {'R01': 3, 'R05': 4, 'R03': 3, 'R10': 1}
+  - de    (JSON, LTR) | Parity: 100.00% (29/29) | Defects: 9  | Rules: {'R05': 9}
+  - ur    (JSON, RTL) | Parity:  89.66% (26/29) | Defects: 19 | Rules: {'R01': 3, 'R05': 7, 'R02': 4, 'R04': 4, 'R10': 1}
+Templates:
+  - fixtures/templates/checkout.html   | lang=de      dir=ltr     | Defects: 5  | Rules: {'R09': 5}
+  - fixtures/templates/dashboard.html  | lang=ar      dir=rtl     | Defects: 10 | Rules: {'R07': 10}
+  - fixtures/templates/login.html      | lang=MISSING dir=MISSING | Defects: 2  | Rules: {'R06': 2}
+  - fixtures/templates/profile.html    | lang=ur      dir=rtl     | Defects: 11 | Rules: {'R08': 9, 'R10': 2}
+----------------------------------------------------------------------------
+Simulations     : +35% DE Expansion (5/7 overflow) | RTL Script ['ar', 'ur'] (6/8 flagged)
+----------------------------------------------------------------------------
+Detailed Simulation Trace:
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > section.billing-card | key=checkout.card_title | 15 -> 21 chars (~196.2px vs limit 220.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n="checkout.pay_now"] | key=checkout.pay_now | 7 -> 10 chars (~106.0px vs limit 110.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n="checkout.apply_coupon"] | key=checkout.apply_coupon | 5 -> 7 chars (~81.4px vs limit 85.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > div.checkout-actions > button.express-pill[data-i18n="checkout.express_pay"] | key=checkout.express_pay | 16 -> 22 chars (~204.4px vs limit 140.0px)
+  [EXP +35%] [OVERFLOW] fixtures/templates/checkout.html -> main.checkout-page > span.ssl-badge[data-i18n="checkout.secure_badge"] | key=checkout.secure_badge | 19 -> 26 chars (~237.2px vs limit 150.0px)
+  [EXP +35%] [OK] fixtures/templates/dashboard.html -> div.dashboard-shell > aside.sidebar | key=dashboard.sidebar.overview | 8 -> 11 chars (~114.2px vs limit 240.0px)
+  [EXP +35%] [OK] fixtures/templates/login.html -> main.login-card | key=auth.login.title | 23 -> 32 chars (~286.4px vs limit 420.0px)
+  [RTL AR] [PASS] fixtures/templates/checkout.html | dir=ltr, lang=de | Passed RTL script simulation.
+  [RTL UR] [FAIL] fixtures/templates/checkout.html | dir=ltr, lang=de | RTL script clipping risk at main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n="checkout.pay_now"], main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n="checkout.apply_coupon"], main.checkout-page > span.ssl-badge[data-i18n="checkout.secure_badge"]
+  [RTL AR] [PASS] fixtures/templates/dashboard.html | dir=rtl, lang=ar | Passed RTL script simulation.
+  [RTL UR] [FAIL] fixtures/templates/dashboard.html | dir=rtl, lang=ar | lang='ar' mismatches simulated RTL locale 'ur'
+  [RTL AR] [FAIL] fixtures/templates/login.html | dir=MISSING, lang=MISSING | missing dir='rtl'
+  [RTL UR] [FAIL] fixtures/templates/login.html | dir=MISSING, lang=MISSING | missing dir='rtl'
+  [RTL AR] [FAIL] fixtures/templates/profile.html | dir=rtl, lang=ur | lang='ur' mismatches simulated RTL locale 'ar'; un-mirrored arrow(s) at main > a.back-link; un-isolated LTR tokens at main > p.contact-line
+  [RTL UR] [FAIL] fixtures/templates/profile.html | dir=rtl, lang=ur | un-mirrored arrow(s) at main > a.back-link; un-isolated LTR tokens at main > p.contact-line
+----------------------------------------------------------------------------
+Strict Defect Mapping Trace (67 defects):
+  DEF-0001 [R01][HIGH] ar.yaml -> checkout.secure_badge: Missing key 'checkout.secure_badge' in locale 'ar' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "checkout.secure_badge" (status badge, concise, polite UI microcopy): "مؤمّن بتشفير SSL 256-بت"
+  DEF-0002 [R01][HIGH] ar.yaml -> dashboard.header.export_button: Missing key 'dashboard.header.export_button' in locale 'ar' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "dashboard.header.export_button" (interactive CTA button, concise, polite UI microcopy): "تصدير"
+  DEF-0003 [R01][HIGH] ar.yaml -> profile.two_factor_enabled: Missing key 'profile.two_factor_enabled' in locale 'ar' (present in baseline 'en').
+      -> Guardrail: expected=['{email}'] preserved_all=True auto_repaired=False
+      -> Fix: Add "profile.two_factor_enabled" (account settings, concise, polite UI microcopy): "تم تفعيل المصادقة الثنائية للبريد {email}"
+  DEF-0004 [R05][HIGH] ar.yaml -> auth.login.email_label: String expansion overflow at 'auth.login.email_label' in 'ar': +76.9% (13 -> 23 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "auth.login.email_label" (authentication form) matching baseline "Email address" and preserving [].
+  DEF-0005 [R05][HIGH] ar.yaml -> auth.login.submit_button: String expansion overflow at 'auth.login.submit_button' in 'ar': +71.4% (7 -> 12 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "auth.login.submit_button" (interactive CTA button) matching baseline "Sign in" and preserving [].
+  DEF-0006 [R03][HIGH] ar.yaml -> cart.items_count: Plural key 'cart.items_count' in 'ar' is missing CLDR plural categories: zero, two, many, other.
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Provide all 6 Arabic CLDR plural forms for 'cart.items_count': {"zero": "السلة فارغة ({count} عنصر)", "one": "عنصر واحد في السلة ({count})", "two": "عنصران في السلة ({count})", "few": "{count} عناصر في السلة", "many": "{count} عنصرًا في السلة", "other": "{count} عنصر في السلة"}
+  DEF-0007 [R05][HIGH] ar.yaml -> checkout.subtotal: String expansion overflow at 'checkout.subtotal' in 'ar': +75.0% (8 -> 14 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "checkout.subtotal" (checkout & payment flow) matching baseline "Subtotal" and preserving [].
+  DEF-0008 [R03][HIGH] ar.yaml -> dashboard.metrics.active_users: Plural key 'dashboard.metrics.active_users' in 'ar' is missing CLDR plural categories: zero, two, few, many.
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Provide all 6 Arabic CLDR plural forms for 'dashboard.metrics.active_users': {"zero": "لا يوجد مستخدمون نشطون ({count})", "one": "مستخدم نشط واحد ({count})", "two": "مستخدمان نشطان ({count})", "few": "{count} مستخدمين نشطين", "many": "{count} مستخدمًا نشطًا", "other": "{count} مستخدم نشط"}
+  DEF-0009 [R05][HIGH] ar.yaml -> profile.timezone_label: String expansion overflow at 'profile.timezone_label' in 'ar': +66.7% (9 -> 15 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ar translation for "profile.timezone_label" (account settings) matching baseline "Time zone" and preserving [].
+  DEF-0010 [R03][HIGH] ar.yaml -> profile.unread_notifications: Plural key 'profile.unread_notifications' in 'ar' is missing CLDR plural categories: zero, few, many.
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Provide all 6 Arabic CLDR plural forms for 'profile.unread_notifications': {"zero": "لا توجد إشعارات غير مقروءة ({count})", "one": "لديك إشعار واحد غير مقروء ({count})", "two": "لديك إشعاران غير مقروءان ({count})", "few": "لديك {count} إشعارات غير مقروءة", "many": "لديك {count} إشعارًا غير مقروء", "other": "لديك {count} إشعار غير مقروء"}
+  DEF-0011 [R05][HIGH] de.json -> auth.login.forgot_password: String expansion overflow at 'auth.login.forgot_password' in 'de': +187.5% (16 -> 46 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "auth.login.forgot_password" (authentication form, concise, polite UI microcopy) to "Passwort vergessen?" (+18.8% vs baseline).
+  DEF-0012 [R05][HIGH] de.json -> checkout.apply_coupon: String expansion overflow at 'checkout.apply_coupon' in 'de': +340.0% (5 -> 22 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.apply_coupon" (interactive CTA button, concise, polite UI microcopy) to "Nutzen" (+20.0% vs baseline).
+  DEF-0013 [R05][HIGH] de.json -> checkout.card_title: String expansion overflow at 'checkout.card_title' in 'de': +140.0% (15 -> 36 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.card_title" (section heading / banner, concise, polite UI microcopy) to "Rechnungsdaten" (-6.7% vs baseline).
+  DEF-0014 [R05][HIGH] de.json -> checkout.express_pay: String expansion overflow at 'checkout.express_pay' in 'de': +118.8% (16 -> 35 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.express_pay" (checkout & payment flow, concise, polite UI microcopy) to "Expresskauf" (-31.2% vs baseline).
+  DEF-0015 [R05][HIGH] de.json -> checkout.pay_now: String expansion overflow at 'checkout.pay_now' in 'de': +328.6% (7 -> 30 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.pay_now" (interactive CTA button, concise, polite UI microcopy) to "Bezahlen" (+14.3% vs baseline).
+  DEF-0016 [R05][HIGH] de.json -> checkout.secure_badge: String expansion overflow at 'checkout.secure_badge' in 'de': +126.3% (19 -> 43 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "checkout.secure_badge" (status badge, concise, polite UI microcopy) to "SSL-gesichert" (-31.6% vs baseline).
+  DEF-0017 [R05][HIGH] de.json -> dashboard.header.export_button: String expansion overflow at 'dashboard.header.export_button' in 'de': +350.0% (6 -> 27 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "dashboard.header.export_button" to "Exportieren" (+83.3%) AND allow flexible min-width + padding-inline.
+  DEF-0018 [R05][HIGH] de.json -> dashboard.sidebar.settings: String expansion overflow at 'dashboard.sidebar.settings' in 'de': +325.0% (8 -> 34 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "dashboard.sidebar.settings" to "Einstellungen" (+62.5%) AND allow flexible min-width + padding-inline.
+  DEF-0019 [R05][HIGH] de.json -> profile.save_changes: String expansion overflow at 'profile.save_changes' in 'de': +650.0% (4 -> 30 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Shorten "profile.save_changes" to "Speichern" (+125.0%) AND allow flexible min-width + padding-inline.
+  DEF-0020 [R01][HIGH] ur.json -> auth.login.forgot_password: Missing key 'auth.login.forgot_password' in locale 'ur' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "auth.login.forgot_password" (authentication form, concise, polite UI microcopy): "پاس ورڈ بھول گئے؟"
+  DEF-0021 [R01][HIGH] ur.json -> checkout.express_pay: Missing key 'checkout.express_pay' in locale 'ur' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "checkout.express_pay" (checkout & payment flow, concise, polite UI microcopy): "فوری چیک آؤٹ"
+  DEF-0022 [R01][HIGH] ur.json -> profile.timezone_label: Missing key 'profile.timezone_label' in locale 'ur' (present in baseline 'en').
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Add "profile.timezone_label" (account settings, concise, polite UI microcopy): "ٹائم زون"
+  DEF-0023 [R05][HIGH] ur.json -> auth.login.submit_button: String expansion overflow at 'auth.login.submit_button' in 'ur': +71.4% (7 -> 12 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "auth.login.submit_button" (interactive CTA button) matching baseline "Sign in" and preserving [].
+  DEF-0024 [R02][CRITICAL] ur.json -> auth.login.subtitle: Placeholder integrity error at 'auth.login.subtitle' in 'ur': missing placeholder(s): {user_name}; unexpected placeholder(s): {username}.
+      -> Guardrail: expected=['{user_name}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "auth.login.subtitle" to: "خوش آمدید، {user_name}" (preserved: ['{user_name}'])
+  DEF-0025 [R04][HIGH] ur.json -> auth.login.title: Untranslated text at 'auth.login.title' in 'ur' matches baseline verbatim.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "auth.login.title" (section heading / banner) with: "اپنے اکاؤنٹ میں سائن ان کریں"
+  DEF-0026 [R05][HIGH] ur.json -> cart.items_count.one: String expansion overflow at 'cart.items_count.one' in 'ur': +45.0% (20 -> 29 chars, limit +40%).
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "cart.items_count.one" (checkout & payment flow) matching baseline "{count} item in cart" and preserving ['{count}'].
+  DEF-0027 [R05][MEDIUM] ur.json -> cart.items_count.other: String expansion overflow at 'cart.items_count.other' in 'ur': +57.1% (21 -> 33 chars, limit +40%).
+      -> Guardrail: expected=['{count}'] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "cart.items_count.other" (checkout & payment flow) matching baseline "{count} items in cart" and preserving ['{count}'].
+  DEF-0028 [R05][HIGH] ur.json -> checkout.apply_coupon: String expansion overflow at 'checkout.apply_coupon' in 'ur': +80.0% (5 -> 9 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "checkout.apply_coupon" (interactive CTA button) matching baseline "Apply" and preserving [].
+  DEF-0029 [R02][CRITICAL] ur.json -> checkout.discount: Placeholder integrity error at 'checkout.discount' in 'ur': missing placeholder(s): {percent}.
+      -> Guardrail: expected=['{percent}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "checkout.discount" to: "رعایت لاگو ہوگئی ({percent})" (preserved: ['{percent}'])
+  DEF-0030 [R05][HIGH] ur.json -> checkout.pay_now: String expansion overflow at 'checkout.pay_now' in 'ur': +142.9% (7 -> 17 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "checkout.pay_now" (interactive CTA button) matching baseline "Pay now" and preserving [].
+  DEF-0031 [R04][HIGH] ur.json -> checkout.secure_badge: Translation stub marker found at 'checkout.secure_badge' in 'ur'.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "checkout.secure_badge" (status badge) with: "256-بٹ SSL سے محفوظ"
+  DEF-0032 [R04][HIGH] ur.json -> checkout.title: Untranslated text at 'checkout.title' in 'ur' matches baseline verbatim.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "checkout.title" (section heading / banner) with: "آرڈر کا خلاصہ"
+  DEF-0033 [R05][HIGH] ur.json -> dashboard.header.export_button: String expansion overflow at 'dashboard.header.export_button' in 'ur': +66.7% (6 -> 10 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "dashboard.header.export_button" (interactive CTA button) matching baseline "Export" and preserving [].
+  DEF-0034 [R02][CRITICAL] ur.json -> dashboard.header.greeting: Placeholder integrity error at 'dashboard.header.greeting' in 'ur': Unclosed '{' placeholder (1 unclosed brace(s)); missing placeholder(s): {count}.
+      -> Guardrail: expected=['{user_name}', '{count}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "dashboard.header.greeting" to: "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں" (preserved: ['{user_name}', '{count}'])
+  DEF-0035 [R04][HIGH] ur.json -> dashboard.sidebar.analytics: Untranslated text at 'dashboard.sidebar.analytics' in 'ur' matches baseline verbatim.
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Replace untranslated value at "dashboard.sidebar.analytics" (navigation menu item) with: "تجزیات"
+  DEF-0036 [R05][HIGH] ur.json -> profile.save_changes: String expansion overflow at 'profile.save_changes' in 'ur': +150.0% (4 -> 10 chars, limit +40%).
+      -> Guardrail: expected=[] preserved_all=True auto_repaired=False
+      -> Fix: Draft concise, polite ur translation for "profile.save_changes" (interactive CTA button) matching baseline "Save" and preserving [].
+  DEF-0037 [R02][CRITICAL] ur.json -> profile.two_factor_enabled: Placeholder integrity error at 'profile.two_factor_enabled' in 'ur': missing placeholder(s): {email}; unexpected placeholder(s): {email_addr}.
+      -> Guardrail: expected=['{email}'] preserved_all=True auto_repaired=True
+      -> Fix: Repair placeholder syntax in "profile.two_factor_enabled" to: "{email} کے لیے دو مرحلہ تصدیق فعال ہے" (preserved: ['{email}'])
+  DEF-0038 [R09][HIGH] checkout.html -> main.checkout-page > section.billing-card: Rigid container constraint 'width: 220px' on 'main.checkout-page > section.billing-card' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.card_title' expands +140.0% in 'de' ('Rechnungs- und Zahlungsinformationen').
+      -> Fix: Replace `.billing-card { width: 220px; }` with `.billing-card { min-width: 220px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0039 [R09][HIGH] checkout.html -> main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n="checkout.pay_now"]: Rigid container constraint 'width: 110px' on 'main.checkout-page > div.checkout-actions > button.btn-pay[data-i18n="checkout.pay_now"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.pay_now' expands +328.6% in 'de' ('Jetzt kostenpflichtig bezahlen').
+      -> Fix: Replace `.btn-pay { width: 110px; }` with `.btn-pay { min-width: 110px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0040 [R09][HIGH] checkout.html -> main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n="checkout.apply_coupon"]: Rigid container constraint 'width: 85px' on 'main.checkout-page > div.coupon-row > button.btn-coupon[data-i18n="checkout.apply_coupon"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.apply_coupon' expands +340.0% in 'de' ('Gutscheincode anwenden').
+      -> Fix: Replace `.btn-coupon { width: 85px; }` with `.btn-coupon { min-width: 85px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0041 [R09][HIGH] checkout.html -> main.checkout-page > div.checkout-actions > button.express-pill[data-i18n="checkout.express_pay"]: Rigid container constraint 'max-width: 140px' on 'main.checkout-page > div.checkout-actions > button.express-pill[data-i18n="checkout.express_pay"]' (<style>) risks truncating expanded localized strings. Correlated key 'checkout.express_pay' expands +118.8% in 'de' ('Schnellkauf ohne Umwege abschließen').
+      -> Fix: Replace `.express-pill { max-width: 140px; }` with `.express-pill { min-width: 140px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; }`
+  DEF-0042 [R09][HIGH] checkout.html -> main.checkout-page > span.ssl-badge[data-i18n="checkout.secure_badge"]: Rigid container constraint 'width: 150px' on 'main.checkout-page > span.ssl-badge[data-i18n="checkout.secure_badge"]' (inline) risks truncating expanded localized strings. Correlated key 'checkout.secure_badge' expands +126.3% in 'de' ('Mit 256-Bit-SSL-Verschlüsselung abgesichert').
+      -> Fix: Replace `style="... width: 150px; ..."` with `style="... min-width: 150px; width: auto; max-width: 100%; padding-inline: 16px; white-space: normal; overflow-wrap: anywhere; ..."`
+  DEF-0043 [R07][HIGH] dashboard.html -> div.dashboard-shell > aside.sidebar: Non-logical CSS property 'border-right: 1px solid #e2e8f0' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'border-inline-end' for RTL mirroring.
+      -> Fix: Replace `.sidebar { border-right: 1px solid #e2e8f0; }` with `.sidebar { border-inline-end: 1px solid #e2e8f0; }`
+  DEF-0044 [R07][HIGH] dashboard.html -> div.dashboard-shell > aside.sidebar: Non-logical CSS property 'padding-left: 16px' in <style> rule 'div.dashboard-shell > aside.sidebar'; use 'padding-inline-start' for RTL mirroring.
+      -> Fix: Replace `.sidebar { padding-left: 16px; }` with `.sidebar { padding-inline-start: 16px; }`
+  DEF-0045 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area: Non-logical CSS property 'margin-left: 240px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'margin-inline-start' for RTL mirroring.
+      -> Fix: Replace `.content-area { margin-left: 240px; }` with `.content-area { margin-inline-start: 240px; }`
+  DEF-0046 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area: Non-logical CSS property 'padding-right: 24px' in <style> rule 'div.dashboard-shell > main.content-area'; use 'padding-inline-end' for RTL mirroring.
+      -> Fix: Replace `.content-area { padding-right: 24px; }` with `.content-area { padding-inline-end: 24px; }`
+  DEF-0047 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area: Physical text alignment 'text-align: left' in <style> rule 'div.dashboard-shell > main.content-area'; use 'text-align: start'.
+      -> Fix: Replace `.content-area { text-align: left; }` with `.content-area { text-align: start; }`
+  DEF-0048 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card: Non-logical CSS property 'border-left: 4px solid #2563eb' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'border-inline-start' for RTL mirroring.
+      -> Fix: Replace `.metric-card { border-left: 4px solid #2563eb; }` with `.metric-card { border-inline-start: 4px solid #2563eb; }`
+  DEF-0049 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card: Non-logical CSS property 'padding-left: 12px' in <style> rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'padding-inline-start' for RTL mirroring.
+      -> Fix: Replace `.metric-card { padding-left: 12px; }` with `.metric-card { padding-inline-start: 12px; }`
+  DEF-0050 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]: Non-logical CSS property 'padding-right: 14px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]'; use 'padding-inline-end' for RTL mirroring.
+      -> Fix: Replace `style="... padding-right: 14px; ..."` with `style="... padding-inline-end: 14px; ..."`
+  DEF-0051 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]: Non-logical CSS property 'margin-left: 12px' in inline rule 'div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n="dashboard.header.export_button"]'; use 'margin-inline-start' for RTL mirroring.
+      -> Fix: Replace `style="... margin-left: 12px; ..."` with `style="... margin-inline-start: 12px; ..."`
+  DEF-0052 [R07][HIGH] dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card: Physical text alignment 'text-align: left' in inline rule 'div.dashboard-shell > main.content-area > section.metric-card'; use 'text-align: start'.
+      -> Fix: Replace `style="... text-align: left; ..."` with `style="... text-align: start; ..."`
+  DEF-0053 [R06][CRITICAL] login.html -> html: Root <html> element is missing a 'lang' attribute (required for localization, font shaping, and screen readers).
+      -> Fix: Update root element: `<html>` -> `<html lang="{{locale}}" dir="{{dir}}">`
+  DEF-0054 [R06][CRITICAL] login.html -> html: Root <html> element is missing a 'dir' attribute (RTL layouts require dir="rtl").
+      -> Fix: Update root element: `<html>` -> `<html lang="{{locale}}" dir="rtl">`
+  DEF-0055 [R08][HIGH] profile.html -> header.profile-header > img.avatar-badge: Physical 'float: right' in <style> rule 'header.profile-header > img.avatar-badge' breaks RTL flow symmetry; prefer 'float: inline-end' or Flex/Grid.
+      -> Fix: Replace `.avatar-badge { float: right; }` with `.avatar-badge { float: inline-end; }`
+  DEF-0056 [R08][HIGH] profile.html -> header.profile-header > span.status-pill: Physical 'float: left' in <style> rule 'header.profile-header > span.status-pill' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.
+      -> Fix: Replace `.status-pill { float: left; }` with `.status-pill { float: inline-start; }`
+  DEF-0057 [R08][HIGH] profile.html -> header.profile-header > button.notification-bell[data-i18n="profile.unread_notifications"]: Physical positioning 'right: 20px' in <style> rule 'header.profile-header > button.notification-bell[data-i18n="profile.unread_notifications"]' fails to mirror in RTL; use 'inset-inline-end: 20px'.
+      -> Fix: Replace `.notification-bell { right: 20px; }` with `.notification-bell { inset-inline-end: 20px; }`
+  DEF-0058 [R08][HIGH] profile.html -> main > a.back-link: Physical positioning 'left: 12px' in <style> rule 'main > a.back-link' fails to mirror in RTL; use 'inset-inline-start: 12px'.
+      -> Fix: Replace `.back-link { left: 12px; }` with `.back-link { inset-inline-start: 12px; }`
+  DEF-0059 [R08][HIGH] profile.html -> .raw-ltr-block: Hardcoded CSS 'direction: ltr' in <style> rule '.raw-ltr-block' inside an RTL document creates mixed directional layout conflicts.
+      -> Fix: Replace `.raw-ltr-block { direction: ltr; }` with `.raw-ltr-block { direction: inherit; /* isolate LTR tokens via <bdi> */ }`
+  DEF-0060 [R08][HIGH] profile.html -> main > div.security-note[data-i18n="profile.two_factor_enabled"]: Physical 'float: left' in inline rule 'main > div.security-note[data-i18n="profile.two_factor_enabled"]' breaks RTL flow symmetry; prefer 'float: inline-start' or Flex/Grid.
+      -> Fix: Replace `style="... float: left; ..."` with `style="... float: inline-start; ..."`
+  DEF-0061 [R08][HIGH] profile.html -> main > div.security-note[data-i18n="profile.two_factor_enabled"]: Physical positioning 'left: 8px' in inline rule 'main > div.security-note[data-i18n="profile.two_factor_enabled"]' fails to mirror in RTL; use 'inset-inline-start: 8px'.
+      -> Fix: Replace `style="... left: 8px; ..."` with `style="... inset-inline-start: 8px; ..."`
+  DEF-0062 [R08][MEDIUM] profile.html -> main > p.contact-line: Embedded LTR data (security@globalpay.example, +92-300-5550199) inside RTL element 'main > p.contact-line' lacks <bdi> isolation, risking character reordering.
+      -> Fix: Wrap embedded LTR token(s) in `<bdi>`: `Support contact: <bdi>security@globalpay.example</bdi> / <bdi>+92-300-5550199</bdi>`
+  DEF-0063 [R08][MEDIUM] profile.html -> main > a.back-link: Un-mirrored directional glyph(s) '→' inside RTL element 'main > a.back-link'; use logical icons or CSS RTL mirroring.
+      -> Fix: Mirror directional indicator in RTL: `html[dir="rtl"] .back-link .arrow-icon { display: inline-block; transform: scaleX(-1); }`
+  DEF-0064 [R10][MEDIUM] profile.html -> header.profile-header > span.status-pill: Hardcoded visible UI copy 'Active' in <span> lacks a 'data-i18n' localization binding.
+      -> Fix: Extract copy to locale files as "profile.active" and add `data-i18n="profile.active"` to `<span>`.
+  DEF-0065 [R10][MEDIUM] profile.html -> main > p.contact-line: Hardcoded visible UI copy 'Support contact: security@globalpay.example / +92-300-5550199' in <p> lacks a 'data-i18n' localization binding.
+      -> Fix: Extract copy to locale files as "profile.support_contact" and add `data-i18n="profile.support_contact"` to `<p>`.
+  DEF-0066 [R10][LOW] ar.yaml -> dashboard.metrics.monthly_revenue: Bidi ordering risk at 'dashboard.metrics.monthly_revenue' in 'ar': adjacent placeholders '{currency}{amount}' after ':' can reorder under RTL bidi algorithm.
+      -> Fix: Isolate currency/amount run using Unicode LRI/PDI markers (`\u2066{currency}{amount}\u2069`) or `<bdi>` in "dashboard.metrics.monthly_revenue".
+  DEF-0067 [R10][LOW] ur.json -> dashboard.metrics.monthly_revenue: Bidi ordering risk at 'dashboard.metrics.monthly_revenue' in 'ur': adjacent placeholders '{currency}{amount}' after ':' can reorder under RTL bidi algorithm.
+      -> Fix: Isolate currency/amount run using Unicode LRI/PDI markers (`\u2066{currency}{amount}\u2069`) or `<bdi>` in "dashboard.metrics.monthly_revenue".
+----------------------------------------------------------------------------
+Report written  : C:\Users\samia\OneDrive\Desktop\Smj projects\AI Localization (i18n) & RTL Layout QA Validator\i18n-rtl-validator\reports\parity_report.json
