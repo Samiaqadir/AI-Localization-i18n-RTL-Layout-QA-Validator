@@ -398,6 +398,11 @@ def _synthesize_heuristic_fix(
                 tone_constraint=tone_constraint,
                 notes="All 6 Arabic CLDR cardinal categories (zero, one, two, few, many, other)",
             )
+            metrics["translation_patch"] = {
+                "before": defect.actual_value or "(incomplete plural map)",
+                "after": forms,
+                "preserved_variables": expected_toks,
+            }
             return f"Provide all 6 Arabic CLDR plural forms for '{key_path}': {forms_json}", 0.93, patch, None
         missing_cats = metrics.get("missing_categories") or []
         return (
@@ -618,6 +623,11 @@ def _run_heuristic_r10_audit(
                     metrics={
                         "issue": "bidi_adjacent_placeholders",
                         "preserved_variables": ["{currency}", "{amount}"],
+                        "translation_patch": {
+                            "before": text,
+                            "after": repaired,
+                            "preserved_variables": ["{currency}", "{amount}"],
+                        },
                     },
                     suggested_fix=f'Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{{currency}}{{amount}}\\u2069`) or `<bdi>` in "{key}".',
                     repair_confidence=0.84,

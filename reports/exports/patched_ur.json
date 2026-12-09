@@ -1,0 +1,60 @@
+{
+  "app": {
+    "workspace_label": "مرچنٹ ورک اسپیس",
+    "version": "v2.4.0"
+  },
+  "auth": {
+    "login": {
+      "title": "اپنے اکاؤنٹ میں سائن ان کریں",
+      "subtitle": "خوش آمدید، {user_name}",
+      "email_label": "ای میل پتہ",
+      "password_label": "پاس ورڈ",
+      "submit_button": "سائن ان کریں",
+      "forgot_password": "پاس ورڈ بھول گئے؟"
+    }
+  },
+  "dashboard": {
+    "sidebar": {
+      "overview": "جائزہ",
+      "analytics": "Analytics",
+      "settings": "ترتیبات"
+    },
+    "header": {
+      "greeting": "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں",
+      "export_button": "برآمد کریں"
+    },
+    "metrics": {
+      "monthly_revenue": "ماہانہ آمدنی: {currency}{amount}",
+      "active_users": {
+        "one": "{count} فعال صارف",
+        "other": "{count} فعال صارفین"
+      }
+    }
+  },
+  "checkout": {
+    "title": "آرڈر کا خلاصہ",
+    "subtotal": "ذیلی کل",
+    "discount": "رعایت لاگو ہوگئی ({percent})",
+    "pay_now": "ابھی ادائیگی کریں",
+    "apply_coupon": "لاگو کریں",
+    "card_title": "بلنگ کی تفصیلات",
+    "secure_badge": "256-بٹ SSL سے محفوظ",
+    "express_pay": "فوری چیک آؤٹ"
+  },
+  "profile": {
+    "title": "اکاؤنٹ پروفائل",
+    "save_changes": "محفوظ کریں",
+    "two_factor_enabled": "{email} کے لیے دو مرحلہ تصدیق فعال ہے",
+    "unread_notifications": {
+      "one": "آپ کے پاس {count} غیر پڑھی ہوئی اطلاع ہے",
+      "other": "آپ کے پاس {count} غیر پڑھی ہوئی اطلاعات ہیں"
+    },
+    "timezone_label": "ٹائم زون"
+  },
+  "cart": {
+    "items_count": {
+      "one": "ٹوکری میں {count} شے موجود ہے",
+      "other": "ٹوکری میں {count} اشیاء موجود ہیں"
+    }
+  }
+}

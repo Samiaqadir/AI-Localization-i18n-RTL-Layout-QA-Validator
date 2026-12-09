@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Localization &amp; RTL QA Audit Report</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    .header {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .meta { color: #475569; font-size: 0.875rem; margin-top: 4px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 600; }
+    .kpi-val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 0.8rem; color: #475569; margin-top: 2px; }
+    .mini-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .mini-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f1f5f9; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-fail, .sev-critical { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .sev-high { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+    .status-warn, .sev-medium { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+    .sev-low, .sev-info { background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; }
+    .status-pass { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+    .triage-confirmed { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .triage-ignore { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .triage-review { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .chip {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 0.72rem;
+    }
+    .loc-code { font-size: 0.78rem; color: #1e293b; word-break: break-word; }
+    .msg { margin-top: 4px; color: #475569; font-size: 0.78rem; }
+    pre {
+      margin: 0;
+      padding: 7px 9px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 280px;
+    }
+    .code-before { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+    .code-after { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>AI Localization (i18n) &amp; RTL Layout QA Audit Report</h1>
+        <div class="meta">Baseline: fixtures/locales/en.json (en) &bull; Generated: 2026-12-09T07:35:39+00:00 &bull; AI Mode: heuristic_fallback</div>
+      </div>
+      <div><span class="badge status-fail">FAIL &bull; QA Score 29.3/100</span></div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">QA Score</div>
+        <div class="kpi-val">29.3/100</div>
+        <div class="kpi-sub">Critical: 4 | High: 23 | Med: 2 | Low: 1</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Defects</div>
+        <div class="kpi-val">30</div>
+        <div class="kpi-sub">Deterministic: 29 | AI: 1</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Confirmed Bugs</div>
+        <div class="kpi-val">21</div>
+        <div class="kpi-sub">Included in Patched Locale JSON</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Brand Terms (Ignored)</div>
+        <div class="kpi-val">1</div>
+        <div class="kpi-sub">Skipped during patching</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Needs Linguist Review</div>
+        <div class="kpi-val">8</div>
+        <div class="kpi-sub">Guardrail: 100.0% pass</div>
+      </div>
+    </section>
+
+    <div class="mini-grid">
+      <div class="mini-card"><strong>UR</strong> (JSON, RTL) &mdash; Parity: <strong>89.66%</strong> (26/29) &bull; Defects: <strong>19</strong></div>
+    </div>
+
+    <section class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>ID / Rule</th>
+            <th>Severity</th>
+            <th>Category</th>
+            <th>Locale</th>
+            <th>Location &amp; Finding</th>
+            <th>Triage Status</th>
+            <th>Before</th>
+            <th>After (Suggested Fix)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td class="mono"><strong>DEF-0005</strong><br><span class="chip">R02</span></td>
+              <td><span class="badge sev-critical">CRITICAL</span></td>
+              <td>Placeholder</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; auth.login.subtitle</code><div class="msg">Placeholder integrity error at &#x27;auth.login.subtitle&#x27; in &#x27;ur&#x27;: missing placeholder(s): {user_name}; unexpected placeholder(s): {username}.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">خوش آمدید، {username}</pre></td>
+              <td><pre class="code-after">خوش آمدید، {user_name}</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0010</strong><br><span class="chip">R02</span></td>
+              <td><span class="badge sev-critical">CRITICAL</span></td>
+              <td>Placeholder</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; checkout.discount</code><div class="msg">Placeholder integrity error at &#x27;checkout.discount&#x27; in &#x27;ur&#x27;: missing placeholder(s): {percent}.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">رعایت لاگو ہوگئی</pre></td>
+              <td><pre class="code-after">رعایت لاگو ہوگئی ({percent})</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0015</strong><br><span class="chip">R02</span></td>
+              <td><span class="badge sev-critical">CRITICAL</span></td>
+              <td>Placeholder</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; dashboard.header.greeting</code><div class="msg">Placeholder integrity error at &#x27;dashboard.header.greeting&#x27; in &#x27;ur&#x27;: Unclosed &#x27;{&#x27; placeholder (1 unclosed brace(s)); missing placeholder(s): {count}.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں</pre></td>
+              <td><pre class="code-after">ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0018</strong><br><span class="chip">R02</span></td>
+              <td><span class="badge sev-critical">CRITICAL</span></td>
+              <td>Placeholder</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; profile.two_factor_enabled</code><div class="msg">Placeholder integrity error at &#x27;profile.two_factor_enabled&#x27; in &#x27;ur&#x27;: missing placeholder(s): {email}; unexpected placeholder(s): {email_addr}.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے</pre></td>
+              <td><pre class="code-after">{email} کے لیے دو مرحلہ تصدیق فعال ہے</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0001</strong><br><span class="chip">R01</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Key Parity</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; auth.login.forgot_password</code><div class="msg">Missing key &#x27;auth.login.forgot_password&#x27; in locale &#x27;ur&#x27; (present in baseline &#x27;en&#x27;).</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">(missing)</pre></td>
+              <td><pre class="code-after">پاس ورڈ بھول گئے؟</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0002</strong><br><span class="chip">R01</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Key Parity</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; checkout.express_pay</code><div class="msg">Missing key &#x27;checkout.express_pay&#x27; in locale &#x27;ur&#x27; (present in baseline &#x27;en&#x27;).</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">(missing)</pre></td>
+              <td><pre class="code-after">فوری چیک آؤٹ</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0003</strong><br><span class="chip">R01</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Key Parity</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; profile.timezone_label</code><div class="msg">Missing key &#x27;profile.timezone_label&#x27; in locale &#x27;ur&#x27; (present in baseline &#x27;en&#x27;).</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">(missing)</pre></td>
+              <td><pre class="code-after">ٹائم زون</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0004</strong><br><span class="chip">R05</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Text Expansion</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; auth.login.submit_button</code><div class="msg">String expansion overflow at &#x27;auth.login.submit_button&#x27; in &#x27;ur&#x27;: +71.4% (7 -&gt; 12 chars, limit +40%).</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">سائن ان کریں</pre></td>
+              <td><pre class="code-after">Draft concise, polite ur translation for &quot;auth.login.submit_button&quot; (interactive CTA button) matching baseline &quot;Sign in&quot; and preserving [].</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0006</strong><br><span class="chip">R04</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Untranslated</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; auth.login.title</code><div class="msg">Untranslated text at &#x27;auth.login.title&#x27; in &#x27;ur&#x27; matches baseline verbatim.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">Sign in to your account</pre></td>
+              <td><pre class="code-after">اپنے اکاؤنٹ میں سائن ان کریں</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0007</strong><br><span class="chip">R05</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Text Expansion</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; cart.items_count.one</code><div class="msg">String expansion overflow at &#x27;cart.items_count.one&#x27; in &#x27;ur&#x27;: +45.0% (20 -&gt; 29 chars, limit +40%).</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">ٹوکری میں {count} شے موجود ہے</pre></td>
+              <td><pre class="code-after">Draft concise, polite ur translation for &quot;cart.items_count.one&quot; (checkout &amp; payment flow) matching baseline &quot;{count} item in cart&quot; and preserving [&#x27;{count}&#x27;].</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0009</strong><br><span class="chip">R05</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Text Expansion</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; checkout.apply_coupon</code><div class="msg">String expansion overflow at &#x27;checkout.apply_coupon&#x27; in &#x27;ur&#x27;: +80.0% (5 -&gt; 9 chars, limit +40%).</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">لاگو کریں</pre></td>
+              <td><pre class="code-after">Draft concise, polite ur translation for &quot;checkout.apply_coupon&quot; (interactive CTA button) matching baseline &quot;Apply&quot; and preserving [].</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0011</strong><br><span class="chip">R05</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Text Expansion</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; checkout.pay_now</code><div class="msg">String expansion overflow at &#x27;checkout.pay_now&#x27; in &#x27;ur&#x27;: +142.9% (7 -&gt; 17 chars, limit +40%).</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">ابھی ادائیگی کریں</pre></td>
+              <td><pre class="code-after">Draft concise, polite ur translation for &quot;checkout.pay_now&quot; (interactive CTA button) matching baseline &quot;Pay now&quot; and preserving [].</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0012</strong><br><span class="chip">R04</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Untranslated</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; checkout.secure_badge</code><div class="msg">Translation stub marker found at &#x27;checkout.secure_badge&#x27; in &#x27;ur&#x27;.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">TODO: translate SSL badge</pre></td>
+              <td><pre class="code-after">256-بٹ SSL سے محفوظ</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0013</strong><br><span class="chip">R04</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Untranslated</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; checkout.title</code><div class="msg">Untranslated text at &#x27;checkout.title&#x27; in &#x27;ur&#x27; matches baseline verbatim.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">Order Summary</pre></td>
+              <td><pre class="code-after">آرڈر کا خلاصہ</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0014</strong><br><span class="chip">R05</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Text Expansion</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; dashboard.header.export_button</code><div class="msg">String expansion overflow at &#x27;dashboard.header.export_button&#x27; in &#x27;ur&#x27;: +66.7% (6 -&gt; 10 chars, limit +40%).</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">برآمد کریں</pre></td>
+              <td><pre class="code-after">Draft concise, polite ur translation for &quot;dashboard.header.export_button&quot; (interactive CTA button) matching baseline &quot;Export&quot; and preserving [].</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0016</strong><br><span class="chip">R04</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Untranslated</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; dashboard.sidebar.analytics</code><div class="msg">Untranslated text at &#x27;dashboard.sidebar.analytics&#x27; in &#x27;ur&#x27; matches baseline verbatim.</div></td>
+              <td><span class="badge triage-ignore">Intentional Brand Term (Ignore)</span></td>
+              <td><pre class="code-before">Analytics</pre></td>
+              <td><pre class="code-after">تجزیات</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0017</strong><br><span class="chip">R05</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>Text Expansion</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; profile.save_changes</code><div class="msg">String expansion overflow at &#x27;profile.save_changes&#x27; in &#x27;ur&#x27;: +150.0% (4 -&gt; 10 chars, limit +40%).</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">محفوظ کریں</pre></td>
+              <td><pre class="code-after">Draft concise, polite ur translation for &quot;profile.save_changes&quot; (interactive CTA button) matching baseline &quot;Save&quot; and preserving [].</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0019</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; aside.sidebar</code><div class="msg">Non-logical CSS property &#x27;border-right: 1px solid #e2e8f0&#x27; in &lt;style&gt; rule &#x27;div.dashboard-shell &gt; aside.sidebar&#x27;; use &#x27;border-inline-end&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">.sidebar { border-right: 1px solid #e2e8f0; }</pre></td>
+              <td><pre class="code-after">.sidebar { border-inline-end: 1px solid #e2e8f0; }</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0020</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; aside.sidebar</code><div class="msg">Non-logical CSS property &#x27;padding-left: 16px&#x27; in &lt;style&gt; rule &#x27;div.dashboard-shell &gt; aside.sidebar&#x27;; use &#x27;padding-inline-start&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">.sidebar { padding-left: 16px; }</pre></td>
+              <td><pre class="code-after">.sidebar { padding-inline-start: 16px; }</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0021</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area</code><div class="msg">Non-logical CSS property &#x27;margin-left: 240px&#x27; in &lt;style&gt; rule &#x27;div.dashboard-shell &gt; main.content-area&#x27;; use &#x27;margin-inline-start&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">.content-area { margin-left: 240px; }</pre></td>
+              <td><pre class="code-after">.content-area { margin-inline-start: 240px; }</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0022</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area</code><div class="msg">Non-logical CSS property &#x27;padding-right: 24px&#x27; in &lt;style&gt; rule &#x27;div.dashboard-shell &gt; main.content-area&#x27;; use &#x27;padding-inline-end&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">.content-area { padding-right: 24px; }</pre></td>
+              <td><pre class="code-after">.content-area { padding-inline-end: 24px; }</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0023</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area</code><div class="msg">Physical text alignment &#x27;text-align: left&#x27; in &lt;style&gt; rule &#x27;div.dashboard-shell &gt; main.content-area&#x27;; use &#x27;text-align: start&#x27;.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">.content-area { text-align: left; }</pre></td>
+              <td><pre class="code-after">.content-area { text-align: start; }</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0024</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area &gt; section.metric-card</code><div class="msg">Non-logical CSS property &#x27;border-left: 4px solid #2563eb&#x27; in &lt;style&gt; rule &#x27;div.dashboard-shell &gt; main.content-area &gt; section.metric-card&#x27;; use &#x27;border-inline-start&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">.metric-card { border-left: 4px solid #2563eb; }</pre></td>
+              <td><pre class="code-after">.metric-card { border-inline-start: 4px solid #2563eb; }</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0025</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area &gt; section.metric-card</code><div class="msg">Non-logical CSS property &#x27;padding-left: 12px&#x27; in &lt;style&gt; rule &#x27;div.dashboard-shell &gt; main.content-area &gt; section.metric-card&#x27;; use &#x27;padding-inline-start&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">.metric-card { padding-left: 12px; }</pre></td>
+              <td><pre class="code-after">.metric-card { padding-inline-start: 12px; }</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0026</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area &gt; header.main-header &gt; button.export-btn[data-i18n=&quot;dashboard.header.export_button&quot;]</code><div class="msg">Non-logical CSS property &#x27;padding-right: 14px&#x27; in inline rule &#x27;div.dashboard-shell &gt; main.content-area &gt; header.main-header &gt; button.export-btn[data-i18n=&quot;dashboard.header.export_button&quot;]&#x27;; use &#x27;padding-inline-end&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">style=&quot;... padding-right: 14px; ...&quot;</pre></td>
+              <td><pre class="code-after">style=&quot;... padding-inline-end: 14px; ...&quot;</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0027</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area &gt; header.main-header &gt; button.export-btn[data-i18n=&quot;dashboard.header.export_button&quot;]</code><div class="msg">Non-logical CSS property &#x27;margin-left: 12px&#x27; in inline rule &#x27;div.dashboard-shell &gt; main.content-area &gt; header.main-header &gt; button.export-btn[data-i18n=&quot;dashboard.header.export_button&quot;]&#x27;; use &#x27;margin-inline-start&#x27; for RTL mirroring.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">style=&quot;... margin-left: 12px; ...&quot;</pre></td>
+              <td><pre class="code-after">style=&quot;... margin-inline-start: 12px; ...&quot;</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0028</strong><br><span class="chip">R07</span></td>
+              <td><span class="badge sev-high">HIGH</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ar</td>
+              <td><code class="loc-code">dashboard.html -&gt; div.dashboard-shell &gt; main.content-area &gt; section.metric-card</code><div class="msg">Physical text alignment &#x27;text-align: left&#x27; in inline rule &#x27;div.dashboard-shell &gt; main.content-area &gt; section.metric-card&#x27;; use &#x27;text-align: start&#x27;.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">style=&quot;... text-align: left; ...&quot;</pre></td>
+              <td><pre class="code-after">style=&quot;... text-align: start; ...&quot;</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0008</strong><br><span class="chip">R05</span></td>
+              <td><span class="badge sev-medium">MEDIUM</span></td>
+              <td>Text Expansion</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; cart.items_count.other</code><div class="msg">String expansion overflow at &#x27;cart.items_count.other&#x27; in &#x27;ur&#x27;: +57.1% (21 -&gt; 33 chars, limit +40%).</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">ٹوکری میں {count} اشیاء موجود ہیں</pre></td>
+              <td><pre class="code-after">Draft concise, polite ur translation for &quot;cart.items_count.other&quot; (checkout &amp; payment flow) matching baseline &quot;{count} items in cart&quot; and preserving [&#x27;{count}&#x27;].</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0029</strong><br><span class="chip">R08</span></td>
+              <td><span class="badge sev-medium">MEDIUM</span></td>
+              <td>RTL Layout</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">dashboard.html -&gt; html</code><div class="msg">[RTL Script Simulation (ur)] Template declares lang=&quot;ar&quot; while rendering &#x27;ur&#x27; script; font shaping (Nastaliq vs Naskh) requires matching lang=&quot;ur&quot;.</div></td>
+              <td><span class="badge triage-confirmed">Confirmed Bug</span></td>
+              <td><pre class="code-before">&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;</pre></td>
+              <td><pre class="code-after">&lt;html lang=&quot;ur&quot; dir=&quot;rtl&quot;&gt;</pre></td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>DEF-0030</strong><br><span class="chip">R10</span></td>
+              <td><span class="badge sev-low">LOW</span></td>
+              <td>AI Semantic QA</td>
+              <td class="mono">ur</td>
+              <td><code class="loc-code">ur.json -&gt; dashboard.metrics.monthly_revenue</code><div class="msg">Bidi ordering risk at &#x27;dashboard.metrics.monthly_revenue&#x27; in &#x27;ur&#x27;: adjacent placeholders &#x27;{currency}{amount}&#x27; after &#x27;:&#x27; can reorder under RTL bidi algorithm.</div></td>
+              <td><span class="badge triage-review">Needs Native Linguist Review</span></td>
+              <td><pre class="code-before">ماہانہ آمدنی: {currency}{amount}</pre></td>
+              <td><pre class="code-after">ماہانہ آمدنی: ⁦{currency}{amount}⁩</pre></td>
+            </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

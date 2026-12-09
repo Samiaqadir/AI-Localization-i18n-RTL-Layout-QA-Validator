@@ -26,20 +26,22 @@ i18n-rtl-validator/
 │   ├── dom_analyzer.py      # BeautifulSoup HTML/CSS analyzer with hierarchical DOM selectors (R06-R09)
 │   ├── simulator.py         # +35% German expansion & Urdu/Arabic RTL script simulation engine
 │   ├── ai_repair.py         # Context/tone-aware LLM QA, variable guardrail & patch generator (R10)
-│   └── web_ui.py            # Interactive browser dashboard HTML/JS template
+│   └── exporter.py          # JSON locale patcher + prioritized HTML/CSV audit report exporter
 ├── reports/
 │   ├── parity_report.json       # Full multi-fixture JSON parity & RTL defect report
 │   ├── report_fixture_1_ur.json # Fixture 1: Urdu (ur.json) + RTL Dashboard
 │   ├── report_fixture_2_ar.json # Fixture 2: Arabic (ar.yaml) + RTL Profile
 │   ├── report_fixture_3_de.json # Fixture 3: German (de.json) + Checkout +35% Expansion
 │   ├── audit_execution.log      # Verbose audit execution log across the 3 fixtures
-│   └── patches_summary.md       # Extracted RTL CSS & variable-preserved translation patches
+│   ├── patches_summary.md       # Extracted RTL CSS & variable-preserved translation patches
+│   └── exports/                 # Sample Phase 3 exports (patched JSON, HTML, CSV)
 ├── tests/
 │   └── test_validator.py    # Unit & integration test suite
 ├── RULES.md                 # Full 10-rule QA specification (R01-R10)
+├── TRIAGE_WALKTHROUGH.md    # End-to-end Audit -> Inspect -> Triage -> Export guide
 ├── requirements.txt         # Runtime dependencies
 ├── README.md                # Setup, architecture, and CLI instructions
-├── app.py                   # Browser web UI server
+├── app.py                   # Interactive Streamlit i18n QA Studio UI
 └── main.py                  # CLI entry point
 ```
 
@@ -143,18 +145,21 @@ python main.py --ai-mode fallback --expansion-threshold 0.40 --fail-on-critical
 
 ---
 
-## Browser Web UI Usage
+## Interactive Streamlit i18n QA Studio UI
 
-Start the interactive browser dashboard server:
+Launch the interactive **i18n QA Studio** in your browser:
 
 ```bash
-python app.py --port 8080
+streamlit run app.py
 ```
 
-Then open **http://127.0.0.1:8080/** in your browser to:
-- Adjust the string expansion threshold (`%`) and AI QA mode (`auto`, `fallback`, `gemini`, `openai`, `off`) and trigger live validation runs (`POST /api/run`).
-- Inspect locale parity bars, severity breakdowns, and per-rule defect filters (`R01`–`R10`).
-- Preview HTML templates (`login.html`, `dashboard.html`, `checkout.html`, `profile.html`) and inspect suggested fixes side by side.
+Key Studio capabilities:
+- **Built-in Fixtures or Custom Uploads**: Load `en.json` + `ur.json`/`ar.yaml`/`de.json` + HTML templates in one click or upload custom files.
+- **Live LTR/RTL Preview & +35% Simulation**: Toggle `dir="rtl"` vs `dir="ltr"` and `+35%` German expansion stress preview in an embedded HTML preview frame.
+- **Side-by-Side Patch Inspector & Human QA Triage**: Inspect copyable `Before` / `After` diffs and triage defects (`Confirmed Bug`, `Intentional Brand Term (Ignore)`, `Needs Native Linguist Review`) with live KPI rollups.
+- **One-Click Exports**: Download patched locale JSON (`patched_<locale>.json`) and prioritized HTML/CSV audit reports (`localization_qa_report_<locale>.html` / `.csv`).
+
+See [TRIAGE_WALKTHROUGH.md](TRIAGE_WALKTHROUGH.md) for a step-by-step triage walkthrough.
 
 ---
 

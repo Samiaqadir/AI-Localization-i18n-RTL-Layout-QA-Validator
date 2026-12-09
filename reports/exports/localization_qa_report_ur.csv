@@ -1,0 +1,31 @@
+Defect ID,Severity,Category,Rule ID,Locale,Location,Triage Status,Current Value,Suggested Fix
+DEF-0005,Critical,Placeholder,R02,ur,ur.json -> auth.login.subtitle,Confirmed Bug,خوش آمدید، {username},خوش آمدید، {user_name}
+DEF-0010,Critical,Placeholder,R02,ur,ur.json -> checkout.discount,Confirmed Bug,رعایت لاگو ہوگئی,رعایت لاگو ہوگئی ({percent})
+DEF-0015,Critical,Placeholder,R02,ur,ur.json -> dashboard.header.greeting,Confirmed Bug,ہیلو {user_name}، آپ کے پاس {count انتباہات ہیں,ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں
+DEF-0018,Critical,Placeholder,R02,ur,ur.json -> profile.two_factor_enabled,Confirmed Bug,{email_addr} کے لیے دو مرحلہ تصدیق فعال ہے,{email} کے لیے دو مرحلہ تصدیق فعال ہے
+DEF-0001,High,Key Parity,R01,ur,ur.json -> auth.login.forgot_password,Confirmed Bug,(missing),پاس ورڈ بھول گئے؟
+DEF-0002,High,Key Parity,R01,ur,ur.json -> checkout.express_pay,Confirmed Bug,(missing),فوری چیک آؤٹ
+DEF-0003,High,Key Parity,R01,ur,ur.json -> profile.timezone_label,Confirmed Bug,(missing),ٹائم زون
+DEF-0004,High,Text Expansion,R05,ur,ur.json -> auth.login.submit_button,Needs Native Linguist Review,سائن ان کریں,"Draft concise, polite ur translation for ""auth.login.submit_button"" (interactive CTA button) matching baseline ""Sign in"" and preserving []."
+DEF-0006,High,Untranslated,R04,ur,ur.json -> auth.login.title,Confirmed Bug,Sign in to your account,اپنے اکاؤنٹ میں سائن ان کریں
+DEF-0007,High,Text Expansion,R05,ur,ur.json -> cart.items_count.one,Needs Native Linguist Review,ٹوکری میں {count} شے موجود ہے,"Draft concise, polite ur translation for ""cart.items_count.one"" (checkout & payment flow) matching baseline ""{count} item in cart"" and preserving ['{count}']."
+DEF-0009,High,Text Expansion,R05,ur,ur.json -> checkout.apply_coupon,Needs Native Linguist Review,لاگو کریں,"Draft concise, polite ur translation for ""checkout.apply_coupon"" (interactive CTA button) matching baseline ""Apply"" and preserving []."
+DEF-0011,High,Text Expansion,R05,ur,ur.json -> checkout.pay_now,Needs Native Linguist Review,ابھی ادائیگی کریں,"Draft concise, polite ur translation for ""checkout.pay_now"" (interactive CTA button) matching baseline ""Pay now"" and preserving []."
+DEF-0012,High,Untranslated,R04,ur,ur.json -> checkout.secure_badge,Confirmed Bug,TODO: translate SSL badge,256-بٹ SSL سے محفوظ
+DEF-0013,High,Untranslated,R04,ur,ur.json -> checkout.title,Confirmed Bug,Order Summary,آرڈر کا خلاصہ
+DEF-0014,High,Text Expansion,R05,ur,ur.json -> dashboard.header.export_button,Needs Native Linguist Review,برآمد کریں,"Draft concise, polite ur translation for ""dashboard.header.export_button"" (interactive CTA button) matching baseline ""Export"" and preserving []."
+DEF-0016,High,Untranslated,R04,ur,ur.json -> dashboard.sidebar.analytics,Intentional Brand Term (Ignore),Analytics,تجزیات
+DEF-0017,High,Text Expansion,R05,ur,ur.json -> profile.save_changes,Needs Native Linguist Review,محفوظ کریں,"Draft concise, polite ur translation for ""profile.save_changes"" (interactive CTA button) matching baseline ""Save"" and preserving []."
+DEF-0019,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > aside.sidebar,Confirmed Bug,.sidebar { border-right: 1px solid #e2e8f0; },.sidebar { border-inline-end: 1px solid #e2e8f0; }
+DEF-0020,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > aside.sidebar,Confirmed Bug,.sidebar { padding-left: 16px; },.sidebar { padding-inline-start: 16px; }
+DEF-0021,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > main.content-area,Confirmed Bug,.content-area { margin-left: 240px; },.content-area { margin-inline-start: 240px; }
+DEF-0022,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > main.content-area,Confirmed Bug,.content-area { padding-right: 24px; },.content-area { padding-inline-end: 24px; }
+DEF-0023,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > main.content-area,Confirmed Bug,.content-area { text-align: left; },.content-area { text-align: start; }
+DEF-0024,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card,Confirmed Bug,.metric-card { border-left: 4px solid #2563eb; },.metric-card { border-inline-start: 4px solid #2563eb; }
+DEF-0025,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card,Confirmed Bug,.metric-card { padding-left: 12px; },.metric-card { padding-inline-start: 12px; }
+DEF-0026,High,RTL Layout,R07,ar,"dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=""dashboard.header.export_button""]",Confirmed Bug,"style=""... padding-right: 14px; ...""","style=""... padding-inline-end: 14px; ..."""
+DEF-0027,High,RTL Layout,R07,ar,"dashboard.html -> div.dashboard-shell > main.content-area > header.main-header > button.export-btn[data-i18n=""dashboard.header.export_button""]",Confirmed Bug,"style=""... margin-left: 12px; ...""","style=""... margin-inline-start: 12px; ..."""
+DEF-0028,High,RTL Layout,R07,ar,dashboard.html -> div.dashboard-shell > main.content-area > section.metric-card,Confirmed Bug,"style=""... text-align: left; ...""","style=""... text-align: start; ..."""
+DEF-0008,Medium,Text Expansion,R05,ur,ur.json -> cart.items_count.other,Needs Native Linguist Review,ٹوکری میں {count} اشیاء موجود ہیں,"Draft concise, polite ur translation for ""cart.items_count.other"" (checkout & payment flow) matching baseline ""{count} items in cart"" and preserving ['{count}']."
+DEF-0029,Medium,RTL Layout,R08,ur,dashboard.html -> html,Confirmed Bug,"<html lang=""ar"" dir=""rtl"">","<html lang=""ur"" dir=""rtl"">"
+DEF-0030,Low,AI Semantic QA,R10,ur,ur.json -> dashboard.metrics.monthly_revenue,Needs Native Linguist Review,ماہانہ آمدنی: {currency}{amount},ماہانہ آمدنی: ⁦{currency}{amount}⁩

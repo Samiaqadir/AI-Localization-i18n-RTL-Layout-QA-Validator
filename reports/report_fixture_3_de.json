@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-08T10:10:27+00:00",
+  "generated_at": "2026-12-09T07:35:41+00:00",
   "baseline_locale": "en",
   "baseline_file": "fixtures/locales/en.json",
   "expansion_threshold": 0.4,

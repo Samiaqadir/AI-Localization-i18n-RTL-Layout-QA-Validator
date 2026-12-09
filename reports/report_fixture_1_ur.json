@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-08T10:10:25+00:00",
+  "generated_at": "2026-12-09T07:35:39+00:00",
   "baseline_locale": "en",
   "baseline_file": "fixtures/locales/en.json",
   "expansion_threshold": 0.4,
@@ -1635,7 +1635,15 @@
         "preserved_variables": [
           "{currency}",
           "{amount}"
-        ]
+        ],
+        "translation_patch": {
+          "before": "ماہانہ آمدنی: {currency}{amount}",
+          "after": "ماہانہ آمدنی: ⁦{currency}{amount}⁩",
+          "preserved_variables": [
+            "{currency}",
+            "{amount}"
+          ]
+        }
       },
       "suggested_fix": "Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{currency}{amount}\\u2069`) or `<bdi>` in \"dashboard.metrics.monthly_revenue\".",
       "repair_confidence": 0.84,

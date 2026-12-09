@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import tempfile
 import unittest
@@ -9,10 +11,20 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-import app as web_app
+import app as studio_app
 import main as cli
 from src.ai_repair import enforce_variable_preservation, run_ai_qa_and_repair
 from src.dom_analyzer import analyze_templates
+from src.exporter import (
+    CSV_HEADERS,
+    SEVERITY_ORDER,
+    TRIAGE_CONFIRMED,
+    TRIAGE_IGNORE,
+    TRIAGE_REVIEW,
+    apply_locale_patches,
+    generate_csv_report,
+    generate_html_report,
+)
 from src.locale_parser import analyze_placeholders, load_locale_file, validate_locales
 from src.schema import DefectLocation, ParityReport
 from src.simulator import run_simulations
@@ -243,38 +255,89 @@ class TestAIRepairGuardrailAndCLI(unittest.TestCase):
             self.assertEqual(exit_fail, 1)
 
 
-class TestWebDashboardServer(unittest.TestCase):
-    def test_web_routes_and_live_validation(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            out_file = Path(tmp) / "parity_report.json"
-            cfg = web_app.ValidatorAppConfig(
-                project_root=PROJECT_ROOT,
-                fixtures_dir=FIXTURES_DIR,
-                output_path=out_file,
-            )
+class TestExporterAndStreamlitStudio(unittest.TestCase):
+    def test_apply_locale_patches_respects_triage_and_preserves_nesting(self) -> None:
+        report = ParityReport.model_validate_json(
+            (PROJECT_ROOT / "reports" / "report_fixture_1_ur.json").read_text(encoding="utf-8")
+        )
+        ur_original = json.loads((FIXTURES_DIR / "locales" / "ur.json").read_text(encoding="utf-8"))
 
-            status, ctype, body = web_app.dispatch_request(cfg, "GET", "/")
-            self.assertEqual(status, 200)
-            self.assertIn("text/html", ctype)
-            self.assertIn("AI Localization (i18n) &amp; RTL Layout QA Validator", body.decode("utf-8"))
+        triage_map: dict[str, str] = {}
+        for d in report.defects:
+            if d.location.key_path == "dashboard.sidebar.analytics":
+                triage_map[d.id] = TRIAGE_IGNORE
+            elif d.location.key_path == "checkout.title":
+                triage_map[d.id] = TRIAGE_REVIEW
+            elif d.rule_id in {"R01", "R02", "R04"}:
+                triage_map[d.id] = TRIAGE_CONFIRMED
+            else:
+                triage_map[d.id] = TRIAGE_REVIEW
 
-            status, _, body = web_app.dispatch_request(cfg, "GET", "/api/report")
-            self.assertEqual(status, 200)
-            report = ParityReport.model_validate_json(body.decode("utf-8"))
-            self.assertGreater(report.summary.total_defects, 0)
+        patched = apply_locale_patches(ur_original, report.defects, triage_map)
 
-            req_body = json.dumps({"expansion_threshold": 0.80, "ai_mode": "fallback"}).encode("utf-8")
-            status, _, body = web_app.dispatch_request(cfg, "POST", "/api/run", req_body)
-            self.assertEqual(status, 200)
-            updated = ParityReport.model_validate_json(body.decode("utf-8"))
-            self.assertEqual(updated.expansion_threshold, 0.80)
+        # Confirmed fixes applied (missing key, broken placeholder, untranslated)
+        self.assertEqual(patched["auth"]["login"]["forgot_password"], "پاس ورڈ بھول گئے؟")
+        self.assertEqual(patched["auth"]["login"]["subtitle"], "خوش آمدید، {user_name}")
+        self.assertEqual(patched["dashboard"]["header"]["greeting"], "ہیلو {user_name}، آپ کے پاس {count} انتباہات ہیں")
+        self.assertEqual(patched["checkout"]["discount"], "رعایت لاگو ہوگئی ({percent})")
 
-            status, _, body = web_app.dispatch_request(cfg, "GET", "/api/template?name=checkout.html")
-            self.assertEqual(status, 200)
-            self.assertIn("checkout.pay_now", body.decode("utf-8"))
+        # Ignored brand term & linguist-review items remain untouched
+        self.assertEqual(patched["dashboard"]["sidebar"]["analytics"], "Analytics")
+        self.assertEqual(patched["checkout"]["title"], "Order Summary")
 
-            status, _, _ = web_app.dispatch_request(cfg, "GET", "/api/template?name=../en.json")
-            self.assertEqual(status, 400)
+        # Original dict untouched & output is valid JSON
+        self.assertNotIn("forgot_password", ur_original["auth"]["login"])
+        self.assertIsInstance(json.dumps(patched, ensure_ascii=False), str)
+
+    def test_apply_locale_patches_handles_arabic_plural_maps(self) -> None:
+        report = ParityReport.model_validate_json(
+            (PROJECT_ROOT / "reports" / "report_fixture_2_ar.json").read_text(encoding="utf-8")
+        )
+        import yaml
+
+        ar_original = yaml.safe_load((FIXTURES_DIR / "locales" / "ar.yaml").read_text(encoding="utf-8"))
+        triage_map = {d.id: TRIAGE_CONFIRMED for d in report.defects}
+        patched = apply_locale_patches(ar_original, report.defects, triage_map)
+        self.assertEqual(
+            set(patched["cart"]["items_count"].keys()),
+            {"zero", "one", "two", "few", "many", "other"},
+        )
+
+    def test_generate_csv_and_html_reports_are_severity_sorted(self) -> None:
+        report = ParityReport.model_validate_json(
+            (PROJECT_ROOT / "reports" / "report_fixture_1_ur.json").read_text(encoding="utf-8")
+        )
+        triage_map = {d.id: TRIAGE_CONFIRMED for d in report.defects}
+        first_r04 = next(d for d in report.defects if d.rule_id == "R04")
+        triage_map[first_r04.id] = TRIAGE_IGNORE
+
+        csv_text = generate_csv_report(report, triage_map)
+        reader = list(csv.DictReader(io.StringIO(csv_text)))
+        self.assertEqual(list(reader[0].keys()), CSV_HEADERS)
+        self.assertEqual(len(reader), len(report.defects))
+
+        ranks = [SEVERITY_ORDER[row["Severity"].lower()] for row in reader]
+        self.assertEqual(ranks, sorted(ranks))
+        self.assertTrue(any(row["Triage Status"] == TRIAGE_IGNORE for row in reader))
+
+        html_text = generate_html_report(report, triage_map)
+        self.assertIn("<!DOCTYPE html>", html_text)
+        self.assertIn("QA Score", html_text)
+        self.assertIn("Intentional Brand Term (Ignore)", html_text)
+        self.assertIn(first_r04.id, html_text)
+
+    def test_studio_template_preview_helper(self) -> None:
+        raw_html = (FIXTURES_DIR / "templates" / "dashboard.html").read_text(encoding="utf-8")
+        ur_parsed = load_locale_file(FIXTURES_DIR / "locales" / "ur.json", root_dir=PROJECT_ROOT)
+        preview = studio_app.prepare_template_preview_html(
+            raw_html,
+            preview_dir="rtl",
+            locale_code="ur",
+            parsed_entries=ur_parsed.entries,
+        )
+        self.assertIn('dir="rtl"', preview)
+        self.assertIn('lang="ur"', preview)
+        self.assertIn("جائزہ", preview)
 
 
 if __name__ == "__main__":

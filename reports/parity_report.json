@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-08T10:10:28+00:00",
+  "generated_at": "2026-12-09T07:35:42+00:00",
   "baseline_locale": "en",
   "baseline_file": "fixtures/locales/en.json",
   "expansion_threshold": 0.4,
@@ -1388,6 +1388,20 @@
           "preserved_all": true,
           "auto_repaired": false,
           "branches_checked": 6
+        },
+        "translation_patch": {
+          "before": "{\"one\": \"عنصر واحد في السلة ({count})\", \"few\": \"{count} عناصر في السلة\"}",
+          "after": {
+            "zero": "السلة فارغة ({count} عنصر)",
+            "one": "عنصر واحد في السلة ({count})",
+            "two": "عنصران في السلة ({count})",
+            "few": "{count} عناصر في السلة",
+            "many": "{count} عنصرًا في السلة",
+            "other": "{count} عنصر في السلة"
+          },
+          "preserved_variables": [
+            "{count}"
+          ]
         }
       },
       "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'cart.items_count': {\"zero\": \"السلة فارغة ({count} عنصر)\", \"one\": \"عنصر واحد في السلة ({count})\", \"two\": \"عنصران في السلة ({count})\", \"few\": \"{count} عناصر في السلة\", \"many\": \"{count} عنصرًا في السلة\", \"other\": \"{count} عنصر في السلة\"}",
@@ -1479,6 +1493,20 @@
           "preserved_all": true,
           "auto_repaired": false,
           "branches_checked": 6
+        },
+        "translation_patch": {
+          "before": "{\"one\": \"{count} مستخدم نشط\", \"other\": \"{count} مستخدمًا نشطًا\"}",
+          "after": {
+            "zero": "لا يوجد مستخدمون نشطون ({count})",
+            "one": "مستخدم نشط واحد ({count})",
+            "two": "مستخدمان نشطان ({count})",
+            "few": "{count} مستخدمين نشطين",
+            "many": "{count} مستخدمًا نشطًا",
+            "other": "{count} مستخدم نشط"
+          },
+          "preserved_variables": [
+            "{count}"
+          ]
         }
       },
       "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'dashboard.metrics.active_users': {\"zero\": \"لا يوجد مستخدمون نشطون ({count})\", \"one\": \"مستخدم نشط واحد ({count})\", \"two\": \"مستخدمان نشطان ({count})\", \"few\": \"{count} مستخدمين نشطين\", \"many\": \"{count} مستخدمًا نشطًا\", \"other\": \"{count} مستخدم نشط\"}",
@@ -1570,6 +1598,20 @@
           "preserved_all": true,
           "auto_repaired": false,
           "branches_checked": 6
+        },
+        "translation_patch": {
+          "before": "{\"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءين ({count})\", \"other\": \"لديك {count} إشعارًا غير مقروء\"}",
+          "after": {
+            "zero": "لا توجد إشعارات غير مقروءة ({count})",
+            "one": "لديك إشعار واحد غير مقروء ({count})",
+            "two": "لديك إشعاران غير مقروءان ({count})",
+            "few": "لديك {count} إشعارات غير مقروءة",
+            "many": "لديك {count} إشعارًا غير مقروء",
+            "other": "لديك {count} إشعار غير مقروء"
+          },
+          "preserved_variables": [
+            "{count}"
+          ]
         }
       },
       "suggested_fix": "Provide all 6 Arabic CLDR plural forms for 'profile.unread_notifications': {\"zero\": \"لا توجد إشعارات غير مقروءة ({count})\", \"one\": \"لديك إشعار واحد غير مقروء ({count})\", \"two\": \"لديك إشعاران غير مقروءان ({count})\", \"few\": \"لديك {count} إشعارات غير مقروءة\", \"many\": \"لديك {count} إشعارًا غير مقروء\", \"other\": \"لديك {count} إشعار غير مقروء\"}",
@@ -3924,7 +3966,15 @@
         "preserved_variables": [
           "{currency}",
           "{amount}"
-        ]
+        ],
+        "translation_patch": {
+          "before": "الإيرادات الشهرية: {currency}{amount}",
+          "after": "الإيرادات الشهرية: ⁦{currency}{amount}⁩",
+          "preserved_variables": [
+            "{currency}",
+            "{amount}"
+          ]
+        }
       },
       "suggested_fix": "Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{currency}{amount}\\u2069`) or `<bdi>` in \"dashboard.metrics.monthly_revenue\".",
       "repair_confidence": 0.84,
@@ -3953,7 +4003,15 @@
         "preserved_variables": [
           "{currency}",
           "{amount}"
-        ]
+        ],
+        "translation_patch": {
+          "before": "ماہانہ آمدنی: {currency}{amount}",
+          "after": "ماہانہ آمدنی: ⁦{currency}{amount}⁩",
+          "preserved_variables": [
+            "{currency}",
+            "{amount}"
+          ]
+        }
       },
       "suggested_fix": "Isolate currency/amount run using Unicode LRI/PDI markers (`\\u2066{currency}{amount}\\u2069`) or `<bdi>` in \"dashboard.metrics.monthly_revenue\".",
       "repair_confidence": 0.84,
