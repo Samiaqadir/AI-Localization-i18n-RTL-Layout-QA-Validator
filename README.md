@@ -32,13 +32,18 @@ i18n-rtl-validator/
 │   ├── report_fixture_1_ur.json # Fixture 1: Urdu (ur.json) + RTL Dashboard
 │   ├── report_fixture_2_ar.json # Fixture 2: Arabic (ar.yaml) + RTL Profile
 │   ├── report_fixture_3_de.json # Fixture 3: German (de.json) + Checkout +35% Expansion
-│   ├── audit_execution.log      # Verbose audit execution log across the 3 fixtures
-│   ├── patches_summary.md       # Extracted RTL CSS & variable-preserved translation patches
-│   └── exports/                 # Sample Phase 3 exports (patched JSON, HTML, CSV)
+│   ├── audit_execution.log        # Verbose audit execution log across the 3 fixtures
+│   ├── patches_summary.md         # Extracted RTL CSS & variable-preserved translation patches
+│   ├── regression_matrix.md       # 12-case Phase 4 regression results matrix
+│   ├── security_injection_proof.md# Prompt-injection sanitization & neutralization proof
+│   ├── security_injection_proof.json# Structured JSON security verification output
+│   └── exports/                   # Sample Phase 3 exports (patched JSON, HTML, CSV)
 ├── tests/
-│   └── test_validator.py    # Unit & integration test suite
+│   ├── test_validator.py          # Unit & integration test suite
+│   └── test_regression.py         # 12-case regression & prompt-injection test suite
 ├── RULES.md                 # Full 10-rule QA specification (R01-R10)
 ├── TRIAGE_WALKTHROUGH.md    # End-to-end Audit -> Inspect -> Triage -> Export guide
+├── KNOWN_ISSUES.md          # Unsupported runtime JS/CSS-in-JS limitations & roadmap
 ├── requirements.txt         # Runtime dependencies
 ├── README.md                # Setup, architecture, and CLI instructions
 ├── app.py                   # Interactive Streamlit i18n QA Studio UI
@@ -163,9 +168,18 @@ See [TRIAGE_WALKTHROUGH.md](TRIAGE_WALKTHROUGH.md) for a step-by-step triage wal
 
 ---
 
+## Hardening, Security & Regression Evidence
+
+- **12-Case Regression Suite**: [tests/test_regression.py](tests/test_regression.py) — Covers Fixtures 1–4, 5+ level nested JSON, ICU MessageFormat plurals, malformed YAML/HTML, empty locale files (`{}` / 0-byte), 100%-compliant RTL HTML (`0` false-positive Critical defects), prompt injection neutralization, and JSON/YAML export round-trips.
+- **Regression Matrix**: [reports/regression_matrix.md](reports/regression_matrix.md)
+- **Prompt Injection Defense & Proof**: [reports/security_injection_proof.md](reports/security_injection_proof.md) ([JSON](reports/security_injection_proof.json)) — Verifies input sanitization (`sanitize_untrusted_input`), XML data-fencing (`build_isolated_prompt`), and post-generation output rejection (`validate_llm_output`) in [src/ai_repair.py](src/ai_repair.py).
+- **Known Limitations**: [KNOWN_ISSUES.md](KNOWN_ISSUES.md) — Documents runtime JS i18n libraries, dynamically hydrated SPAs, CSS-in-JS, and recommended workarounds.
+
+---
+
 ## Running Tests
 
-Execute the unit and integration test suite from `i18n-rtl-validator/`:
+Execute the full unit and regression test suite from `i18n-rtl-validator/`:
 
 ```bash
 python -m unittest discover -s tests -v
