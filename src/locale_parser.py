@@ -53,8 +53,10 @@ _SINGLE_BRACE_RE = re.compile(r"\{([A-Za-z0-9_.-]+)(?:[:!][^{}]*)?\}")
 _PRINTF_RE = re.compile(
     r"%(?:\(([A-Za-z0-9_]+)\))?(?:[0-9]+\$)?[#0\-+]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[hlL]?[diouxXeEfFgGcrsa]"
 )
-_ICU_PLURAL_HEADER_RE = re.compile(r"\{([A-Za-z0-9_.-]+)\s*,\s*(?:plural|selectordinal)\s*,")
-_ICU_CATEGORY_RE = re.compile(r"\b(zero|one|two|few|many|other)\s*\{")
+_ICU_PLURAL_HEADER_RE = re.compile(
+    r"\{([A-Za-z0-9_.-]+)\s*,\s*(?:plural|selectordinal|select)\s*,"
+)
+_ICU_CATEGORY_RE = re.compile(r"(?:^|[\s,}])(=0|=1|=2|zero|one|two|few|many|other)\s*\{")
 _TODO_STUB_RE = re.compile(r"^\s*(?:TODO|FIXME|TBD|\[UNTRANSLATED\]|WIP)\b", re.IGNORECASE)
 _VERSION_OR_NUMERIC_RE = re.compile(r"^(?:v?\d+(?:\.\d+)*|\d+(?:[.,]\d+)?%?|https?://\S+|\S+@\S+\.\S+)$")
 
@@ -82,6 +84,9 @@ class ParsedLocale:
     direction: Literal["ltr", "rtl"]
     raw_lines: list[str]
     entries: dict[str, LocaleEntry]
+    parse_error: Optional[str] = None
+    parse_error_line: Optional[int] = None
+    is_empty_file: bool = False
 
     def get_text(self, key_path: str) -> Optional[str]:
         """Return representative text for a key path (scalar value or 'other'/'one' plural branch)."""
@@ -111,6 +116,8 @@ def get_required_plural_categories(locale_code: str) -> tuple[str, ...]:
 
 def _locate_key_line(raw_lines: list[str], key_path: str) -> Optional[int]:
     """Best-effort 1-based line lookup walking nested segments top-down."""
+    if not raw_lines:
+        return None
     segments = key_path.split(".")
     search_start = 0
     found_line: Optional[int] = None
@@ -131,79 +138,169 @@ def _locate_key_line(raw_lines: list[str], key_path: str) -> Optional[int]:
     return found_line
 
 
+def flatten_locale_dict(
+    data: dict[str, Any],
+    raw_lines: Optional[list[str]] = None,
+) -> dict[str, LocaleEntry]:
+    """Flatten nested locale mapping (arbitrary depth) while preserving CLDR plural groups."""
+    lines = raw_lines or []
+    entries: dict[str, LocaleEntry] = {}
+
+    def _walk(node: Any, prefix: str) -> None:
+        if isinstance(node, dict):
+            for key, val in node.items():
+                key_str = str(key)
+                full_key = f"{prefix}.{key_str}" if prefix else key_str
+
+                if isinstance(val, dict):
+                    child_keys = {str(k) for k in val.keys()}
+                    if child_keys and child_keys.issubset(CLDR_PLURAL_SET) and all(
+                        isinstance(v, (str, int, float)) or v is None for v in val.values()
+                    ):
+                        forms = {
+                            str(k): ("" if v is None else str(v))
+                            for k, v in val.items()
+                        }
+                        entries[full_key] = LocaleEntry(
+                            key_path=full_key,
+                            kind="plural_group",
+                            plural_forms=forms,
+                            line=_locate_key_line(lines, full_key),
+                        )
+                    else:
+                        _walk(val, full_key)
+                elif isinstance(val, list):
+                    for idx, item in enumerate(val):
+                        _walk(item, f"{full_key}.{idx}")
+                elif val is None:
+                    entries[full_key] = LocaleEntry(
+                        key_path=full_key,
+                        kind="empty",
+                        value="",
+                        line=_locate_key_line(lines, full_key),
+                    )
+                else:
+                    text_val = str(val)
+                    if not text_val.strip():
+                        kind: Literal["scalar", "plural_group", "icu_plural", "empty"] = "empty"
+                    elif _ICU_PLURAL_HEADER_RE.search(text_val):
+                        kind = "icu_plural"
+                    else:
+                        kind = "scalar"
+                    entries[full_key] = LocaleEntry(
+                        key_path=full_key,
+                        kind=kind,
+                        value=text_val,
+                        line=_locate_key_line(lines, full_key),
+                    )
+        elif isinstance(node, list):
+            for idx, item in enumerate(node):
+                _walk(item, f"{prefix}.{idx}" if prefix else str(idx))
+        elif prefix:
+            text_val = "" if node is None else str(node)
+            entries[prefix] = LocaleEntry(
+                key_path=prefix,
+                kind="empty" if not text_val.strip() else "scalar",
+                value=text_val,
+                line=_locate_key_line(lines, prefix),
+            )
+
+    _walk(data, "")
+    return entries
+
+
 def load_locale_file(file_path: Path, root_dir: Optional[Path] = None) -> ParsedLocale:
-    """Load and flatten a JSON or YAML locale resource file."""
+    """Load and flatten a JSON or YAML locale resource file gracefully without crashing."""
     suffix = file_path.suffix.lower()
     if suffix == ".json":
         file_format: Literal["json", "yaml"] = "json"
-        raw_text = file_path.read_text(encoding="utf-8")
-        data = json.loads(raw_text)
     elif suffix in {".yaml", ".yml"}:
         file_format = "yaml"
-        raw_text = file_path.read_text(encoding="utf-8")
-        data = yaml.safe_load(raw_text)
     else:
         raise ValueError(f"Unsupported locale file extension: {file_path}")
 
-    if not isinstance(data, dict):
-        raise ValueError(f"Locale root must be an object/mapping: {file_path}")
-
     locale_code = file_path.stem
-    raw_lines = raw_text.splitlines()
-    entries: dict[str, LocaleEntry] = {}
-
-    def _walk(node: dict[str, Any], prefix: str) -> None:
-        for key, val in node.items():
-            key_str = str(key)
-            full_key = f"{prefix}.{key_str}" if prefix else key_str
-
-            if isinstance(val, dict):
-                child_keys = {str(k) for k in val.keys()}
-                if child_keys and child_keys.issubset(CLDR_PLURAL_SET) and all(
-                    isinstance(v, (str, int, float)) or v is None for v in val.values()
-                ):
-                    forms = {
-                        str(k): ("" if v is None else str(v))
-                        for k, v in val.items()
-                    }
-                    entries[full_key] = LocaleEntry(
-                        key_path=full_key,
-                        kind="plural_group",
-                        plural_forms=forms,
-                        line=_locate_key_line(raw_lines, full_key),
-                    )
-                else:
-                    _walk(val, full_key)
-            elif val is None:
-                entries[full_key] = LocaleEntry(
-                    key_path=full_key,
-                    kind="empty",
-                    value="",
-                    line=_locate_key_line(raw_lines, full_key),
-                )
-            else:
-                text_val = str(val)
-                if not text_val.strip():
-                    kind: Literal["scalar", "plural_group", "icu_plural", "empty"] = "empty"
-                elif _ICU_PLURAL_HEADER_RE.search(text_val):
-                    kind = "icu_plural"
-                else:
-                    kind = "scalar"
-                entries[full_key] = LocaleEntry(
-                    key_path=full_key,
-                    kind=kind,
-                    value=text_val,
-                    line=_locate_key_line(raw_lines, full_key),
-                )
-
-    _walk(data, "")
-
     display_path = (
         file_path.relative_to(root_dir).as_posix()
         if root_dir and file_path.is_relative_to(root_dir)
         else file_path.as_posix()
     )
 
+    raw_text = file_path.read_text(encoding="utf-8-sig")
+    raw_lines = raw_text.splitlines()
+
+    if not raw_text.strip():
+        return ParsedLocale(
+            locale=locale_code,
+            base_lang=normalize_base_lang(locale_code),
+            file_path=file_path,
+            display_path=display_path,
+            file_format=file_format,
+            direction=infer_direction(locale_code),
+            raw_lines=raw_lines,
+            entries={},
+            is_empty_file=True,
+        )
+
+    parse_error: Optional[str] = None
+    parse_error_line: Optional[int] = None
+    data: Any = None
+
+    try:
+        if file_format == "json":
+            data = json.loads(raw_text)
+        else:
+            data = yaml.safe_load(raw_text)
+    except json.JSONDecodeError as exc:
+        parse_error = f"JSONDecodeError: {exc.msg} (line {exc.lineno}, col {exc.colno})"
+        parse_error_line = exc.lineno
+    except yaml.YAMLError as exc:
+        mark = getattr(exc, "problem_mark", None)
+        parse_error_line = (mark.line + 1) if mark is not None else 1
+        parse_error = f"YAMLError: {exc}"
+
+    if parse_error:
+        return ParsedLocale(
+            locale=locale_code,
+            base_lang=normalize_base_lang(locale_code),
+            file_path=file_path,
+            display_path=display_path,
+            file_format=file_format,
+            direction=infer_direction(locale_code),
+            raw_lines=raw_lines,
+            entries={},
+            parse_error=parse_error,
+            parse_error_line=parse_error_line,
+        )
+
+    if data is None:
+        return ParsedLocale(
+            locale=locale_code,
+            base_lang=normalize_base_lang(locale_code),
+            file_path=file_path,
+            display_path=display_path,
+            file_format=file_format,
+            direction=infer_direction(locale_code),
+            raw_lines=raw_lines,
+            entries={},
+            is_empty_file=True,
+        )
+
+    if not isinstance(data, dict):
+        return ParsedLocale(
+            locale=locale_code,
+            base_lang=normalize_base_lang(locale_code),
+            file_path=file_path,
+            display_path=display_path,
+            file_format=file_format,
+            direction=infer_direction(locale_code),
+            raw_lines=raw_lines,
+            entries={},
+            parse_error=f"Invalid locale root type '{type(data).__name__}'; expected object/mapping.",
+            parse_error_line=1,
+        )
+
+    entries = flatten_locale_dict(data, raw_lines=raw_lines)
     return ParsedLocale(
         locale=locale_code,
         base_lang=normalize_base_lang(locale_code),
@@ -213,20 +310,51 @@ def load_locale_file(file_path: Path, root_dir: Optional[Path] = None) -> Parsed
         direction=infer_direction(locale_code),
         raw_lines=raw_lines,
         entries=entries,
+        is_empty_file=(len(entries) == 0),
     )
+
+
+def _extract_icu_branch_bodies(text: str) -> list[str]:
+    """Extract inner branch bodies from an ICU plural/select expression."""
+    bodies: list[str] = []
+    for header in _ICU_PLURAL_HEADER_RE.finditer(text):
+        pos = header.end()
+        n = len(text)
+        # Scan until matching outer '}' of the ICU block
+        while pos < n:
+            while pos < n and text[pos] in " \t\r\n,":
+                pos += 1
+            if pos >= n or text[pos] == "}":
+                break
+            # Read branch selector like 'one', 'other', '=0'
+            open_b = text.find("{", pos)
+            if open_b == -1:
+                break
+            depth = 1
+            j = open_b + 1
+            while j < n and depth > 0:
+                if text[j] == "{":
+                    depth += 1
+                elif text[j] == "}":
+                    depth -= 1
+                j += 1
+            if depth == 0:
+                bodies.append(text[open_b + 1 : j - 1])
+            pos = j
+    return bodies
 
 
 def analyze_placeholders(text: str) -> tuple[list[str], list[str]]:
     """Extract canonical placeholders and detect malformed/unbalanced delimiters.
 
-    Returns:
-        (canonical_tokens, syntax_errors)
+    Supports single-brace `{var}`, double-brace `{{var}}`, `$var`/`${var}`,
+    printf (`%s`, `%d`, `%(name)s`), and ICU MessageFormat plurals (`{count, plural, ...}`).
     """
     errors: list[str] = []
     tokens: list[str] = []
+    is_icu = bool(_ICU_PLURAL_HEADER_RE.search(text))
 
-    if _ICU_PLURAL_HEADER_RE.search(text):
-        # Extract leading ICU variable names and nested single-brace variables
+    if is_icu:
         icu_vars = _ICU_PLURAL_HEADER_RE.findall(text)
         tokens.extend(f"{{{v}}}" for v in icu_vars)
 
@@ -266,14 +394,17 @@ def analyze_placeholders(text: str) -> tuple[list[str], list[str]]:
         tokens.append(f"${{{match.group(1)}}}")
     masked = _DOLLAR_BRACE_RE.sub(" ", masked)
 
-    if not _ICU_PLURAL_HEADER_RE.search(text):
+    if is_icu:
+        for branch in _extract_icu_branch_bodies(masked):
+            for match in _SINGLE_BRACE_RE.finditer(branch):
+                tokens.append(f"{{{match.group(1)}}}")
+    else:
         for match in _SINGLE_BRACE_RE.finditer(masked):
             tokens.append(f"{{{match.group(1)}}}")
 
     for match in _PRINTF_RE.finditer(text):
         tokens.append(match.group(0))
 
-    # Deduplicate while preserving deterministic order
     seen: set[str] = set()
     ordered_tokens: list[str] = []
     for tok in tokens:
@@ -290,7 +421,6 @@ def _is_non_translatable(text: str) -> bool:
         return True
     if _VERSION_OR_NUMERIC_RE.match(stripped):
         return True
-    # Strip placeholders and punctuation; if no alphabetic letters remain, skip R04
     without_vars = _DOUBLE_BRACE_RE.sub("", stripped)
     without_vars = _DOLLAR_BRACE_RE.sub("", without_vars)
     without_vars = _SINGLE_BRACE_RE.sub("", without_vars)
@@ -299,7 +429,10 @@ def _is_non_translatable(text: str) -> bool:
 
 
 def _strip_placeholders_for_script_check(text: str) -> str:
-    """Remove placeholders and URLs before testing target script characters."""
+    """Remove placeholders, ICU syntax headers, and URLs before testing target script characters."""
+    if _ICU_PLURAL_HEADER_RE.search(text):
+        bodies = _extract_icu_branch_bodies(text)
+        text = " ".join(bodies) if bodies else text
     cleaned = _DOUBLE_BRACE_RE.sub(" ", text)
     cleaned = _DOLLAR_BRACE_RE.sub(" ", cleaned)
     cleaned = _SINGLE_BRACE_RE.sub(" ", cleaned)
@@ -326,15 +459,74 @@ def validate_locales(
         next_id += 1
         defects.append(make_defect(defect_id=defect_id, **kwargs))
 
+    if baseline.parse_error:
+        add_defect(
+            rule_id="R01",
+            severity=Severity.CRITICAL,
+            message=f"Malformed baseline file '{baseline.display_path}': {baseline.parse_error}",
+            location=DefectLocation(
+                file=baseline.display_path,
+                locale=baseline.locale,
+                key_path="__parse_error__",
+                line=baseline.parse_error_line or 1,
+            ),
+            metrics={"issue": "parse_error", "error": baseline.parse_error},
+        )
+        return defects, summaries, next_id
+
     baseline_keys = set(baseline.entries.keys())
     total_baseline = len(baseline_keys)
 
     for target in targets:
+        locale_defect_start = len(defects)
+
+        if target.parse_error:
+            add_defect(
+                rule_id="R01",
+                severity=Severity.CRITICAL,
+                message=f"Malformed locale file '{target.display_path}': {target.parse_error}",
+                location=DefectLocation(
+                    file=target.display_path,
+                    locale=target.locale,
+                    key_path="__parse_error__",
+                    line=target.parse_error_line or 1,
+                ),
+                metrics={"issue": "parse_error", "error": target.parse_error},
+            )
+            summaries.append(
+                LocaleSummary(
+                    locale=target.locale,
+                    file=target.display_path,
+                    format=target.file_format,
+                    direction=target.direction,
+                    total_baseline_keys=total_baseline,
+                    present_keys=0,
+                    missing_keys=total_baseline,
+                    key_parity_pct=0.0,
+                    defect_count=1,
+                    defects_by_rule={"R01": 1},
+                )
+            )
+            continue
+
+        if target.is_empty_file and total_baseline > 0:
+            add_defect(
+                rule_id="R01",
+                severity=Severity.HIGH,
+                message=f"Locale file '{target.display_path}' is empty (0 keys vs {total_baseline} baseline keys).",
+                location=DefectLocation(
+                    file=target.display_path,
+                    locale=target.locale,
+                    key_path="__root__",
+                    line=1,
+                ),
+                metrics={"issue": "empty_locale_file", "total_baseline_keys": total_baseline},
+            )
+
         target_keys = set(target.entries.keys())
         missing_keys = sorted(baseline_keys - target_keys)
         orphan_keys = sorted(target_keys - baseline_keys)
         present_count = len(baseline_keys & target_keys)
-        locale_defect_start = len(defects)
 
         # R01: Missing keys
         for key in missing_keys:
@@ -387,7 +579,6 @@ def validate_locales(
                 line=tgt_entry.line,
             )
 
-            # R01: Empty value check
             if tgt_entry.kind == "empty" and base_entry.kind != "empty":
                 add_defect(
                     rule_id="R01",
@@ -400,7 +591,6 @@ def validate_locales(
                 )
                 continue
 
-            # R03: Pluralization checks
             if base_entry.kind == "plural_group":
                 if tgt_entry.kind != "plural_group":
                     add_defect(
@@ -441,7 +631,6 @@ def validate_locales(
                         },
                     )
 
-                # R02 + R04 + R05 per present plural branch
                 ref_base_form = (
                     base_entry.plural_forms.get("other")
                     or base_entry.plural_forms.get("one")
@@ -472,7 +661,16 @@ def validate_locales(
                 tgt_text = tgt_entry.value or ""
                 required_cats = get_required_plural_categories(target.locale)
                 found_icu_cats = set(_ICU_CATEGORY_RE.findall(tgt_text))
-                missing_icu = [c for c in required_cats if c not in found_icu_cats]
+                # Map exact numeric ICU selectors (=0, =1, =2) to CLDR equivalents if provided
+                effective_cats = set(found_icu_cats)
+                if "=0" in found_icu_cats:
+                    effective_cats.add("zero")
+                if "=1" in found_icu_cats:
+                    effective_cats.add("one")
+                if "=2" in found_icu_cats:
+                    effective_cats.add("two")
+
+                missing_icu = [c for c in required_cats if c not in effective_cats]
                 if missing_icu:
                     add_defect(
                         rule_id="R03",
@@ -537,7 +735,6 @@ def _check_scalar_rules(
     add_defect: Any,
 ) -> None:
     """Apply R02 (placeholders), R04 (untranslated/script), and R05 (>40% expansion)."""
-    # R02: Placeholders & malformed syntax
     target_tokens, syntax_errors = analyze_placeholders(target_text)
     base_set = set(base_tokens)
     target_set = set(target_tokens)
@@ -568,7 +765,6 @@ def _check_scalar_rules(
             },
         )
 
-    # R04: Untranslated content / TODO / wrong script
     untranslated_flagged = False
     if not _is_non_translatable(base_text):
         if _TODO_STUB_RE.search(target_text):
@@ -611,7 +807,6 @@ def _check_scalar_rules(
                     metrics={"issue": "unexpected_script", "expected_lang": target.base_lang},
                 )
 
-    # R05: >40% string expansion overflow
     base_len = len(base_text.strip())
     tgt_len = len(target_text.strip())
     if not untranslated_flagged and base_len >= 2 and tgt_len > 0:

@@ -339,6 +339,15 @@ class TestExporterAndStreamlitStudio(unittest.TestCase):
         self.assertIn('lang="ur"', preview)
         self.assertIn("جائزہ", preview)
 
+    def test_load_raw_mapping_handles_empty_and_malformed_safely(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_json = Path(tmp) / "bad.json"
+            bad_json.write_text("{broken", encoding="utf-8")
+            empty_yaml = Path(tmp) / "empty.yaml"
+            empty_yaml.write_text("", encoding="utf-8")
+            self.assertEqual(studio_app._load_raw_mapping(bad_json), {})
+            self.assertEqual(studio_app._load_raw_mapping(empty_yaml), {})
+
 
 if __name__ == "__main__":
     unittest.main()

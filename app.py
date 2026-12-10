@@ -23,6 +23,7 @@ from src.exporter import (
     generate_csv_report,
     generate_html_report,
     sort_defects_by_severity,
+    validate_exported_patch,
 )
 from src.locale_parser import load_locale_file
 from src.schema import Defect, ParityReport
@@ -84,9 +85,10 @@ def prepare_template_preview_html(
             if val:
                 display_val = str(val)
                 if simulate_expansion and locale_code == "de":
-                    # Visually highlight simulated stress text length
                     tag["title"] = f"Actual DE ({len(display_val)} chars)"
-                tag.string = display_val
+                # Only replace leaf text so nested <bdi>/<span> elements stay intact
+                if not tag.find_all(True):
+                    tag.string = display_val
 
     # Inject subtle preview banner style so container boundaries are easy to inspect visually
     head = soup.find("head")
@@ -102,14 +104,15 @@ def prepare_template_preview_html(
 
 
 def _load_raw_mapping(path: Path) -> dict[str, Any]:
-    raw_text = path.read_text(encoding="utf-8")
-    if path.suffix.lower() == ".json":
-        data = json.loads(raw_text)
-    else:
-        data = yaml.safe_load(raw_text)
-    if not isinstance(data, dict):
-        raise ValueError(f"Expected mapping root in {path.name}")
-    return data
+    """Safely load a JSON/YAML mapping for patching, returning {} on empty or malformed files."""
+    raw_text = path.read_text(encoding="utf-8-sig")
+    if not raw_text.strip():
+        return {}
+    try:
+        data = json.loads(raw_text) if path.suffix.lower() == ".json" else yaml.safe_load(raw_text)
+    except (json.JSONDecodeError, yaml.YAMLError):
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def _execute_audit(
@@ -124,7 +127,7 @@ def _execute_audit(
     expansion_threshold: float,
     ai_mode: str,
     target_locale_code: str,
-) -> tuple[ParityReport, dict[str, Any], dict[str, Any], str]:
+) -> tuple[ParityReport, dict[str, Any], dict[str, Any], dict[str, Any], str]:
     """Run the full 10-rule validator + simulation pipeline inside an isolated workspace."""
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
@@ -157,9 +160,10 @@ def _execute_audit(
         )
 
         target_data = _load_raw_mapping(tgt_path)
+        parsed_base = load_locale_file(base_path, root_dir=tmp_dir)
         parsed_target = load_locale_file(tgt_path, root_dir=tmp_dir)
-        raw_html = html_path.read_text(encoding="utf-8")
-        return report, target_data, parsed_target.entries, raw_html
+        raw_html = html_path.read_text(encoding="utf-8-sig")
+        return report, target_data, parsed_base.entries, parsed_target.entries, raw_html
 
 
 def _sync_triage_state(defects: list[Defect]) -> dict[str, str]:
@@ -288,7 +292,7 @@ def run_studio_app() -> None:
     )
 
     if run_clicked or st.session_state.get("dataset_sig") != dataset_sig:
-        report, target_data, parsed_entries, raw_html = _execute_audit(
+        report, target_data, baseline_entries, parsed_entries, raw_html = _execute_audit(
             baseline_bytes=baseline_bytes,
             baseline_name=baseline_name,
             target_bytes=target_bytes,
@@ -303,6 +307,7 @@ def run_studio_app() -> None:
         st.session_state["dataset_sig"] = dataset_sig
         st.session_state["report"] = report
         st.session_state["target_data"] = target_data
+        st.session_state["baseline_entries"] = baseline_entries
         st.session_state["parsed_entries"] = parsed_entries
         st.session_state["raw_html"] = raw_html
         # Reset triage state when switching datasets
@@ -312,6 +317,7 @@ def run_studio_app() -> None:
 
     report: ParityReport = st.session_state["report"]
     target_data: dict[str, Any] = st.session_state["target_data"]
+    baseline_entries: dict[str, Any] = st.session_state.get("baseline_entries", {})
     parsed_entries: dict[str, Any] = st.session_state["parsed_entries"]
     raw_html: str = st.session_state["raw_html"]
 
@@ -414,6 +420,21 @@ def run_studio_app() -> None:
     active_triage = _sync_triage_state(report.defects)
     patched_locale_dict = apply_locale_patches(target_data, report.defects, active_triage)
     patched_json_str = json.dumps(patched_locale_dict, ensure_ascii=False, indent=2) + "\n"
+    export_check = validate_exported_patch(
+        patched_json_str,
+        file_format="json",
+        baseline_entries=baseline_entries,
+    )
+    if export_check.valid:
+        st.caption(
+            f"✅ Export round-trip verified: valid JSON syntax, 100% placeholder parity across "
+            f"{export_check.keys_checked} keys."
+        )
+    else:
+        st.warning(
+            f"⚠️ Export validation noticed {len(export_check.mismatched_keys)} placeholder mismatch(es) "
+            f"from un-confirmed/skipped defects: {export_check.mismatched_keys[:3]}"
+        )
     html_report_str = generate_html_report(report, active_triage)
     csv_report_str = generate_csv_report(report, active_triage)
 

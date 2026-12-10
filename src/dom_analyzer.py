@@ -282,6 +282,118 @@ def _has_rtl_ancestor(tag: Tag) -> bool:
     return False
 
 
+def _has_bdi_ancestor(tag: Tag) -> bool:
+    """Return True if tag itself or an ancestor isolates bidi text (<bdi>, <code>, <pre>)."""
+    cur: Optional[Tag] = tag
+    while cur is not None and isinstance(cur, Tag):
+        if cur.name in {"bdi", "code", "pre"}:
+            return True
+        cur = cur.parent if isinstance(cur.parent, Tag) else None
+    return False
+
+
+_STRUCTURAL_TAG_NAMES = frozenset(
+    {
+        "html",
+        "head",
+        "body",
+        "div",
+        "main",
+        "section",
+        "header",
+        "footer",
+        "nav",
+        "aside",
+        "form",
+        "button",
+        "p",
+        "ul",
+        "ol",
+        "table",
+    }
+)
+
+
+def _detect_malformed_html_structure(html_text: str) -> list[dict[str, Any]]:
+    """Detect unclosed <style>/<script>, truncated '<tag' openers, and unbalanced container tags."""
+    issues: list[dict[str, Any]] = []
+    # Strip comments first so comment text isn't misread as tags
+    no_comments = re.sub(r"<!--.*?-->", "", html_text, flags=re.DOTALL)
+
+    for raw_tag in ("style", "script"):
+        opens = len(re.findall(rf"<{raw_tag}\b[^>]*>", no_comments, flags=re.IGNORECASE))
+        closes = len(re.findall(rf"</{raw_tag}\s*>", no_comments, flags=re.IGNORECASE))
+        if opens > closes:
+            issues.append(
+                {
+                    "selector": raw_tag,
+                    "severity": Severity.HIGH,
+                    "detail": f"Unclosed <{raw_tag}> block ({opens} opened, {closes} closed).",
+                }
+            )
+
+    # Remove valid style/script blocks before scanning HTML tags
+    cleaned = re.sub(r"<(style|script)\b[^>]*>.*?</\1\s*>", "", no_comments, flags=re.DOTALL | re.IGNORECASE)
+
+    # Detect truncated '<tag ...' without closing '>'
+    if re.search(r"<[A-Za-z][^>]*$", cleaned):
+        issues.append(
+            {
+                "selector": "document",
+                "severity": Severity.HIGH,
+                "detail": "Truncated HTML tag missing closing '>' before end of file.",
+            }
+        )
+
+    stack: list[tuple[str, int]] = []
+    tag_re = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9]*)\b([^>]*)>")
+    for m in tag_re.finditer(cleaned):
+        is_close = m.group(1) == "/"
+        name = m.group(2).lower()
+        attrs = m.group(3)
+        if name not in _STRUCTURAL_TAG_NAMES or attrs.rstrip().endswith("/"):
+            continue
+        line_no = cleaned[: m.start()].count("\n") + 1
+        if not is_close:
+            stack.append((name, line_no))
+        else:
+            if stack and stack[-1][0] == name:
+                stack.pop()
+            elif any(item[0] == name for item in stack):
+                while stack and stack[-1][0] != name:
+                    unclosed_name, unclosed_line = stack.pop()
+                    issues.append(
+                        {
+                            "selector": unclosed_name,
+                            "line": unclosed_line,
+                            "severity": Severity.MEDIUM,
+                            "detail": f"Unclosed <{unclosed_name}> tag opened at line {unclosed_line} before </{name}>.",
+                        }
+                    )
+                if stack and stack[-1][0] == name:
+                    stack.pop()
+            else:
+                issues.append(
+                    {
+                        "selector": name,
+                        "line": line_no,
+                        "severity": Severity.MEDIUM,
+                        "detail": f"Unexpected closing </{name}> tag at line {line_no} with no matching opener.",
+                    }
+                )
+
+    for unclosed_name, unclosed_line in stack:
+        issues.append(
+            {
+                "selector": unclosed_name,
+                "line": unclosed_line,
+                "severity": Severity.MEDIUM,
+                "detail": f"Unclosed <{unclosed_name}> tag opened at line {unclosed_line}.",
+            }
+        )
+    return issues
+
+
 def _is_asymmetric_horizontal_shorthand(value: str) -> Optional[tuple[str, str]]:
     """For 4-value margin/padding shorthands, return (right, left) if right != left."""
     clean = re.sub(r"\s*!important\s*$", "", value.strip(), flags=re.IGNORECASE)
@@ -334,9 +446,65 @@ def analyze_templates(
             if root_dir and html_path.is_relative_to(root_dir)
             else html_path.as_posix()
         )
-        html_text = html_path.read_text(encoding="utf-8")
-        soup = BeautifulSoup(html_text, "html.parser")
+        html_text = html_path.read_text(encoding="utf-8-sig")
         tmpl_defect_start = len(defects)
+
+        if not html_text.strip():
+            add_defect(
+                rule_id="R06",
+                severity=Severity.CRITICAL,
+                message=f"Template file '{display_path}' is empty (0 bytes).",
+                location=DefectLocation(file=display_path, selector="document", line=1),
+                actual_value="",
+                metrics={"issue": "empty_html_file"},
+            )
+            summaries.append(
+                TemplateSummary(
+                    file=display_path,
+                    declared_lang=None,
+                    declared_dir=None,
+                    i18n_keys_referenced=[],
+                    defect_count=1,
+                    defects_by_rule={"R06": 1},
+                )
+            )
+            continue
+
+        for struct_issue in _detect_malformed_html_structure(html_text):
+            add_defect(
+                rule_id="R08",
+                severity=struct_issue["severity"],
+                message=f"Malformed HTML structure in '{display_path}': {struct_issue['detail']}",
+                location=DefectLocation(
+                    file=display_path,
+                    selector=struct_issue["selector"],
+                    line=struct_issue.get("line") or 1,
+                ),
+                metrics={"issue": "malformed_html", "detail": struct_issue["detail"]},
+                suggested_fix="Fix unbalanced or unclosed HTML/<style> tags so DOM and CSS parse reliably.",
+            )
+
+        try:
+            soup = BeautifulSoup(html_text, "html.parser")
+        except Exception as exc:
+            add_defect(
+                rule_id="R06",
+                severity=Severity.CRITICAL,
+                message=f"HTML parser failed cleanly on '{display_path}': {exc}",
+                location=DefectLocation(file=display_path, selector="document", line=1),
+                metrics={"issue": "html_parse_error", "error": str(exc)},
+            )
+            summaries.append(
+                TemplateSummary(
+                    file=display_path,
+                    declared_lang=None,
+                    declared_dir=None,
+                    i18n_keys_referenced=[],
+                    defect_count=len(defects) - tmpl_defect_start,
+                    defects_by_rule={"R06": 1},
+                )
+            )
+            continue
 
         html_tag = soup.find("html")
         declared_lang: Optional[str] = None
@@ -817,7 +985,7 @@ def _check_rtl_dom_elements(
             )
 
         # Embedded LTR tokens (emails, phones, URLs, currency, IDs, multi-digit numbers) without <bdi>
-        if tag.name not in {"bdi", "code", "pre", "a"} and _has_rtl_ancestor(tag):
+        if not _has_bdi_ancestor(tag) and tag.name != "a" and _has_rtl_ancestor(tag):
             if not (isinstance(dir_attr, str) and dir_attr.strip().lower() == "ltr"):
                 stripped_vars = _TEMPLATE_VAR_RE.sub(" ", joined_direct)
                 bidi_tokens = _BIDI_EMBEDDED_LTR_RE.findall(stripped_vars)

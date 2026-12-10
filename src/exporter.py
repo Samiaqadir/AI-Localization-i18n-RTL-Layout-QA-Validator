@@ -8,8 +8,13 @@ import html
 import io
 import json
 import re
-from typing import Any, Optional
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Literal, Optional
 
+import yaml
+
+from src.locale_parser import LocaleEntry, analyze_placeholders, flatten_locale_dict, load_locale_file
 from src.schema import Defect, ParityReport, PatchSnippet
 
 TRIAGE_CONFIRMED = "Confirmed Bug"
@@ -469,3 +474,110 @@ def generate_html_report(report: ParityReport, triage_map: dict[str, str]) -> st
 </body>
 </html>
 """
+
+
+@dataclass
+class ExportValidationResult:
+    """Result of re-parsing exported JSON/YAML and validating placeholder token parity."""
+
+    valid: bool
+    syntax_ok: bool
+    placeholder_parity_ok: bool
+    file_format: Literal["json", "yaml"]
+    keys_checked: int
+    mismatched_keys: list[str] = field(default_factory=list)
+    syntax_error: Optional[str] = None
+
+
+def _extract_tokens_for_entry(entry: LocaleEntry) -> tuple[list[str], list[str]]:
+    """Collect placeholder tokens and syntax errors across scalar, ICU, or plural_group entries."""
+    if entry.kind == "plural_group":
+        tokens: list[str] = []
+        errors: list[str] = []
+        for form_text in entry.plural_forms.values():
+            toks, errs = analyze_placeholders(form_text)
+            for t in toks:
+                if t not in tokens:
+                    tokens.append(t)
+            errors.extend(errs)
+        return tokens, errors
+    return analyze_placeholders(entry.value or "")
+
+
+def validate_exported_patch(
+    exported_text: str,
+    *,
+    file_format: Literal["json", "yaml"] = "json",
+    baseline_entries: Optional[dict[str, LocaleEntry]] = None,
+    baseline_path: Optional[Path] = None,
+    baseline_data: Optional[dict[str, Any]] = None,
+) -> ExportValidationResult:
+    """Re-parse exported JSON/YAML and verify zero syntax errors and 100% placeholder parity."""
+    if not exported_text or not exported_text.strip():
+        return ExportValidationResult(
+            valid=False,
+            syntax_ok=False,
+            placeholder_parity_ok=False,
+            file_format=file_format,
+            keys_checked=0,
+            syntax_error="Exported payload is empty.",
+        )
+
+    try:
+        parsed_obj = (
+            json.loads(exported_text)
+            if file_format == "json"
+            else yaml.safe_load(exported_text)
+        )
+    except (json.JSONDecodeError, yaml.YAMLError) as exc:
+        return ExportValidationResult(
+            valid=False,
+            syntax_ok=False,
+            placeholder_parity_ok=False,
+            file_format=file_format,
+            keys_checked=0,
+            syntax_error=f"{type(exc).__name__}: {exc}",
+        )
+
+    if not isinstance(parsed_obj, dict):
+        return ExportValidationResult(
+            valid=False,
+            syntax_ok=False,
+            placeholder_parity_ok=False,
+            file_format=file_format,
+            keys_checked=0,
+            syntax_error=f"Exported root must be a dict/mapping, got {type(parsed_obj).__name__}.",
+        )
+
+    exported_entries = flatten_locale_dict(parsed_obj)
+
+    if baseline_entries is None:
+        if baseline_path is not None:
+            baseline_entries = load_locale_file(baseline_path).entries
+        elif baseline_data is not None:
+            baseline_entries = flatten_locale_dict(baseline_data)
+        else:
+            baseline_entries = {}
+
+    mismatched: list[str] = []
+    keys_checked = 0
+    for key, exp_entry in exported_entries.items():
+        exp_tokens, exp_errs = _extract_tokens_for_entry(exp_entry)
+        if exp_errs:
+            mismatched.append(f"{key}: syntax errors {exp_errs}")
+        if key in baseline_entries:
+            keys_checked += 1
+            base_tokens, _ = _extract_tokens_for_entry(baseline_entries[key])
+            if not set(base_tokens).issubset(set(exp_tokens)):
+                missing = sorted(set(base_tokens) - set(exp_tokens))
+                mismatched.append(f"{key}: missing {missing}")
+
+    parity_ok = len(mismatched) == 0
+    return ExportValidationResult(
+        valid=(True and parity_ok),
+        syntax_ok=True,
+        placeholder_parity_ok=parity_ok,
+        file_format=file_format,
+        keys_checked=keys_checked,
+        mismatched_keys=mismatched,
+    )

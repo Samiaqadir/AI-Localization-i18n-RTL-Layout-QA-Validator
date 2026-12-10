@@ -17,6 +17,7 @@ from src.dom_analyzer import (
     _PX_RE,
     _TEMPLATE_VAR_RE,
     _extract_css_declarations,
+    _has_bdi_ancestor,
     _has_rtl_ancestor,
     build_hierarchical_selector,
 )
@@ -110,8 +111,13 @@ def run_simulations(
             if root_dir and html_path.is_relative_to(root_dir)
             else html_path.as_posix()
         )
-        html_text = html_path.read_text(encoding="utf-8")
-        soup = BeautifulSoup(html_text, "html.parser")
+        html_text = html_path.read_text(encoding="utf-8-sig")
+        if not html_text.strip():
+            continue
+        try:
+            soup = BeautifulSoup(html_text, "html.parser")
+        except Exception:
+            continue
         css_decls = _extract_css_declarations(soup)
 
         # --- 1. +35% German Expansion Simulation ---
@@ -136,7 +142,7 @@ def run_simulations(
             if not entry["line"] and decl.line:
                 entry["line"] = decl.line
 
-        for g_entry in grouped_rules.values():
+        for g_entry in (grouped_rules.values() if expansion_factor > 0.0 else ()):
             props: dict[str, str] = g_entry["props"]
             raw_width = props.get("width", "")
             raw_max_width = props.get("max-width", "")
@@ -294,7 +300,7 @@ def run_simulations(
                 continue
             if _DIRECTIONAL_GLYPH_RE.search(direct_text):
                 unmirrored_arrows.append(sel)
-            if tag.name not in {"bdi", "code", "pre", "a"} and _has_rtl_ancestor(tag):
+            if not _has_bdi_ancestor(tag) and tag.name != "a" and _has_rtl_ancestor(tag):
                 dir_attr = tag.get("dir")
                 if not (isinstance(dir_attr, str) and dir_attr.strip().lower() == "ltr"):
                     stripped = _TEMPLATE_VAR_RE.sub(" ", direct_text)
@@ -310,7 +316,7 @@ def run_simulations(
                 and normalize_base_lang(declared_lang) == normalize_base_lang(rtl_code)
             )
             local_clips: list[str] = []
-            for g_entry in grouped_rules.values():
+            for g_entry in (grouped_rules.values() if expansion_factor > 0.0 else ()):
                 props = g_entry["props"]
                 raw_w = props.get("width", "")
                 raw_h = props.get("height", "")
